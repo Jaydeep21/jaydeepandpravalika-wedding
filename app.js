@@ -208,19 +208,32 @@
       observeReveals();
     };
     if (animate && !reduced) {
-      // groom throws the genda phool to the bride, petal burst, then glide in
+      // groom throws the genda phool; bride reacts and runs before the invitation glides in
       const genda = $("#genda");
       const from = genda.getBoundingClientRect();
       const brideImg = $(".bride-person img").getBoundingClientRect();
       const dx = brideImg.left + brideImg.width * 0.72 - from.left;
       const dy = brideImg.top + brideImg.height * 0.34 - from.top;
+      const impactX = brideImg.left + brideImg.width * 0.72;
+      const impactY = brideImg.top + brideImg.height * 0.34;
       genda.style.animation = "none";
       const anim = genda.animate([
         { transform: "translate(0,0) rotate(0deg)" },
         { transform: `translate(${dx / 2}px,${dy - 130}px) rotate(300deg)`, offset: 0.55 },
         { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
       ], { duration: 850, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
-      anim.onfinish = () => { burst(brideImg.left + brideImg.width * 0.72, brideImg.top + brideImg.height * 0.34); setTimeout(show, 320); };
+      anim.onfinish = () => {
+        burst(impactX, impactY);
+        $(".bride-person").classList.add("hit-reaction");
+        const drop = Math.max(80, window.innerHeight - impactY - 24);
+        const fall = genda.animate([
+          { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
+          { transform: `translate(${dx + 22}px,${dy + drop}px) rotate(820deg)` },
+        ], { duration: 520, easing: "cubic-bezier(.45,0,.8,.45)", fill: "forwards" });
+        fall.onfinish = () => genda.classList.add("fallen");
+        setTimeout(() => $(".bride-person").classList.add("running"), 430);
+        setTimeout(show, 1280);
+      };
     } else show();
     startMusic();
   }
