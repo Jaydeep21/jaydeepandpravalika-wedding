@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jaydeep &amp; Pravalika — Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to the wedding of Jaydeep and Pravalika.">
+<meta property="og:title" content="Jaydeep & Pravalika — Wedding Invitation">
+<meta property="og:description" content="Thursday, 1 April 2027 · Deewan Banquet, Piscataway, New Jersey">
+<meta property="og:image" content="assets/couple-hero.webp">
+<link rel="icon" href="assets/ganesha.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- falling petals -->
+<div id="petals" aria-hidden="true"></div>
+
+<!-- ============ FRONT STAGE: side picker ============ -->
+<section id="front" aria-label="Choose your side">
+  <div class="garlands" aria-hidden="true"></div>
+  <img class="ganesha" src="assets/ganesha.webp" alt="Lord Ganesha">
+  <div class="front-couple">
+    <button class="person bride-person" data-side="bride" aria-label="Pravalika's side">
+      <img src="assets/bride.webp" alt="Pravalika">
+      <span class="person-name" id="front-bride-name">Pravalika</span>
+    </button>
+    <button class="person groom-person" data-side="groom" aria-label="Jaydeep's side">
+      <span class="genda" id="genda" aria-hidden="true"></span>
+      <img src="assets/groom.webp" alt="Jaydeep">
+      <span class="person-name" id="front-groom-name">Jaydeep</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<main id="inside" hidden>
+  <!-- edge characters (tap to switch side) -->
+  <button id="edge-bride" class="edge edge-left" aria-label="Switch to Pravalika's side">
+    <img src="assets/bride.webp" alt="">
+  </button>
+  <button id="edge-groom" class="edge edge-right" aria-label="Switch to Jaydeep's side">
+    <img src="assets/groom.webp" alt="">
+  </button>
+
+  <header id="toolbar">
+    <span id="team-badge"></span>
+    <nav id="lang-switch" aria-label="Language">
+      <button data-lang="en" class="active">EN</button><span>|</span>
+      <button data-lang="gu">ગુજરાતી</button><span>|</span>
+      <button data-lang="te">తెలుగు</button>
+    </nav>
+  </header>
+
+  <!-- hero -->
+  <section class="hero reveal">
+    <div class="hero-photo"><img src="assets/couple-hero.webp" alt="Jaydeep and Pravalika illustration"></div>
+    <p id="invocations"></p>
+    <p id="welcome" class="welcome"></p>
+    <h1 id="couple-names"></h1>
+    <p id="parents-line" class="parents"></p>
+    <p class="hero-meta"><span id="hero-date"></span><br><span id="hero-venue"></span></p>
+    <p class="scroll-cue" aria-hidden="true">SCROLL<span class="chev">⌄</span></p>
+  </section>
+
+  <!-- save the date -->
+  <section class="card reveal" id="save-date">
+    <h2 data-i18n="saveTheDate">Save the Date</h2>
+    <div id="calendar"></div>
+    <div id="countdown" aria-live="off"></div>
+    <div class="btn-row">
+      <button id="add-cal" class="btn" data-i18n="addToCalendar">Add to Calendar</button>
+      <a id="maps-btn" class="btn btn-ghost" target="_blank" rel="noopener" data-i18n="viewMap">View Map</a>
+    </div>
+    <p class="meta" id="event-meta"></p>
+  </section>
+
+  <!-- ceremony -->
+  <section id="ceremony" class="reveal">
+    <div class="ceremony-bg" aria-hidden="true"></div>
+    <div class="ceremony-inner">
+      <h2 data-i18n="ceremony">The Ceremony</h2>
+      <p class="ceremony-intro" data-i18n="ceremonyIntro"></p>
+      <ol id="timeline"></ol>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="card reveal" id="rsvp">
+    <h2 data-i18n="rsvp">RSVP</h2>
+    <p class="meta" id="rsvp-meta"></p>
+    <button id="accept-btn" class="btn btn-big" data-i18n="joyfullyAccept">Joyfully Accept</button>
+    <div id="counts" hidden>
+      <div class="stepper-row">
+        <span data-i18n="adults">Adults attending</span>
+        <div class="stepper">
+          <button data-step="adults:-1" aria-label="Fewer adults">−</button>
+          <strong id="adults-count">2</strong>
+          <button data-step="adults:1" aria-label="More adults">+</button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <span data-i18n="children">Children attending (under 12 years)</span>
+        <div class="stepper">
+          <button data-step="children:-1" aria-label="Fewer children">−</button>
+          <strong id="children-count">0</strong>
+          <button data-step="children:1" aria-label="More children">+</button>
+        </div>
+      </div>
+      <a id="send-whatsapp" class="btn btn-big btn-wa" href="#" data-i18n="sendWhatsApp">Send via WhatsApp</a>
+    </div>
+    <a id="decline-btn" class="btn btn-ghost btn-big" href="#" data-i18n="regretfullyDecline">Regretfully Decline</a>
+    <p class="fallback" id="rsvp-fallback"></p>
+  </section>
+
+  <!-- closing -->
+  <section class="closing reveal">
+    <h2 data-i18n="cantWait">We can’t wait to celebrate with you</h2>
+    <p class="closing-names" id="closing-names"></p>
+    <p class="meta" id="closing-meta"></p>
+    <img class="feet" src="assets/couple-feet.webp" alt="Painting of the bride and groom's feet">
+  </section>
+</main>
+
+<button id="mute" hidden aria-label="Toggle music">♪</button>
+<audio id="music" preload="auto" src="assets/music.mp3"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
