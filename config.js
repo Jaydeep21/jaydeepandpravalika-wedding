@@ -10,6 +10,7 @@ window.WEDDING_CONFIG = {
     fullName: "Pravalika Udaikumar Domal",
     parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal",
     family: "Domal",
+    localizedFamilyNames: { gu: "ડોમલ", te: "దోమల్" },
     whatsapp: "19729793778",          // country code + number, digits only
     greeting: "Namaskaram",
     invocations: ["శ్రీ గణేశాయ నమః |", "జై మాతా ది"],
