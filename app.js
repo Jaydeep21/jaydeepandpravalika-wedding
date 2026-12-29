@@ -118,7 +118,7 @@
       ceremony: "The Ceremony",
       ceremonyIntro: "9:00 AM–2:00 PM · Breakfast & lunch included",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
-      adults: "Adults attending", children: "Children attending (under 12 years)", cantWait: "We can’t wait to celebrate with you",
+      adults: "Adults attending", children: "Children attending (under 12 years)", cantWait: "“We can’t wait to celebrate with you!”",
       welcome: (f) => `The ${f} family warmly welcomes you`,
       sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
@@ -145,7 +145,7 @@
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "સવારે ૯:૦૦–બપોરે ૨:૦૦ · નાસ્તો અને બપોરનું ભોજન સહિત",
       rsvp: "જવાબ આપો", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
-      adults: "હાજર રહેનાર પુખ્ત વયના", children: "હાજર રહેનાર બાળકો (૧૨ વર્ષથી નાના)", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
+      adults: "હાજર રહેનાર પુખ્ત વયના", children: "હાજર રહેનાર બાળકો (૧૨ વર્ષથી નાના)", cantWait: "“તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ!”",
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
@@ -172,7 +172,7 @@
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "ఉదయం 9:00–మధ్యాహ్నం 2:00 · అల్పాహారం మరియు భోజనం సహా",
       rsvp: "స్పందించండి", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
-      adults: "హాజరయ్యే పెద్దలు", children: "హాజరయ్యే పిల్లలు (12 ఏళ్ల లోపు)", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
+      adults: "హాజరయ్యే పెద్దలు", children: "హాజరయ్యే పిల్లలు (12 ఏళ్ల లోపు)", cantWait: "“మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము!”",
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
@@ -319,7 +319,7 @@
     $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#rsvp-venue").textContent = C.event.venueAddress; // address stays Latin in every language
-    $("#closing-names").textContent = `${nm(a, "firstName")} & ${nm(b, "firstName")}`;
+    $("#closing-names").textContent = `— ${nm(a, "firstName")} & ${nm(b, "firstName")}`;
     $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#closing-venue").textContent = C.event.venueAddress; // address stays Latin in every language
 
