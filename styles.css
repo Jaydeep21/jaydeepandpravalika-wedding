@@ -31,7 +31,7 @@ img{max-width:100%;display:block}
 .garland-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .garland{position:absolute;top:0;width:30px;height:var(--length);display:flex;flex-direction:column;
   align-items:center;gap:1px;transform-origin:50% 0;will-change:transform;
-  filter:drop-shadow(0 2px 3px rgba(145,75,20,.3));pointer-events:auto}
+  filter:drop-shadow(0 2px 3px rgba(145,75,20,.3));pointer-events:none}
 .garland::before{content:"";position:absolute;z-index:-1;top:0;bottom:7px;left:50%;width:2px;
   transform:translateX(-50%);background:linear-gradient(90deg,#bc792b,#f4d9a0 45%,#9b5d1d)}
 .garland-flower{position:relative;z-index:1;display:block;flex:0 0 25px;width:28px;height:25px}
@@ -190,11 +190,11 @@ img{max-width:100%;display:block}
 .ceremony-bg::before,.ceremony-bg::after{content:"";position:absolute;inset:0;background-image:url('assets/parents-mandap-wide.webp');
   background-position:center;background-repeat:no-repeat}
 .ceremony-bg::before{background-size:cover;filter:blur(18px);opacity:.42;transform:scale(1.02)}
-.ceremony-bg::after{background-size:auto 100%}
+.ceremony-bg::after{background-size:100% auto}
 #ceremony{position:relative;min-height:78svh;margin:24px 0;padding:48px 16px;overflow:hidden;display:grid;place-items:center}
-.ceremony-inner{position:relative;z-index:1;width:min(480px,88vw);margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;z-index:1;width:min(400px,88vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(27px,4.4vw,34px)}
-.ceremony-intro{max-width:500px;margin:6px auto 12px;color:#6d4a3e;line-height:1.4;font-size:13px}
+.ceremony-intro{max-width:400px;margin:6px auto 12px;color:#6d4a3e;line-height:1.4;font-size:13px}
 #timeline{list-style:none;text-align:left;display:grid;gap:8px}
 #timeline li{display:flex;gap:9px;align-items:center;min-height:48px;background:rgba(255,255,255,.52);
   border:1px solid rgba(190,120,90,.22);border-radius:12px;padding:7px 10px;
@@ -253,10 +253,11 @@ img{max-width:100%;display:block}
   .ceremony-bg::after{background-size:100% 100%}
 }
 @media (min-width:701px) and (max-width:2499px){
-  #ceremony{min-height:68svh}
+  #ceremony{min-height:max(68svh,56.25vw)}
 }
 @media (min-width:2500px){
   #ceremony{min-height:100svh}
+  .ceremony-bg::after{background-size:auto 100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;

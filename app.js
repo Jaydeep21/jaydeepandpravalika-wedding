@@ -116,10 +116,8 @@
         flower.innerHTML = flowerMarkup(kind);
         strand.appendChild(flower);
       }
-      strand.addEventListener("pointerenter", () => strand.classList.add("hovered"));
-      strand.addEventListener("pointerleave", () => strand.classList.remove("hovered"));
       garlandField.appendChild(strand);
-      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
+      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91, hovered: false });
     });
   }
   buildGarlands();
@@ -131,6 +129,12 @@
   $("#genda").innerHTML = flowerMarkup("marigold");
   let pointerX = null, lastPointerAt = 0, lastFrameAt = 0;
   $("#front").addEventListener("pointermove", (event) => {
+    for (const garland of garlands) {
+      const rect = garland.element.getBoundingClientRect();
+      garland.hovered = event.clientX >= rect.left - 12 && event.clientX <= rect.right + 12 &&
+        event.clientY >= rect.top - 8 && event.clientY <= rect.bottom + 8;
+      garland.element.classList.toggle("hovered", garland.hovered);
+    }
     if (reduced) return;
     const now = performance.now();
     if (pointerX !== null && lastPointerAt) {
@@ -144,6 +148,12 @@
     pointerX = event.clientX;
     lastPointerAt = now;
   }, { passive: true });
+  $("#front").addEventListener("pointerleave", () => {
+    for (const garland of garlands) {
+      garland.hovered = false;
+      garland.element.classList.remove("hovered");
+    }
+  });
   function swayGarlands(now) {
     const dt = lastFrameAt ? Math.min(0.05, (now - lastFrameAt) / 1000) : 0.016;
     lastFrameAt = now;
@@ -152,10 +162,10 @@
         const seconds = now / 1000;
         const breeze = Math.sin(seconds * 0.42 + garland.phase) * 0.32 +
           Math.sin(seconds * 0.21 + garland.phase * 1.4) * 0.12 +
-          (garland.element.matches(":hover") ? Math.sin(seconds * 0.62 + garland.phase) * 1.6 : 0);
+          (garland.hovered ? Math.sin(seconds * 0.62 + garland.phase) * 1.6 : 0);
         garland.velocity += ((breeze - garland.angle) * 2.4 - garland.velocity * 2.6) * dt;
         garland.angle += garland.velocity * dt;
-        const limit = garland.element.matches(":hover") ? 2.2 : 0.7;
+        const limit = garland.hovered ? 2.2 : 0.7;
         garland.angle = Math.max(-limit, Math.min(limit, garland.angle));
         garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
       }
