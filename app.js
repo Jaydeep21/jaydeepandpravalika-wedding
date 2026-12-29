@@ -158,11 +158,11 @@
       fewerAdults: "Fewer adults", moreAdults: "More adults",
       fewerChildren: "Fewer children", moreChildren: "More children",
       timeline: [
-        ["Welcome, breakfast & Ganesh puja", "Guests arrive to a warm welcome and breakfast, and the ceremony begins with prayers to Lord Ganesha."],
-        ["Garland exchange", "The bride and groom exchange flower garlands — a joyful moment, often with family cheering them on."],
-        ["Kanyadanam & mangalya dharanam", "The bride's parents entrust her to the groom, and he ties the sacred mangalsutra thread — the heart of the ceremony."],
-        ["Saptapadi — seven steps", "Holding hands, the couple takes seven steps together around the sacred fire, each step a promise for their life ahead."],
-        ["Blessings & lunch", "Elders bless the couple, photos with family, then an Indian vegetarian lunch for everyone before we close."],
+        "Welcome, breakfast & Ganesh puja",
+        "Garland exchange",
+        "Kanyadanam & mangalya dharanam",
+        "Saptapadi — seven steps",
+        "Blessings & lunch",
       ],
     },
     gu: {
@@ -188,11 +188,11 @@
       fewerAdults: "ઓછા પુખ્ત વયના", moreAdults: "વધુ પુખ્ત વયના",
       fewerChildren: "ઓછા બાળકો", moreChildren: "વધુ બાળકો",
       timeline: [
-        ["સ્વાગત, નાસ્તો અને ગણેશ પૂજા", "મહેમાનોનું હાર્દિક સ્વાગત અને નાસ્તો, અને વિધિની શરૂઆત ભગવાન ગણેશની પ્રાર્થનાથી થાય છે."],
-        ["વરમાળા", "કન્યા અને વર એકબીજાને ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેની આનંદમય ક્ષણ."],
-        ["કન્યાદાન અને માંગલ્ય ધારણ", "કન્યાના માતા-પિતા તેને વરને સોંપે છે, અને વર પવિત્ર મંગળસૂત્ર બાંધે છે — વિધિનું હૃદય."],
-        ["સપ્તપદી — સાત પગલાં", "હાથ પકડીને દંપતી પવિત્ર અગ્નિની આસપાસ સાથે સાત પગલાં ભરે છે; દરેક પગલું આગળના જીવનનું વચન છે."],
-        ["આશીર્વાદ અને બપોરનું ભોજન", "વડીલો દંપતીને આશીર્વાદ આપે છે, પરિવાર સાથે ફોટા, પછી સૌ માટે ભારતીય શાકાહારી ભોજન."],
+        "સ્વાગત, નાસ્તો અને ગણેશ પૂજા",
+        "વરમાળા",
+        "કન્યાદાન અને માંગલ્ય ધારણ",
+        "સપ્તપદી — સાત પગલાં",
+        "આશીર્વાદ અને બપોરનું ભોજન",
       ],
     },
     te: {
@@ -218,11 +218,11 @@
       fewerAdults: "తక్కువ పెద్దలు", moreAdults: "ఎక్కువ పెద్దలు",
       fewerChildren: "తక్కువ పిల్లలు", moreChildren: "ఎక్కువ పిల్లలు",
       timeline: [
-        ["స్వాగతం, అల్పాహారం మరియు గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
-        ["పూలదండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
-        ["కన్యాదానం మరియు మాంగల్య ధారణం", "వధువు తల్లిదండ్రులు ఆమెను వరుడికి అప్పగిస్తారు, వరుడు పవిత్ర మంగళసూత్రం కడతాడు — వేడుకకు గుండెకాయ."],
-        ["సప్తపది — ఏడు అడుగులు", "చేతులు పట్టుకుని దంపతులు పవిత్ర అగ్ని చుట్టూ కలిసి ఏడు అడుగులు వేస్తారు; ప్రతి అడుగు ముందున్న జీవితానికి ఒక వాగ్దానం."],
-        ["ఆశీర్వాదాలు మరియు భోజనం", "పెద్దలు దంపతులను ఆశీర్వదిస్తారు, కుటుంబంతో ఫోటోలు, తర్వాత అందరికీ భారతీయ శాఖాహార భోజనం."],
+        "స్వాగతం, అల్పాహారం మరియు గణేశ పూజ",
+        "పూలదండల మార్పిడి",
+        "కన్యాదానం మరియు మాంగల్య ధారణం",
+        "సప్తపది — ఏడు అడుగులు",
+        "ఆశీర్వాదాలు మరియు భోజనం",
       ],
     },
   };
@@ -300,7 +300,15 @@
     $("#team-badge").textContent = L.team(a.firstName);
 
     const inv = $("#invocations");
-    inv.textContent = a.invocations[lang];
+    // Each invocation is its own nowrap span so wrapping happens only
+    // at the "|" separators (balanced, centred), never mid-invocation.
+    inv.textContent = "";
+    a.invocations[lang].split("|").forEach((part, i, parts) => {
+      const span = document.createElement("span");
+      span.className = "inv-part";
+      span.textContent = part.trim() + (i < parts.length - 1 ? " |" : "");
+      inv.appendChild(span);
+    });
     inv.className = (side === "groom" ? "small" : "large") + " lang-" + lang;
     inv.lang = lang;
 
@@ -336,8 +344,8 @@
     $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
     $("#closing-meta").textContent = `${dateLabel()} · ${L.muhuratLabel}`;
 
-    $("#timeline").innerHTML = L.timeline.map(([h, p], i) =>
-      `<li><span class="num">${num(i + 1)}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
+    $("#timeline").innerHTML = L.timeline.map((h, i) =>
+      `<li><span class="num">${num(i + 1)}</span><h3>${h}</h3></li>`).join("");
 
     // WhatsApp RSVP (message stays in English, greeting + name order follow side)
     const acceptText =

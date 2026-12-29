@@ -27,7 +27,7 @@ window.WEDDING_CONFIG = {
     whatsapp: "12267244179",
     whatsappDisplay: "+1 226-724-4179",
     greeting: "Jai Jinendra",
-    // Shown very small, one line, below the hero photo, in the UI language.
+    // Shown very small below the hero photo, in the UI language; wraps at "|" on narrow screens.
     invocations: {
       en: "Shree Parshwanathaya Namah | Shree Anant Nathaya Namah | Shree Amba Mataya Namah | Shree Ganeshaya Namah",
       gu: "શ્રી પાર્શ્વનાથાય નમઃ | શ્રી અનંત નાથાય નમઃ | શ્રી અંબા માતાય નમઃ | શ્રી ગણેશાય નમઃ",
