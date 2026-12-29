@@ -118,25 +118,6 @@
       garlandField.appendChild(strand);
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
-    const miniCount = Math.ceil((count - 1) / 2);
-    const mainGap = 94 / Math.max(1, count - 1);
-    for (let index = 0; index < miniCount; index++) {
-      const strand = document.createElement("div");
-      strand.className = "garland mini-garland";
-      const left = 3 + (index * 2 + 1) * mainGap;
-      strand.style.left = `${left}%`;
-      strand.style.transform = "translateX(-50%)";
-      const lengthVh = 18 + (index * 7 % 13);
-      strand.style.setProperty("--length", `${lengthVh}vh`);
-      const flowerCount = Math.max(7, Math.round(lengthVh * innerHeight / 3200));
-      for (let flowerIndex = 0; flowerIndex < flowerCount; flowerIndex++) {
-        const flower = document.createElement("span");
-        flower.className = "garland-flower";
-        flower.innerHTML = flowerMarkup(flowerIndex % 3 === 1 ? "softRose" : "softJasmine");
-        strand.appendChild(flower);
-      }
-      garlandField.appendChild(strand);
-    }
     const bloomCount = width < 560 ? 7 : width < 900 ? 14 : width < 1500 ? 24 : 36;
     const bloomKinds = ["softRose", "softJasmine"];
     for (let index = 0; index < bloomCount; index++) {
