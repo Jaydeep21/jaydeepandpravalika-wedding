@@ -48,6 +48,17 @@
       sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
+      meals: "Breakfast and lunch included · Indian vegetarian food",
+      timeLabel: "9:00 AM – 2:00 PM", scroll: "SCROLL",
+      tapHint: "Tap a person to open the invitation",
+      docTitle: "Wedding Invitation", weddingWord: "Wedding",
+      icsDesc: "Breakfast and lunch included. Indian vegetarian food.",
+      ganeshaAlt: "Lord Ganesha", coupleAlt: "Jaydeep and Pravalika illustration",
+      feetAlt: "Painting of the bride and groom's feet",
+      chooseSide: "Choose your side", language: "Language", toggleMusic: "Toggle music",
+      sideOf: (n) => `${n}'s side`, switchToSide: (n) => `Switch to ${n}'s side`,
+      fewerAdults: "Fewer adults", moreAdults: "More adults",
+      fewerChildren: "Fewer children", moreChildren: "More children",
       timeline: [
         ["Welcome, breakfast & Ganesh puja", "Guests arrive to a warm welcome and breakfast, and the ceremony begins with prayers to Lord Ganesha."],
         ["Garland exchange", "The bride and groom exchange flower garlands — a joyful moment, often with family cheering them on."],
@@ -61,13 +72,24 @@
       saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "દક્ષિણ ભારતીય લગ્નથી અપરિચિત મહેમાનો માટે સરળ માર્ગદર્શિકા, સવારે ૯:૦૦–બપોરે ૨:૦૦, નાસ્તો અને બપોરનું ભોજન સહિત. ચોક્કસ ક્રમ પુરોહિત સાથે નક્કી થશે.",
-      rsvp: "RSVP", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
+      rsvp: "જવાબ આપો", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
       adults: "હાજર રહેનાર પુખ્ત વયના", children: "હાજર રહેનાર બાળકો (૧૨ વર્ષથી નાના)",
       sendWhatsApp: "WhatsApp પર મોકલો", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
       fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
+      meals: "નાસ્તો અને બપોરનું ભોજન સહિત · ભારતીય શાકાહારી ભોજન",
+      timeLabel: "સવારે ૯:૦૦ – બપોરે ૨:૦૦", scroll: "સ્ક્રોલ કરો",
+      tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
+      docTitle: "લગ્ન આમંત્રણ", weddingWord: "લગ્ન",
+      icsDesc: "નાસ્તો અને બપોરનું ભોજન સહિત. ભારતીય શાકાહારી ભોજન.",
+      ganeshaAlt: "ભગવાન ગણેશ", coupleAlt: "Jaydeep અને Pravalika નું ચિત્ર",
+      feetAlt: "કન્યા અને વરના પગનું ચિત્ર",
+      chooseSide: "તમારી બાજુ પસંદ કરો", language: "ભાષા", toggleMusic: "સંગીત ચાલુ/બંધ કરો",
+      sideOf: (n) => `${n} ની બાજુ`, switchToSide: (n) => `${n} ની બાજુ પર જાઓ`,
+      fewerAdults: "ઓછા પુખ્ત વયના", moreAdults: "વધુ પુખ્ત વયના",
+      fewerChildren: "ઓછા બાળકો", moreChildren: "વધુ બાળકો",
       timeline: [
         ["સ્વાગત, નાસ્તો અને ગણેશ પૂજા", "મહેમાનોનું હાર્દિક સ્વાગત અને નાસ્તો, અને વિધિની શરૂઆત ભગવાન ગણેશની પ્રાર્થનાથી થાય છે."],
         ["વરમાળા", "કન્યા અને વર ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેનો આનંદમય ક્ષણ."],
@@ -81,13 +103,24 @@
       saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "దక్షిణ భారత వివాహం గురించి తెలియని అతిథుల కోసం సరళమైన మార్గదర్శిని, ఉదయం 9:00–మధ్యాహ్నం 2:00, అల్పాహారం మరియు భోజనంతో సహా. ఖచ్చితమైన క్రమం పురోహితుడితో నిర్ధారించబడుతుంది.",
-      rsvp: "RSVP", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
+      rsvp: "స్పందించండి", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
       adults: "హాజరయ్యే పెద్దలు", children: "హాజరయ్యే పిల్లలు (12 ఏళ్ల లోపు)",
       sendWhatsApp: "WhatsApp ద్వారా పంపండి", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
       fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
+      meals: "అల్పాహారం మరియు భోజనంతో సహా · భారతీయ శాఖాహార భోజనం",
+      timeLabel: "ఉదయం 9:00 – మధ్యాహ్నం 2:00", scroll: "స్క్రోల్ చేయండి",
+      tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
+      docTitle: "వివాహ ఆహ్వానం", weddingWord: "వివాహం",
+      icsDesc: "అల్పాహారం మరియు భోజనంతో సహా. భారతీయ శాఖాహార భోజనం.",
+      ganeshaAlt: "గణేశుడు", coupleAlt: "Jaydeep మరియు Pravalika చిత్రం",
+      feetAlt: "వధూవరుల పాదాల చిత్రం",
+      chooseSide: "మీ వైపు ఎంచుకోండి", language: "భాష", toggleMusic: "సంగీతం ఆన్/ఆఫ్ చేయండి",
+      sideOf: (n) => `${n} వైపు`, switchToSide: (n) => `${n} వైపుకు మారండి`,
+      fewerAdults: "తక్కువ పెద్దలు", moreAdults: "ఎక్కువ పెద్దలు",
+      fewerChildren: "తక్కువ పిల్లలు", moreChildren: "ఎక్కువ పిల్లలు",
       timeline: [
         ["స్వాగతం, అల్పాహారం & గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
         ["దండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
@@ -108,8 +141,27 @@
   const second = () => (side === "bride" ? C.groom : C.bride);
   const t = () => I18N[lang];
 
+  /* Language consistency: every guest-facing string follows the UI language;
+     only proper names / venue stay as-is. Gujarati uses Gujarati digits. */
+  const LOCALES = { en: "en-US", gu: "gu-IN", te: "te-IN" };
+  const GU_DIGITS = "૦૧૨૩૪૫૬૭૮૯";
+  const num = (v) => lang === "gu" ? String(v).replace(/\d/g, (d) => GU_DIGITS[d]) : String(v);
+  function dateParts() {
+    const parts = new Intl.DateTimeFormat(LOCALES[lang], {
+      timeZone: "America/New_York", weekday: "long", day: "numeric", month: "long", year: "numeric",
+    }).formatToParts(new Date(C.event.startISO));
+    return Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  }
+  const dateLabel = () => { const p = dateParts(); return `${p.weekday}, ${num(p.day)} ${p.month} ${num(p.year)}`; };
+
   $("#front-bride-name").textContent = C.bride.firstName;
   $("#front-groom-name").textContent = C.groom.firstName;
+  // front stage follows a previously chosen language too
+  $(".tap-hint").textContent = t().tapHint;
+  $(".ganesha").alt = t().ganeshaAlt;
+  $("#front").setAttribute("aria-label", t().chooseSide);
+  $(".bride-person").setAttribute("aria-label", t().sideOf(C.bride.firstName));
+  $(".groom-person").setAttribute("aria-label", t().sideOf(C.groom.firstName));
 
   /* ---------- petals ---------- */
   if (!reduced) {
@@ -155,8 +207,28 @@
     $("#edge-groom").className = "edge edge-right " + (side === "groom" ? "selected" : "faded");
 
     const inv = $("#invocations");
-    if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
-    else { inv.innerHTML = C.bride.invocations.join("<br>"); inv.className = "large"; }
+    inv.textContent = a.invocations[lang];
+    inv.className = (side === "groom" ? "small" : "large") + " lang-" + lang;
+    inv.lang = lang;
+
+    // alt text / aria labels / front-stage hint follow the UI language too
+    document.title = `${C.groom.firstName} & ${C.bride.firstName} — ${L.docTitle}`;
+    $(".ganesha").alt = L.ganeshaAlt;
+    $(".hero-photo img").alt = L.coupleAlt;
+    $(".feet").alt = L.feetAlt;
+    $("#front").setAttribute("aria-label", L.chooseSide);
+    $(".tap-hint").textContent = L.tapHint;
+    $(".bride-person").setAttribute("aria-label", L.sideOf(C.bride.firstName));
+    $(".groom-person").setAttribute("aria-label", L.sideOf(C.groom.firstName));
+    $("#edge-bride").setAttribute("aria-label", L.switchToSide(C.bride.firstName));
+    $("#edge-groom").setAttribute("aria-label", L.switchToSide(C.groom.firstName));
+    $("#lang-switch").setAttribute("aria-label", L.language);
+    muteBtn.setAttribute("aria-label", L.toggleMusic);
+    $$("[data-step]").forEach((btn) => {
+      const k = btn.dataset.step.replace(":", "_");
+      btn.setAttribute("aria-label", L[{ "adults_-1": "fewerAdults", "adults_1": "moreAdults",
+        "children_-1": "fewerChildren", "children_1": "moreChildren" }[k]]);
+    });
 
     $("#welcome").textContent = L.welcome(a.family);
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
@@ -166,13 +238,13 @@
       `<div class="stack-amp">&amp;</div>` +
       `<div class="stack-name">${b.firstName}</div>` +
       `<p class="stack-parents">${rel(b)} ${b.parents}</p>`;
-    $("#hero-date").textContent = `${C.event.dateLabel} · ${C.event.timeLabel}`;
+    $("#hero-date").textContent = `${dateLabel()} · ${L.timeLabel}`;
     $("#hero-venue").textContent = `${C.event.venue}, ${C.event.venueCity}`;
-    $("#event-meta").textContent = C.event.meals;
+    $("#event-meta").textContent = L.meals;
     $("#maps-btn").href = C.event.mapsUrl;
-    $("#rsvp-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}, ${C.event.venueCity}`;
+    $("#rsvp-meta").textContent = `${dateLabel()} · ${C.event.venue}, ${C.event.venueCity}`;
     $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
-    $("#closing-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}`;
+    $("#closing-meta").textContent = `${dateLabel()} · ${C.event.venue}`;
 
     $("#timeline").innerHTML = L.timeline.map(([h, p], i) =>
       `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
@@ -186,8 +258,8 @@
     $("#decline-btn").href = waLink(a,
       `${a.greeting}, I regretfully decline the wedding invitation of ${a.firstName} & ${b.firstName}. ` +
       `Wishing you both a beautiful celebration!`);
-    $("#adults-count").textContent = counts.adults;
-    $("#children-count").textContent = counts.children;
+    $("#adults-count").textContent = num(counts.adults);
+    $("#children-count").textContent = num(counts.children);
     $("#rsvp-fallback").innerHTML = L.fallback(a.whatsappDisplay);
   }
 
@@ -197,13 +269,15 @@
     const y = start.getFullYear(), m = start.getMonth(), day = start.getDate();
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const monthName = start.toLocaleString("en-US", { month: "long", year: "numeric" });
-    let cells = ["Su","Mo","Tu","We","Th","Fr","Sa"].map((d) => `<th>${d}</th>`).join("");
+    const p = dateParts();
+    const monthName = `${p.month} ${num(p.year)}`;
+    const dow = new Intl.DateTimeFormat(LOCALES[lang], { weekday: "narrow" });
+    let cells = [0,1,2,3,4,5,6].map((i) => `<th>${dow.format(new Date(2027, 3, 4 + i))}</th>`).join("");
     let rows = `<tr>${cells}</tr><tr>` + "<td></td>".repeat(firstDow);
     const heart = `<svg viewBox="0 0 32 32"><path d="M16 28C6 20 3 14.5 3 10.2 3 6.4 5.9 4 9.2 4c2.8 0 5.3 1.6 6.8 4 1.5-2.4 4-4 6.8-4C26.1 4 29 6.4 29 10.2c0 4.3-3 9.8-13 17.8z" fill="#b23a48"/></svg>`;
     for (let d = 1; d <= daysInMonth; d++) {
       if ((firstDow + d - 1) % 7 === 0 && d > 1) rows += "</tr><tr>";
-      rows += d === day ? `<td class="day1">${heart}<span>${d}</span></td>` : `<td>${d}</td>`;
+      rows += d === day ? `<td class="day1">${heart}<span>${num(d)}</span></td>` : `<td>${num(d)}</td>`;
     }
     $("#calendar").innerHTML =
       `<div class="cal-title">${monthName}</div><table>${rows}</tr></table>`;
@@ -215,16 +289,16 @@
     const L = t();
     $("#countdown").innerHTML =
       [[d, L.days], [h, L.hours], [mi, L.mins], [s, L.secs]]
-        .map(([v, label]) => `<div><strong>${v}</strong><span>${label}</span></div>`).join("");
+        .map(([v, label]) => `<div><strong>${num(v)}</strong><span>${label}</span></div>`).join("");
   }
   $("#add-cal").addEventListener("click", () => {
     const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding//EN", "BEGIN:VEVENT",
       `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date().toISOString())}`,
       `DTSTART:${fmt(C.event.startISO)}`, `DTEND:${fmt(C.event.endISO)}`,
-      `SUMMARY:${first().firstName} & ${second().firstName} Wedding`,
+      `SUMMARY:${first().firstName} & ${second().firstName} ${t().weddingWord}`,
       `LOCATION:${C.event.venue}, ${C.event.venueCity}`,
-      `DESCRIPTION:Breakfast and lunch included. Indian vegetarian food.`,
+      `DESCRIPTION:${t().icsDesc}`,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -291,7 +365,7 @@
   $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
-    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
+    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));
 
   /* ---------- RSVP counts ---------- */
   $("#accept-btn").addEventListener("click", () => {
