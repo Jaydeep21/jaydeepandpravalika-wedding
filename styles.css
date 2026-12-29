@@ -125,8 +125,8 @@ img{max-width:100%;display:block}
 .hero-photo{flex:0 0 auto;overflow:hidden}
 .hero-photo img{width:100%;height:min(46dvh,68vw);object-fit:cover;object-position:47% 30%}
 .hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  position:relative;margin-top:-54px;padding:66px 20px calc(16px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(255,249,241,0),rgba(255,249,241,.92) 54px,var(--ivory) 110px,var(--blush))}
+  position:relative;margin-top:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,var(--ivory),var(--blush))}
 #invocations{margin:0 auto;color:#9a5a2e;line-height:1.7;display:flex;flex-wrap:wrap;
   justify-content:center;align-items:baseline;column-gap:.45em;row-gap:2px;
   max-width:100%;padding:0 8px;box-sizing:border-box;text-align:center}
@@ -180,20 +180,20 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
    or cropped. Section height follows the art's aspect (16:9 desktop,
    9:16 phone) so parents/mandap/fire show whole; compact semi-transparent
    title cards sit in the centre column, clear of the parents' faces. */
-#ceremony{position:relative;margin:40px 0;padding:44px 16px;overflow:hidden;
-  /* section sized to the 16:9 backdrop so contain shows it whole:
-     both parents, mandap and fire, never cropped or tiled */
-  min-height:min(56.25vw,94dvh);display:flex;align-items:center;
+#ceremony{position:relative;margin:0;width:100%;padding:28px 16px;overflow:hidden;
+  /* full-bleed: 100% width, at least 100dvh tall, backdrop covers the
+     whole section edge to edge (no margins/gaps) */
+  min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg{position:absolute;inset:0;
-  background:url('assets/parents-mandap-desktop.webp') 50% 50%/contain no-repeat;
-  opacity:.85}
+  background:url('assets/parents-mandap-desktop.webp') 50% 50%/cover no-repeat;
+  opacity:.92}
 .ceremony-inner{position:relative;width:min(400px,62vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(38px,10vw,62px)}
 html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(30px,7.5vw,42px)}
 .ceremony-head{background:rgba(255,252,246,.88);backdrop-filter:blur(2px);border:1px solid rgba(190,120,90,.22);
-  border-radius:20px;padding:16px 16px 12px;margin-bottom:14px;box-shadow:0 12px 28px rgba(120,70,45,.16)}
-.ceremony-intro{font-family:var(--font-serif);font-size:18.5px;color:#6d4a3e;line-height:1.55;margin:8px 0 6px}
+  border-radius:20px;padding:12px 14px 10px;margin-bottom:10px;box-shadow:0 12px 28px rgba(120,70,45,.16)}
+.ceremony-intro{font-family:var(--font-serif);font-size:17.5px;color:#6d4a3e;line-height:1.4;margin:4px 0 2px}
 #timeline{list-style:none;text-align:left;display:grid;gap:10px}
 #timeline li{display:flex;gap:12px;align-items:center;background:rgba(255,252,246,.88);
   backdrop-filter:blur(2px);
@@ -238,11 +238,17 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #mute{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:38px;height:38px;font-size:16px}
   /* portrait art contain at section aspect; 54vw card column keeps both
      mothers' faces clear at the edges */
-  #ceremony{min-height:177.78vw;padding:36px 10px} /* 9:16 portrait art, whole */
+  #ceremony{min-height:100dvh;padding:20px 8px}
   .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp')}
-  .ceremony-inner{width:54vw}
-  #timeline li{padding:9px 11px;gap:9px}
-  #timeline h3{font-size:19.5px}
+  .ceremony-inner{width:min(300px,62vw,calc(100vw - 150px))} /* ~62vw, capped so mothers stay clear at 320px */
+  .ceremony-inner h2{font-size:clamp(30px,9vw,40px)}
+  html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(24px,7vw,32px)}
+  .ceremony-head{padding:9px 10px 8px;margin-bottom:8px;border-radius:16px}
+  .ceremony-intro{font-size:15px;line-height:1.35}
+  #timeline{gap:7px}
+  #timeline li{padding:7px 10px;gap:8px;border-radius:13px}
+  #timeline .num{flex-basis:26px;height:26px;font-size:16px}
+  #timeline h3{font-size:16.5px;line-height:1.2}
   #toolbar{gap:6px;padding:9px 10px}
   #team-badge{font-size:13.5px}
   #change-side{font-size:12px;padding:4px 8px}
@@ -253,16 +259,24 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   :root{--garland-h:clamp(140px,20dvh,190px)}
   /* tablet portrait: portrait art contain, height capped so the section
      stays scrollable; card column clear of parents' faces */
-  #ceremony{min-height:min(177.78vw,118dvh)}
+  #ceremony{min-height:100dvh}
   .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp')}
   .ceremony-inner{width:min(400px,54vw)}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
-  .hero{min-height:calc(100dvh - 57px);justify-content:flex-end}
-  .hero-photo{position:absolute;inset:0}
-  .hero-photo img{height:100%;object-position:50% 30%}
-  .hero-copy{flex:none;margin-top:0;padding:110px 24px calc(18px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(255,249,241,0),rgba(255,249,241,.88) 42%,rgba(253,238,230,.97))}
+  /* desktop hero like phone: photo band on top (faces clear), all text
+     below on ivory — nothing overlays the faces */
+  .hero{min-height:100dvh}
+  .hero-photo{position:relative;flex:0 0 auto}
+  .hero-photo img{height:45dvh;object-position:50% 28%}
+  .hero-copy{flex:1;justify-content:center;margin-top:0;
+    padding:16px 24px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,var(--ivory),var(--blush))}
+  .stack-name{font-size:clamp(52px,8dvh,72px)}
+  .stack-parents{font-size:19px;margin-bottom:4px}
+  .stack-amp{font-size:30px}
+  .hero-meta{margin-top:8px;font-size:20px}
+  .scroll-cue{margin-top:2px;padding:8px 34px 6px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
