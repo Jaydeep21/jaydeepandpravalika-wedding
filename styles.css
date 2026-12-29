@@ -117,15 +117,22 @@ img{max-width:100%;display:block}
 #lang-switch button.active{background:var(--rose);color:#fff}
 
 
-/* full-bleed hero: photo edge-to-edge, copy on soft ivory gradient below it.
-   Portrait: photo band is capped by width (68vw) so cover-crop keeps both
-   faces whole (16:9 source; a 92dvh-tall portrait crop would cut them off),
-   and the gradient copy fills the rest of the ~92dvh hero. No blur bands. */
+/* Hero: the whole 16:9 illustration (1344x756) shown uncropped with
+   object-fit:contain in a tall band; a blurred copy of the same image
+   fills the leftover space so there are no hard bars and no cropped
+   faces/bodies. Copy sits below on soft ivory, never over the photo. */
 .hero{position:relative;z-index:16;text-align:center;padding:0;margin:0 auto;width:100%;max-width:none;
   min-height:92dvh;display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
-.hero-photo{flex:0 0 auto;overflow:hidden;pointer-events:none}
-.hero-photo img{width:100%;height:min(46dvh,68vw);object-fit:cover;object-position:47% 30%;pointer-events:none}
+.hero-photo{position:relative;flex:0 0 auto;height:58dvh;overflow:hidden;pointer-events:none;
+  display:grid;place-items:center;background:linear-gradient(180deg,var(--ivory),var(--blush))}
+.hero-photo::before{content:"";position:absolute;inset:-48px;
+  background:url('assets/couple-hero.webp') 50% 50%/cover no-repeat;
+  filter:blur(30px) saturate(1.05);transform:scale(1.08);opacity:.6}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(255,249,241,.55)}
+.hero-photo img{position:relative;z-index:1;display:block;width:100%;height:100%;
+  object-fit:contain;object-position:50% 50%;pointer-events:none}
 .hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   position:relative;margin-top:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
@@ -252,6 +259,12 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #timeline li{padding:7px 10px;gap:8px;border-radius:13px}
   #timeline .num{flex-basis:26px;height:26px;font-size:16px}
   #timeline h3{font-size:16.5px;line-height:1.2}
+  /* phone hero: 58dvh contain band (whole image, blurred fill), compact copy */
+  .hero-photo{height:58dvh}
+  .hero-copy{padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
+  .stack-name{font-size:clamp(42px,11vw,56px);line-height:1.22}
+  .stack-parents{font-size:16.5px;margin-bottom:4px}
+  .hero-meta{margin-top:8px;font-size:18px}
   #toolbar{gap:6px;padding:9px 10px}
   #team-badge{font-size:13.5px}
   #change-side{font-size:12px;padding:4px 8px}
@@ -267,15 +280,14 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .ceremony-inner{width:min(400px,54vw)}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
-  /* desktop hero like phone: photo band on top (faces clear), all text
-     below on ivory — nothing overlays the faces */
+  /* desktop hero: tall 68dvh band, whole illustration contain/centred
+     over its own blurred backdrop; compact copy below on ivory */
   .hero{min-height:100dvh}
-  .hero-photo{position:relative;flex:0 0 auto}
-  .hero-photo img{height:45dvh;object-position:50% 28%}
+  .hero-photo{height:68dvh}
   .hero-copy{flex:1;justify-content:center;margin-top:0;
-    padding:16px 24px calc(12px + env(safe-area-inset-bottom));
+    padding:12px 24px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,var(--ivory),var(--blush))}
-  .stack-name{font-size:clamp(52px,8dvh,72px)}
+  .stack-name{font-size:clamp(44px,6.5dvh,64px);line-height:1.2}
   .stack-parents{font-size:19px;margin-bottom:4px}
   .stack-amp{font-size:30px}
   .hero-meta{margin-top:8px;font-size:20px}
