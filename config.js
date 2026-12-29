@@ -9,6 +9,12 @@ window.WEDDING_CONFIG = {
     fullName: "Pravalika Udaikumar Domal",
     parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal",
     family: "Domal",
+    // Name translations follow the selected UI language (WhatsApp stays English).
+    names: {
+      en: { firstName: "Pravalika", parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal", family: "Domal" },
+      gu: { firstName: "પ્રવાલિકા", parents: "વનિતા ઉદયકુમાર ડોમલ & ઉદયકુમાર વિજયકુમાર ડોમલ", family: "ડોમલ" },
+      te: { firstName: "ప్రవాళిక", parents: "వనితా ఉదయ్‌కుమార్ డోమల్ & ఉదయ్‌కుమార్ విజయ్‌కుమార్ డోమల్", family: "డోమల్" },
+    },
     whatsapp: "19729793778",          // country code + number, digits only
     whatsappDisplay: "+1 972-979-3778",
     greeting: "Namaskaram",
@@ -24,6 +30,11 @@ window.WEDDING_CONFIG = {
     fullName: "Jaydeep Pritesh Dharamsey",
     parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey",
     family: "Dharamsey",
+    names: {
+      en: { firstName: "Jaydeep", parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey", family: "Dharamsey" },
+      gu: { firstName: "જયદીપ", parents: "જિનાલી પ્રિતેશ ધરમસે & પ્રિતેશ ભાલચંદ્ર ધરમસે", family: "ધરમસે" },
+      te: { firstName: "జయదీప్", parents: "జినాలి ప్రితేష్ ధరంసే & ప్రితేష్ భాలచంద్ర ధరంసే", family: "ధరంసే" },
+    },
     whatsapp: "12267244179",
     whatsappDisplay: "+1 226-724-4179",
     greeting: "Jai Jinendra",

@@ -181,7 +181,7 @@
       tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
       docTitle: "લગ્ન આમંત્રણ", weddingWord: "લગ્ન",
       icsDesc: "નાસ્તો અને બપોરનું ભોજન સહિત. ભારતીય શાકાહારી ભોજન.",
-      ganeshaAlt: "ભગવાન ગણેશ", coupleAlt: "Jaydeep અને Pravalika નું ચિત્ર",
+      ganeshaAlt: "ભગવાન ગણેશ", coupleAlt: "જયદીપ અને પ્રવાલિકા નું ચિત્ર",
       feetAlt: "કન્યા અને વરના પગનું ચિત્ર",
       chooseSide: "તમારી બાજુ પસંદ કરો", language: "ભાષા", toggleMusic: "સંગીત ચાલુ/બંધ કરો",
       sideOf: (n) => `${n} ની બાજુ`,
@@ -211,7 +211,7 @@
       tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
       docTitle: "వివాహ ఆహ్వానం", weddingWord: "వివాహం",
       icsDesc: "అల్పాహారం మరియు భోజనంతో సహా. భారతీయ శాఖాహార భోజనం.",
-      ganeshaAlt: "గణేశుడు", coupleAlt: "Jaydeep మరియు Pravalika చిత్రం",
+      ganeshaAlt: "గణేశుడు", coupleAlt: "జయదీప్ మరియు ప్రవాళిక చిత్రం",
       feetAlt: "వధూవరుల పాదాల చిత్రం",
       chooseSide: "మీ వైపు ఎంచుకోండి", language: "భాష", toggleMusic: "సంగీతం ఆన్/ఆఫ్ చేయండి",
       sideOf: (n) => `${n} వైపు`,
@@ -235,9 +235,12 @@
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
   const t = () => I18N[lang];
+  // Proper names render in the selected UI language everywhere on site;
+  // only the WhatsApp message text keeps the English names.
+  const nm = (person, field) => (person.names && person.names[lang] && person.names[lang][field]) || person[field];
 
   /* Language consistency: every guest-facing string follows the UI language;
-     only proper names stay as-is. Gujarati uses Gujarati digits. */
+     proper names are translated too (see nm()). Gujarati uses Gujarati digits. */
   const LOCALES = { en: "en-US", gu: "gu-IN", te: "te-IN" };
   const GU_DIGITS = "૦૧૨૩૪૫૬૭૮૯";
   const num = (v) => lang === "gu" ? String(v).replace(/\d/g, (d) => GU_DIGITS[d]) : String(v);
@@ -249,14 +252,16 @@
   }
   const dateLabel = () => { const p = dateParts(); return `${p.weekday}, ${num(p.day)} ${p.month} ${num(p.year)}`; };
 
-  $("#front-bride-name").textContent = C.bride.firstName;
-  $("#front-groom-name").textContent = C.groom.firstName;
+  $("#front-bride-name").textContent = nm(C.bride, "firstName");
+  $("#front-groom-name").textContent = nm(C.groom, "firstName");
+  $("#front-bride-img").alt = nm(C.bride, "firstName");
+  $("#front-groom-img").alt = nm(C.groom, "firstName");
   // front stage follows a previously chosen language too
   $(".tap-hint").textContent = t().tapHint;
   $(".ganesha").alt = t().ganeshaAlt;
   $("#front").setAttribute("aria-label", t().chooseSide);
-  $(".bride-person").setAttribute("aria-label", t().sideOf(C.bride.firstName));
-  $(".groom-person").setAttribute("aria-label", t().sideOf(C.groom.firstName));
+  $(".bride-person").setAttribute("aria-label", t().sideOf(nm(C.bride, "firstName")));
+  $(".groom-person").setAttribute("aria-label", t().sideOf(nm(C.groom, "firstName")));
 
   /* ---------- petals ---------- */
   if (!reduced) {
@@ -297,7 +302,7 @@
     $$("[data-i18n]").forEach((el) => { if (L[el.dataset.i18n]) el.textContent = L[el.dataset.i18n]; });
     $$("#lang-switch button").forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
 
-    $("#team-badge").textContent = L.team(a.firstName);
+    $("#team-badge").textContent = L.team(nm(a, "firstName"));
 
     const inv = $("#invocations");
     // Each invocation is its own nowrap span so wrapping happens only
@@ -313,14 +318,20 @@
     inv.lang = lang;
 
     // alt text / aria labels / front-stage hint follow the UI language too
-    document.title = `${C.groom.firstName} & ${C.bride.firstName} — ${L.docTitle}`;
+    document.title = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.content = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
+    $("#front-bride-name").textContent = nm(C.bride, "firstName");
+    $("#front-groom-name").textContent = nm(C.groom, "firstName");
+    $("#front-bride-img").alt = nm(C.bride, "firstName");
+    $("#front-groom-img").alt = nm(C.groom, "firstName");
     $(".ganesha").alt = L.ganeshaAlt;
     $(".hero-photo img").alt = L.coupleAlt;
     $(".feet").alt = L.feetAlt;
     $("#front").setAttribute("aria-label", L.chooseSide);
     $(".tap-hint").textContent = L.tapHint;
-    $(".bride-person").setAttribute("aria-label", L.sideOf(C.bride.firstName));
-    $(".groom-person").setAttribute("aria-label", L.sideOf(C.groom.firstName));
+    $(".bride-person").setAttribute("aria-label", L.sideOf(nm(C.bride, "firstName")));
+    $(".groom-person").setAttribute("aria-label", L.sideOf(nm(C.groom, "firstName")));
     $("#lang-switch").setAttribute("aria-label", L.language);
     muteBtn.setAttribute("aria-label", L.toggleMusic);
     $$("[data-step]").forEach((btn) => {
@@ -329,19 +340,19 @@
         "children_-1": "fewerChildren", "children_1": "moreChildren" }[k]]);
     });
 
-    $("#welcome").textContent = L.welcome(a.family);
+    $("#welcome").textContent = L.welcome(nm(a, "family"));
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#names-stack").innerHTML =
-      `<div class="stack-name">${a.firstName}</div>` +
-      `<p class="stack-parents">${rel(a)} ${a.parents}</p>` +
+      `<div class="stack-name">${nm(a, "firstName")}</div>` +
+      `<p class="stack-parents">${rel(a)} ${nm(a, "parents")}</p>` +
       `<div class="stack-amp">&amp;</div>` +
-      `<div class="stack-name">${b.firstName}</div>` +
-      `<p class="stack-parents">${rel(b)} ${b.parents}</p>`;
+      `<div class="stack-name">${nm(b, "firstName")}</div>` +
+      `<p class="stack-parents">${rel(b)} ${nm(b, "parents")}</p>`;
     $("#hero-date").textContent = dateLabel();
     $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#event-meta").textContent = L.meals;
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
-    $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
+    $("#closing-names").textContent = `${nm(a, "firstName")} & ${nm(b, "firstName")}`;
     $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
 
     $("#timeline").innerHTML = L.timeline.map((h, i) =>
@@ -394,7 +405,7 @@
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding//EN", "BEGIN:VEVENT",
       `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date().toISOString())}`,
       `DTSTART:${fmt(C.event.startISO)}`, `DTEND:${fmt(C.event.endISO)}`,
-      `SUMMARY:${first().firstName} & ${second().firstName} ${t().weddingWord}`,
+      `SUMMARY:${nm(first(), "firstName")} & ${nm(second(), "firstName")} ${t().weddingWord}`,
       `DESCRIPTION:${t().icsDesc}`,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");

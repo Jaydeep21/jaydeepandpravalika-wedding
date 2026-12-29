@@ -9,9 +9,11 @@
   --font-serif:'Cormorant Garamond','Noto Serif Gujarati','Noto Serif Telugu',Georgia,serif;
   --font-sans:'Jost','Noto Sans Gujarati','Noto Sans Telugu',system-ui,sans-serif;
 }
-html:lang(gu){--font-serif:'Noto Serif Gujarati','Cormorant Garamond',Georgia,serif;
+html:lang(gu){--font-script:'Noto Serif Gujarati',Georgia,serif;
+  --font-serif:'Noto Serif Gujarati','Cormorant Garamond',Georgia,serif;
   --font-sans:'Noto Sans Gujarati','Jost',system-ui,sans-serif}
-html:lang(te){--font-serif:'Noto Serif Telugu','Cormorant Garamond',Georgia,serif;
+html:lang(te){--font-script:'Noto Serif Telugu',Georgia,serif;
+  --font-serif:'Noto Serif Telugu','Cormorant Garamond',Georgia,serif;
   --font-sans:'Noto Sans Telugu','Jost',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;width:100%;overflow-x:hidden;overflow-x:clip}
@@ -255,3 +257,9 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .reveal{opacity:1;transform:none}
   .genda{animation:none}
 }
+
+/* Gujarati/Telugu names: Noto Serif (not Latin script), elegant weight/sizes */
+html:lang(gu) .person-name,html:lang(te) .person-name{font-weight:600;font-size:clamp(27px,7.4vw,42px);line-height:1.4}
+html:lang(gu) .stack-name,html:lang(te) .stack-name{font-weight:600;font-size:clamp(38px,10vw,64px);line-height:1.4}
+html:lang(gu) .closing-names,html:lang(te) .closing-names{font-weight:600;font-size:min(58px,10vw);line-height:1.45}
+html:lang(gu) .welcome,html:lang(te) .welcome{text-transform:none;letter-spacing:.02em}
