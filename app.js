@@ -5,59 +5,6 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* Front-stage garlands: swagged marigold + jasmine arcs across the top,
-     with strands hanging from each junction, each swaying on its own. */
-  (function buildGarlands() {
-    const host = $(".garlands");
-    if (!host) return;
-    const W = 1440, STEP = 180, SAG = 74;
-    const marigold = ["#f39c2c", "#e8862e", "#f7b733", "#ef9425"];
-    const flower = (x, y, r, kind, i) => {
-      const fill = kind === "jasmine" ? "#fffdf4" : kind === "rose" ? "#d65d7a" : marigold[i % marigold.length];
-      const core = kind === "jasmine" ? "#f2c14e" : kind === "rose" ? "#a83a55" : "#c25e08";
-      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="rgba(160,90,30,.25)" stroke-width="1"/>` +
-        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.42).toFixed(1)}" fill="${core}"/>`;
-    };
-    let svg = `<svg viewBox="0 0 ${W} 320" preserveAspectRatio="xMidYMin slice" aria-hidden="true">`;
-    // corner flower clusters
-    [[-6, -6], [W + 6, -6]].forEach(([cx, cy], side) => {
-      for (let i = 0; i < 9; i++) {
-        const a = (i / 8) * Math.PI * 0.55 + (side ? Math.PI * 0.45 : 0);
-        const d = 34 + (i % 3) * 30;
-        svg += flower(cx + Math.cos(a) * d * (side ? -1 : 1), cy + Math.abs(Math.sin(a)) * d + 18,
-          20 - (i % 3) * 3, i % 3 === 1 ? "rose" : i % 3 === 2 ? "jasmine" : "marigold", i);
-      }
-    });
-    // swagged arcs across the top
-    for (let x = 0; x < W; x += STEP) {
-      const dur = (4.6 + (x / STEP % 3) * 0.7).toFixed(2);
-      svg += `<g class="swag" style="animation-duration:${dur}s;animation-delay:-${(x / STEP * 0.9).toFixed(2)}s">`;
-      const n = 15;
-      for (let i = 0; i <= n; i++) {
-        const t = i / n;
-        const px = x + STEP * t;
-        const py = 6 + 2 * SAG * t * (1 - t); // quadratic sag, deepest mid-arc
-        svg += flower(px, py, 12.5, i % 2 ? "jasmine" : "marigold", i + x / STEP);
-        if (i % 5 === 2) svg += flower(px, py + 17, 8, "rose", i);
-      }
-      svg += "</g>";
-    }
-    // hanging strands at each junction, independent sway + length
-    const lengths = [196, 138, 224, 158, 238, 158, 224, 138, 196];
-    for (let j = 0; j <= W / STEP; j++) {
-      const x = j * STEP, len = lengths[j % lengths.length];
-      const dur = (3.4 + (j % 4) * 0.55).toFixed(2);
-      svg += `<g class="strand" style="animation-duration:${dur}s;animation-delay:-${(j * 0.63).toFixed(2)}s">`;
-      const count = Math.floor(len / 25);
-      for (let i = 0; i <= count; i++) {
-        svg += flower(x, 10 + i * 25, i === count ? 10 : 11.5,
-          i === count ? "rose" : (i + j) % 2 ? "jasmine" : "marigold", i + j);
-      }
-      svg += "</g>";
-    }
-    host.innerHTML = svg + "</svg>";
-  })();
-
   const I18N = {
     en: {
       saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View Map",
@@ -67,9 +14,10 @@
       adults: "Adults attending", children: "Children attending (under 12 years)",
       sendWhatsApp: "Send via WhatsApp", cantWait: "We can’t wait to celebrate with you",
       welcome: (f) => `The ${f} family warmly welcomes you`,
-      sonOf: "Son of", daughterOf: "Daughter of", team: (n) => `Team ${n}`,
+      sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
+      calendarSummary: (a, b) => `${a} & ${b} Wedding`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
-      fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
+      fallback: () => "WhatsApp not opening? Please contact the family directly.",
       timeline: [
         ["Welcome, breakfast & Ganesh puja", "Guests arrive to a warm welcome and breakfast, and the ceremony begins with prayers to Lord Ganesha."],
         ["Garland exchange", "The bride and groom exchange flower garlands — a joyful moment, often with family cheering them on."],
@@ -88,8 +36,9 @@
       sendWhatsApp: "WhatsApp પર મોકલો", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
+      calendarSummary: (a, b) => `${a} અને ${b}ના લગ્ન`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
-      fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
+      fallback: () => "WhatsApp ન ખુલતું હોય તો કૃપા કરીને પરિવારનો સીધો સંપર્ક કરો.",
       timeline: [
         ["સ્વાગત, નાસ્તો અને ગણેશ પૂજા", "મહેમાનોનું હાર્દિક સ્વાગત અને નાસ્તો, અને વિધિની શરૂઆત ભગવાન ગણેશની પ્રાર્થનાથી થાય છે."],
         ["વરમાળા", "કન્યા અને વર ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેનો આનંદમય ક્ષણ."],
@@ -108,8 +57,9 @@
       sendWhatsApp: "WhatsApp ద్వారా పంపండి", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
+      calendarSummary: (a, b) => `${a} & ${b} వివాహం`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
-      fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
+      fallback: () => "WhatsApp తెరవకపోతే, దయచేసి కుటుంబాన్ని నేరుగా సంప్రదించండి.",
       timeline: [
         ["స్వాగతం, అల్పాహారం & గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
         ["దండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
@@ -123,11 +73,118 @@
 
   let side = sessionStorage.getItem("side") || null;   // 'bride' | 'groom'
   let lang = sessionStorage.getItem("lang") || "en";
+  let transitionStarted = false;
+  let rsvpSelecting = false;
   const counts = { adults: 2, children: 0 };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- hanging flower garlands ---------- */
+  function flowerMarkup(kind) {
+    const palette = {
+      marigold: { petal: ["#ffb52f", "#ef810c"], edge: "#c55e08", center: "#ffd653" },
+      jasmine: { petal: ["#fff9e8", "#f1e2bb"], edge: "#c8b487", center: "#e9b521" },
+      rose: { petal: ["#f26086", "#cc315e"], edge: "#9f2148", center: "#ffd77b" },
+      softJasmine: { petal: ["#fffdf9", "#f7eeee"], edge: "#d9c9c3", center: "#e8d5d0" },
+      softRose: { petal: ["#f8e6e8", "#f3eeee"], edge: "#d9bec1", center: "#ead5c8" },
+    }[kind];
+    const petals = Array.from({ length: 10 }, (_, index) =>
+      `<path d="M20 3 C15 2 13 9 20 17 C27 9 25 2 20 3Z" transform="rotate(${index * 36} 20 20)" fill="${palette.petal[index % 2]}" stroke="${palette.edge}" stroke-width="1.15"/>`
+    ).join("");
+    return `<svg class="flower-art" viewBox="0 0 40 40" aria-hidden="true"><g>${petals}</g><circle cx="20" cy="20" r="7" fill="${palette.edge}"/><circle cx="20" cy="20" r="4.5" fill="${palette.center}"/><circle cx="18.5" cy="18.5" r="1.1" fill="#fff5c2"/></svg>`;
+  }
+  const garlandField = $("#garland-field");
+  const garlands = [];
+  function buildGarlands() {
+    if (!garlandField) return;
+    garlandField.replaceChildren();
+    garlands.length = 0;
+    const width = window.innerWidth;
+    const count = width < 560 ? 8 : width < 900 ? 14 : width < 1500 ? 20 : 26;
+    const positions = Array.from({ length: count }, (_, index) => 3 + index * (94 / Math.max(1, count - 1)));
+    positions.forEach((left, index) => {
+      const strand = document.createElement("div");
+      strand.className = `garland ${index % 2 ? "jasmine" : "marigold"}`;
+      strand.style.left = `${left}%`;
+      const lengthVh = 27 + (index * 13 % 22);
+      strand.style.setProperty("--length", `${lengthVh}vh`);
+      const flowerCount = Math.max(8, Math.round(lengthVh * innerHeight / 2500));
+      for (let i = 0; i < flowerCount; i++) {
+        const flower = document.createElement("span");
+        flower.className = "garland-flower";
+        flower.style.animationDelay = `${i * 75}ms`;
+        const kind = i === flowerCount - 1 ? "rose" : index % 2 ? "jasmine" : "marigold";
+        flower.innerHTML = flowerMarkup(kind);
+        strand.appendChild(flower);
+      }
+      garlandField.appendChild(strand);
+      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91, hovered: false });
+    });
+  }
+  buildGarlands();
+  let garlandResizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(garlandResizeTimer);
+    garlandResizeTimer = setTimeout(buildGarlands, 120);
+  }, { passive: true });
+  $("#genda").innerHTML = flowerMarkup("marigold");
+  let pointerX = null, lastPointerAt = 0, lastFrameAt = 0;
+  $("#front").addEventListener("pointermove", (event) => {
+    for (const garland of garlands) {
+      const rect = garland.element.getBoundingClientRect();
+      garland.hovered = event.clientX >= rect.left - 12 && event.clientX <= rect.right + 12 &&
+        event.clientY >= rect.top - 8 && event.clientY <= rect.bottom + 8;
+      garland.element.classList.toggle("hovered", garland.hovered);
+    }
+    if (reduced) return;
+    const now = performance.now();
+    if (pointerX !== null && lastPointerAt) {
+      const elapsed = Math.max(0.016, (now - lastPointerAt) / 1000);
+      const speed = Math.max(-700, Math.min(700, (event.clientX - pointerX) / elapsed));
+      for (const garland of garlands) {
+        const proximity = Math.max(0, 1 - Math.abs(event.clientX - garland.anchorX) / 300);
+        garland.velocity += speed * proximity * 0.00012;
+      }
+    }
+    pointerX = event.clientX;
+    lastPointerAt = now;
+  }, { passive: true });
+  $("#front").addEventListener("pointerleave", () => {
+    for (const garland of garlands) {
+      garland.hovered = false;
+      garland.element.classList.remove("hovered");
+    }
+  });
+  function swayGarlands(now) {
+    const dt = lastFrameAt ? Math.min(0.05, (now - lastFrameAt) / 1000) : 0.016;
+    lastFrameAt = now;
+    if (!reduced) {
+      for (const garland of garlands) {
+        const seconds = now / 1000;
+        const breeze = Math.sin(seconds * 0.42 + garland.phase) * 0.32 +
+          Math.sin(seconds * 0.21 + garland.phase * 1.4) * 0.12 +
+          (garland.hovered ? Math.sin(seconds * 0.62 + garland.phase) * 1.6 : 0);
+        garland.velocity += ((breeze - garland.angle) * 2.4 - garland.velocity * 2.6) * dt;
+        garland.angle += garland.velocity * dt;
+        const limit = garland.hovered ? 2.2 : 0.7;
+        garland.angle = Math.max(-limit, Math.min(limit, garland.angle));
+        garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
+      }
+    }
+    requestAnimationFrame(swayGarlands);
+  }
+  requestAnimationFrame(swayGarlands);
+
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
+  const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
+  const displayFamilyName = (person) => person.localizedFamilyNames?.[lang] || person.family;
+  const displayParents = (person) => person.localizedParents?.[lang] || person.parents;
+  const numberLocale = () => ({ en: "en-US", gu: "gu-IN-u-nu-gujr", te: "te-IN-u-nu-telu" })[lang] || lang;
+  const formatNumber = (value) => new Intl.NumberFormat(numberLocale(), { useGrouping: false }).format(value);
+  const localizeDigits = (value) => String(value).replace(/\d/g, (digit) => formatNumber(Number(digit)));
+  const displayEventDateTime = () => localizeDigits(C.event.localizedDateTimes?.[lang] || `${C.event.dateLabel} · ${C.event.timeLabel}`);
+  const displayEventVenue = () => C.event.localizedVenues?.[lang] || `${C.event.venue}, ${C.event.venueCity}`;
+  const displayEventMeals = () => C.event.localizedMeals?.[lang] || C.event.meals;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -150,17 +207,40 @@
   /* ---------- music (starts at 0:21, loops back to 0:21) ---------- */
   const audio = $("#music"), muteBtn = $("#mute");
   audio.src = C.music.src;
-  function startMusic() {
-    const begin = () => { try { audio.currentTime = C.music.startAtSeconds; } catch (e) {} audio.play().catch(() => {}); };
-    if (audio.readyState >= 1) begin();
-    else audio.addEventListener("loadedmetadata", begin, { once: true });
-    muteBtn.hidden = false;
+  function updateMusicButton() {
+    const label = audio.paused ? "Play background music" : audio.muted ? "Unmute background music" : "Mute background music";
+    muteBtn.textContent = audio.paused ? "▶" : "♪";
+    muteBtn.classList.toggle("muted", !audio.paused && audio.muted);
+    muteBtn.setAttribute("aria-label", label);
+    muteBtn.title = label;
   }
-  audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().catch(() => {}); });
+  function seekToMusicStart() {
+    if (audio.currentTime < C.music.startAtSeconds || audio.currentTime >= audio.duration) {
+      audio.currentTime = C.music.startAtSeconds;
+    }
+  }
+  function startMusic() {
+    if (audio.readyState >= 1) seekToMusicStart();
+    else audio.addEventListener("loadedmetadata", seekToMusicStart, { once: true });
+    audio.play().then(updateMusicButton).catch(updateMusicButton);
+  }
+  audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().then(updateMusicButton).catch(updateMusicButton); });
+  audio.addEventListener("play", updateMusicButton);
+  audio.addEventListener("pause", updateMusicButton);
+  audio.addEventListener("volumechange", updateMusicButton);
+  updateMusicButton();
   muteBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.muted = false;
+      if (audio.readyState >= 1) seekToMusicStart();
+      else audio.addEventListener("loadedmetadata", seekToMusicStart, { once: true });
+      audio.play().then(updateMusicButton).catch(updateMusicButton);
+      return;
+    }
     audio.muted = !audio.muted;
-    muteBtn.classList.toggle("muted", audio.muted);
+    updateMusicButton();
   });
+  startMusic();
 
   /* ---------- render inside ---------- */
   function waLink(person, text) {
@@ -172,29 +252,33 @@
     $$("[data-i18n]").forEach((el) => { if (L[el.dataset.i18n]) el.textContent = L[el.dataset.i18n]; });
     $$("#lang-switch button").forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
 
-    $("#team-badge").textContent = L.team(a.firstName);
-    $("#edge-bride").className = "edge edge-left " + (side === "bride" ? "selected" : "faded");
-    $("#edge-groom").className = "edge edge-right " + (side === "groom" ? "selected" : "faded");
+    $("#front-bride-name").textContent = displayName(C.bride);
+    $("#front-groom-name").textContent = displayName(C.groom);
+    $("#team-badge").textContent = L.team(displayName(a));
 
     const inv = $("#invocations");
     if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
-    else { inv.innerHTML = C.bride.invocations.join("<br>"); inv.className = "large"; }
+    else { inv.textContent = C.bride.invocations.join(" "); inv.className = "large"; }
 
-    $("#welcome").textContent = L.welcome(a.family);
-    $("#couple-names").textContent = `${a.firstName} & ${b.firstName}`;
+    $("#welcome").textContent = L.welcome(displayFamilyName(a));
+    $("#couple-names").textContent = `${displayName(a)} & ${displayName(b)}`;
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#parents-line").innerHTML =
-      `${rel(a)} ${a.parents}<br>${rel(b)} ${b.parents}`;
-    $("#hero-date").textContent = `${C.event.dateLabel} · ${C.event.timeLabel}`;
-    $("#hero-venue").textContent = `${C.event.venue}, ${C.event.venueCity}`;
-    $("#event-meta").textContent = C.event.meals;
+      `${rel(a)} ${displayParents(a)}<br>${rel(b)} ${displayParents(b)}`;
+    $("#hero-date").textContent = displayEventDateTime();
+    $("#hero-venue").textContent = displayEventVenue();
+    $("#event-meta").textContent = displayEventMeals();
     $("#maps-btn").href = C.event.mapsUrl;
-    $("#rsvp-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}, ${C.event.venueCity}`;
-    $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
-    $("#closing-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}`;
+    $("#rsvp-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
+    $("#closing-names").textContent = `${displayName(a)} & ${displayName(b)}`;
+    $("#closing-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
 
-    $("#timeline").innerHTML = L.timeline.map(([h, p], i) =>
-      `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
+    const ceremonyTitles = side === "groom"
+      ? [L.timeline[0][0], L.timeline[1][0], lang === "gu" ? "હસ્તમેળાપ" : "Hastmelap", lang === "gu" ? "સાત ફેરા" : "Pheras", lang === "gu" ? "વિદાય" : "Vidai", L.timeline[5][0]]
+      : L.timeline.map(([heading]) => heading).map((heading, index) =>
+        index === 3 ? (lang === "te" ? "తలంబ్రాలు" : "Talambralu") : heading);
+    $("#timeline").innerHTML = ceremonyTitles.map((heading, i) =>
+      `<li><span class="num">${i + 1}</span><h3>${heading}</h3></li>`).join("");
 
     // WhatsApp RSVP (message stays in English, greeting + name order follow side)
     const acceptText =
@@ -207,7 +291,8 @@
       `Wishing you both a beautiful celebration!`);
     $("#adults-count").textContent = counts.adults;
     $("#children-count").textContent = counts.children;
-    $("#rsvp-fallback").innerHTML = L.fallback(a.whatsappDisplay);
+    $("#rsvp-fallback").textContent = L.fallback();
+    $("#send-whatsapp").textContent = rsvpSelecting ? L.joyfullyAccept : L.sendWhatsApp;
   }
 
   /* ---------- calendar + countdown ---------- */
@@ -216,13 +301,20 @@
     const y = start.getFullYear(), m = start.getMonth(), day = start.getDate();
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const monthName = start.toLocaleString("en-US", { month: "long", year: "numeric" });
-    let cells = ["Su","Mo","Tu","We","Th","Fr","Sa"].map((d) => `<th>${d}</th>`).join("");
+    const locale = numberLocale();
+    const monthName = start.toLocaleString(locale, { month: "long", year: "numeric" });
+    const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    const numberFormat = new Intl.NumberFormat(locale, { useGrouping: false });
+    const cells = Array.from({ length: 7 }, (_, index) => {
+      const sunday = new Date(2023, 0, 1 + index, 12);
+      return `<th>${weekdayFormat.format(sunday)}</th>`;
+    }).join("");
     let rows = `<tr>${cells}</tr><tr>` + "<td></td>".repeat(firstDow);
     const heart = `<svg viewBox="0 0 32 32"><path d="M16 28C6 20 3 14.5 3 10.2 3 6.4 5.9 4 9.2 4c2.8 0 5.3 1.6 6.8 4 1.5-2.4 4-4 6.8-4C26.1 4 29 6.4 29 10.2c0 4.3-3 9.8-13 17.8z" fill="#b23a48"/></svg>`;
     for (let d = 1; d <= daysInMonth; d++) {
       if ((firstDow + d - 1) % 7 === 0 && d > 1) rows += "</tr><tr>";
-      rows += d === day ? `<td class="day1">${heart}<span>${d}</span></td>` : `<td>${d}</td>`;
+      const dayLabel = numberFormat.format(d);
+      rows += d === day ? `<td class="day1">${heart}<span>${dayLabel}</span></td>` : `<td>${dayLabel}</td>`;
     }
     $("#calendar").innerHTML =
       `<div class="cal-title">${monthName}</div><table>${rows}</tr></table>`;
@@ -234,16 +326,16 @@
     const L = t();
     $("#countdown").innerHTML =
       [[d, L.days], [h, L.hours], [mi, L.mins], [s, L.secs]]
-        .map(([v, label]) => `<div><strong>${v}</strong><span>${label}</span></div>`).join("");
+        .map(([v, label]) => `<div><strong>${formatNumber(v)}</strong><span>${label}</span></div>`).join("");
   }
   $("#add-cal").addEventListener("click", () => {
     const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding//EN", "BEGIN:VEVENT",
       `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date().toISOString())}`,
       `DTSTART:${fmt(C.event.startISO)}`, `DTEND:${fmt(C.event.endISO)}`,
-      `SUMMARY:${first().firstName} & ${second().firstName} Wedding`,
-      `LOCATION:${C.event.venue}, ${C.event.venueCity}`,
-      `DESCRIPTION:Breakfast and lunch included. Indian vegetarian food.`,
+      `SUMMARY:${t().calendarSummary(displayName(first()), displayName(second()))}`,
+      `LOCATION:${displayEventVenue()}`,
+      `DESCRIPTION:${displayEventMeals()}`,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -253,6 +345,8 @@
 
   /* ---------- enter / switch side ---------- */
   function enter(chosen, animate) {
+    if (transitionStarted) return;
+    transitionStarted = true;
     side = chosen;
     sessionStorage.setItem("side", side);
     render(); buildCalendar(); tickCountdown();
@@ -264,19 +358,37 @@
       observeReveals();
     };
     if (animate && !reduced) {
-      // groom throws the genda phool to the bride, petal burst, then glide in
+      // A short wrist flick leads the flower into its throw arc.
       const genda = $("#genda");
-      const from = genda.getBoundingClientRect();
-      const brideImg = $(".bride-person img").getBoundingClientRect();
-      const dx = brideImg.left + brideImg.width * 0.72 - from.left;
-      const dy = brideImg.top + brideImg.height * 0.34 - from.top;
+      const groom = $(".groom-person");
+      groom.classList.add("throwing");
       genda.style.animation = "none";
-      const anim = genda.animate([
-        { transform: "translate(0,0) rotate(0deg)" },
-        { transform: `translate(${dx / 2}px,${dy - 130}px) rotate(300deg)`, offset: 0.55 },
-        { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
-      ], { duration: 850, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
-      anim.onfinish = () => { burst(brideImg.left + brideImg.width * 0.72, brideImg.top + brideImg.height * 0.34); setTimeout(show, 320); };
+      setTimeout(() => {
+        const from = genda.getBoundingClientRect();
+        const brideImg = $(".bride-person img").getBoundingClientRect();
+        const impactX = brideImg.left + brideImg.width * 0.72;
+        const impactY = brideImg.top + brideImg.height * 0.34;
+        const dx = impactX - from.left;
+        const dy = impactY - from.top;
+        const anim = genda.animate([
+          { transform: "translate(0,-20px) rotate(0deg)" },
+          { transform: `translate(${dx * 0.12}px,${dy - 145}px) rotate(150deg)`, offset: 0.2 },
+          { transform: `translate(${dx * 0.58}px,${dy - 165}px) rotate(360deg)`, offset: 0.63 },
+          { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
+        ], { duration: 1050, easing: "cubic-bezier(.25,.6,.4,1)", fill: "forwards" });
+        anim.onfinish = () => {
+          burst(impactX, impactY);
+          $(".bride-person").classList.add("hit-reaction");
+          const drop = Math.max(80, window.innerHeight - impactY - 24);
+          const fall = genda.animate([
+            { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
+            { transform: `translate(${dx + 22}px,${dy + drop}px) rotate(820deg)` },
+          ], { duration: 520, easing: "cubic-bezier(.45,0,.8,.45)", fill: "forwards" });
+          fall.onfinish = () => genda.classList.add("fallen");
+          setTimeout(() => $(".bride-person").classList.add("running"), 430);
+          setTimeout(show, 1520);
+        };
+      }, 105);
     } else show();
     if (animate) startMusic();
   }
@@ -294,16 +406,16 @@
     }
   }
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
-  $("#edge-bride").addEventListener("click", () => { side = "bride"; sessionStorage.setItem("side", side); render(); });
-  $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
-    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
+    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));
 
   /* ---------- RSVP counts ---------- */
   $("#accept-btn").addEventListener("click", () => {
+    rsvpSelecting = true;
     $("#counts").hidden = false;
     $("#accept-btn").hidden = true;
+    $("#send-whatsapp").textContent = t().joyfullyAccept;
     $("#counts").scrollIntoView?.({ behavior: reduced ? "auto" : "smooth", block: "center" });
   });
   $$("[data-step]").forEach((btn) => btn.addEventListener("click", () => {
@@ -319,10 +431,6 @@
       if (e.isIntersecting) e.target.classList.add("in");
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
-    // couple grows beside parents while ceremony is on screen
-    const cio = new IntersectionObserver((es) => es.forEach((e) =>
-      document.body.classList.toggle("at-ceremony", e.isIntersecting)), { threshold: 0.18 });
-    cio.observe($("#ceremony"));
   }
 
   setInterval(tickCountdown, 1000);
