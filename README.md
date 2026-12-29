@@ -52,15 +52,14 @@ countdown, add-to-calendar file and WhatsApp messages all derive from it.
   phool (marigold); tapping either character throws it to the bride with a
   petal burst, starts the music, and enters the invitation.
 - **Side-aware content:** name order, family welcome, invocations, team badge
-  and the WhatsApp RSVP number/greeting flip by chosen side. Tapping the
-  characters at the screen edges switches side live.
+  and WhatsApp RSVP recipient/greeting flip by chosen side. Use **Change side**
+  in the toolbar to switch.
 - **Languages:** EN / ગુજરાતી / తెలుగు switcher (inside only, English default).
-- **Ceremony:** six-step timeline over a faded parents-at-the-mandap backdrop;
-  the couple grows to stand beside their parents while it is on screen.
+- **Ceremony:** six-step timeline over a faded parents-at-the-mandap backdrop.
 - **RSVP:** *Joyfully Accept* reveals Adults (1–10) and Children under 12
-  (0–10) steppers, then *Send via WhatsApp* with the counts in the message.
-  *Regretfully Decline* is a direct WhatsApp link. A fallback line shows the
-  number if WhatsApp doesn't open.
+  (0–10) steppers, then another *Joyfully Accept* button sends the counts via
+  WhatsApp. *Regretfully Decline* is a direct WhatsApp link. The fallback line
+  does not display a phone number.
 - **Music:** invisible piano track, starts at 0:21 and loops back to 0:21,
   floating mute toggle.
 - Responsive phone → desktop, respects `prefers-reduced-motion`.

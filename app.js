@@ -170,8 +170,6 @@
     $$("#lang-switch button").forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
 
     $("#team-badge").textContent = L.team(a.firstName);
-    $("#edge-bride").className = "edge edge-left " + (side === "bride" ? "selected" : "faded");
-    $("#edge-groom").className = "edge edge-right " + (side === "groom" ? "selected" : "faded");
 
     const inv = $("#invocations");
     if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
@@ -312,8 +310,6 @@
     }
   }
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
-  $("#edge-bride").addEventListener("click", () => { side = "bride"; sessionStorage.setItem("side", side); render(); });
-  $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
@@ -339,10 +335,6 @@
       if (e.isIntersecting) e.target.classList.add("in");
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
-    // couple grows beside parents while ceremony is on screen
-    const cio = new IntersectionObserver((es) => es.forEach((e) =>
-      document.body.classList.toggle("at-ceremony", e.isIntersecting)), { threshold: 0.18 });
-    cio.observe($("#ceremony"));
   }
 
   setInterval(tickCountdown, 1000);

@@ -138,21 +138,6 @@ img{max-width:100%;display:block}
 #lang-switch button{padding:4px 7px;border-radius:999px}
 #lang-switch button.active{background:var(--rose);color:#fff}
 
-/* edge characters */
-.edge{position:fixed;bottom:0;z-index:15;padding:0;transition:all .8s cubic-bezier(.3,.7,.3,1);
-  -webkit-tap-highlight-color:transparent}
-.edge img{height:34dvh;width:auto;filter:drop-shadow(0 8px 14px rgba(150,80,50,.3))}
-.edge-left{left:0;transform:translateX(-46%)}
-.edge-right{right:0;transform:translateX(46%)}
-.edge-right img{height:35.7dvh}
-.edge.faded{opacity:.45;filter:saturate(.75)}
-.edge.selected{opacity:1}
-/* ceremony: couple grows to parents' size beside them */
-body.at-ceremony .edge img{height:72dvh}
-body.at-ceremony .edge-right img{height:75.6dvh}
-body.at-ceremony .edge-left{transform:translateX(6%)}
-body.at-ceremony .edge-right{transform:translateX(-6%)}
-
 .hero{text-align:center;padding:0 0 30px;max-width:none;margin:0 auto}
 .hero-photo{
   position:relative;width:100vw;height:calc(100svh - 52px);margin-inline:calc(50% - 50vw);
@@ -168,7 +153,7 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 #invocations.small{font-size:12.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #invocations.large{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
 .welcome{margin-top:14px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
-.hero h1{font-size:clamp(40px,9vw,72px);line-height:1.1;margin:8px 0;white-space:nowrap}
+.hero h1{font-size:clamp(29px,8.6vw,72px);line-height:1.1;margin:8px 0;white-space:nowrap}
 .parents{color:var(--muted);font-size:15.5px;line-height:1.65}
 .hero-meta{margin-top:16px;font-size:18px;line-height:1.6}
 .scroll-cue{margin-top:26px;font-size:11px;letter-spacing:.35em;color:var(--muted)}
@@ -208,7 +193,7 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 .ceremony-bg{position:absolute;inset:0;background:url('assets/parents-mandap.webp') center/cover no-repeat;
   opacity:.45;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.ceremony-inner{position:relative;max-width:min(480px,76vw);margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;max-width:min(760px,90vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(32px,6vw,44px)}
 .ceremony-intro{color:#6d4a3e;line-height:1.65;margin:10px 0 24px}
 #timeline{list-style:none;text-align:left;display:grid;gap:14px}
@@ -244,12 +229,23 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:560px){
-  .edge img{height:26dvh}.edge-right img{height:27.3dvh}
-  body.at-ceremony .edge img{height:52dvh}
-  body.at-ceremony .edge-right img{height:54.6dvh}
-  .hero-photo{height:calc(100svh - 48px)}
+  #toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"team language" "change change";
+    gap:6px 8px;padding:8px 10px}
+  #team-badge{grid-area:team;font-size:13px}
+  #change-side{grid-area:change;justify-self:center;font-size:12px;padding:3px 9px}
+  #lang-switch{grid-area:language;gap:3px;font-size:12px}
+  #lang-switch button{padding:3px 6px}
+  .hero-photo{height:calc(100svh - 68px)}
   .hero-photo img{object-fit:contain}
+  .hero h1{white-space:normal}
   #invocations.small{white-space:normal}
+  #countdown{gap:8px;flex-wrap:wrap}
+  #countdown div{min-width:52px}
+  .card{margin:18px 12px;padding:24px 16px}
+  #ceremony{margin:26px 0;padding:40px 12px}
+  .ceremony-inner{max-width:100%}
+  #timeline li{gap:10px;padding:13px 12px}
+  #timeline .num{flex-basis:32px;height:32px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
