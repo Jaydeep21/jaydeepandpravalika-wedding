@@ -252,6 +252,10 @@
   /* ---------- music (starts at 0:21, loops back to 0:21) ---------- */
   const audio = $("#music"), muteBtn = $("#mute");
   audio.src = C.music.src;
+  // Button is always visible (front + inside). It used to stay `hidden`
+  // until startMusic(), so an in-session return (enter(side, false),
+  // no autoplay) left the inside with no audio button at all.
+  muteBtn.hidden = false;
   function startMusic() {
     const begin = () => { try { audio.currentTime = C.music.startAtSeconds; } catch (e) {} audio.play().catch(() => {}); };
     if (audio.readyState >= 1) begin();
@@ -260,8 +264,17 @@
   }
   audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().catch(() => {}); });
   muteBtn.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    muteBtn.classList.toggle("muted", audio.muted);
+    if (audio.paused) {
+      // Not started yet (front stage, or in-session return): tap = play.
+      audio.muted = false;
+      muteBtn.classList.remove("muted");
+      muteBtn.setAttribute("aria-pressed", "false");
+      startMusic();
+    } else {
+      audio.muted = !audio.muted;
+      muteBtn.classList.toggle("muted", audio.muted);
+      muteBtn.setAttribute("aria-pressed", String(audio.muted));
+    }
   });
 
   /* ---------- render inside ---------- */
@@ -389,6 +402,7 @@
   let entering = false;
   function enter(chosen, animate) {
     if (entering) return; entering = true;
+    muteBtn.hidden = false; // never vanish inside, animated entry or not
     side = chosen;
     sessionStorage.setItem("side", side);
     render(); buildCalendar(); tickCountdown();
