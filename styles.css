@@ -164,13 +164,14 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
 .btn-big{display:block;width:100%;max-width:420px;margin:14px auto 0;padding:15px 24px;font-size:17px;text-align:center}
 .btn-wa{background:#25a35a;box-shadow:0 8px 18px rgba(37,163,90,.3)}
 
-/* ceremony over parents-mandap backdrop: full-bleed cover art, compact
-   semi-transparent title cards in the centre column, and a second copy of
-   the SAME art (.ceremony-parents, identical size/position so it aligns
-   pixel-for-pixel) layered ABOVE the cards, masked with two feathered
-   ellipses around the two mothers — so both mothers (bride's mom in
-   green/gold on the left, groom's mom in red/gold on the right) render on
-   top of the card layer and are never covered by it. */
+/* ceremony over parents-mandap backdrop: image first, NO white cards.
+   Backdrop at full opacity; heading/step panels are only a very light
+   warm peach/amber translucent tint (no ivory/white fill, no backdrop
+   blur) so the art shows through. A second copy of the SAME art
+   (.ceremony-parents, identical size/position) sits ABOVE the panel
+   fills, masked with feathered ellipses around the two mothers, while
+   the text and number chips are layered above that overlay — mothers'
+   bodies stay visible at the sides, text/chips never clipped. */
 #ceremony{position:relative;margin:0;width:100%;padding:28px 16px;overflow:hidden;
   /* full-bleed: 100% width, at least 100dvh tall, backdrop covers the
      whole section edge to edge (no margins/gaps) */
@@ -178,26 +179,34 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;
   background:url('assets/parents-mandap-desktop.webp') 50% 50%/cover no-repeat;
-  opacity:.92}
+  opacity:1}
 .ceremony-parents{z-index:3;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 12% 36% at 21% 67%,#000 58%,transparent 72%),
                      radial-gradient(ellipse 12% 36% at 78% 67%,#000 58%,transparent 72%);
           mask-image:radial-gradient(ellipse 12% 36% at 21% 67%,#000 58%,transparent 72%),
                      radial-gradient(ellipse 12% 36% at 78% 67%,#000 58%,transparent 72%)}
-.ceremony-inner{position:relative;z-index:1;width:min(400px,62vw);margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;width:min(400px,62vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(38px,10vw,62px)}
 html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(30px,7.5vw,42px)}
-.ceremony-head{background:rgba(255,252,246,.88);backdrop-filter:blur(2px);border:1px solid rgba(190,120,90,.22);
-  border-radius:20px;padding:12px 14px 10px;margin-bottom:10px;box-shadow:0 12px 28px rgba(120,70,45,.16)}
-.ceremony-intro{font-family:var(--font-serif);font-size:17.5px;color:#6d4a3e;line-height:1.4;margin:4px 0 2px}
+.ceremony-head{position:relative;background:rgba(255,205,160,.24);
+  border:1px solid rgba(190,120,90,.28);
+  border-radius:20px;padding:12px 14px 10px;margin-bottom:10px;box-shadow:0 6px 18px rgba(120,70,45,.12)}
+.ceremony-inner h2,.ceremony-intro{position:relative;z-index:4;
+  text-shadow:0 1px 2px rgba(255,244,224,.95),0 0 14px rgba(255,238,210,.75)}
+.ceremony-intro{font-family:var(--font-serif);font-size:17.5px;font-weight:600;color:#5f3428;line-height:1.4;margin:4px 0 2px}
 #timeline{list-style:none;text-align:left;display:grid;gap:10px}
-#timeline li{display:flex;gap:12px;align-items:center;background:rgba(255,252,246,.88);
-  backdrop-filter:blur(2px);
-  border:1px solid rgba(190,120,90,.18);border-radius:16px;padding:10px 14px;
-  box-shadow:0 12px 28px rgba(120,70,45,.18)}
-#timeline .num{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  background:var(--peach);color:var(--rose);font-family:var(--font-serif);font-weight:600;font-size:20px}
-#timeline h3{font-family:var(--font-serif);font-size:20px;font-weight:600;line-height:1.25}
+#timeline li{position:relative;display:flex;gap:12px;align-items:center;
+  background:rgba(255,205,160,.22);
+  border:1px solid rgba(190,120,90,.24);border-radius:16px;padding:10px 14px 10px 16px;
+  box-shadow:0 6px 18px rgba(120,70,45,.10)}
+#timeline .num{position:relative;z-index:4;flex:0 0 32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;margin-left:2px;
+  background:rgba(255,214,178,.95);border:1px solid rgba(178,58,72,.35);
+  box-shadow:0 2px 8px rgba(120,70,45,.28);
+  color:#8e2434;font-family:var(--font-serif);font-weight:700;font-size:20px}
+#timeline h3{position:relative;z-index:4;font-family:var(--font-serif);font-size:20px;
+  font-weight:600;line-height:1.25;color:#4e2a20;
+  text-shadow:0 1px 2px rgba(255,244,224,.95),0 0 12px rgba(255,238,210,.7)}
 
 /* RSVP steppers */
 #counts{margin-top:8px}
@@ -248,7 +257,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .ceremony-head{padding:9px 10px 8px;margin-bottom:8px;border-radius:16px}
   .ceremony-intro{font-size:15px;line-height:1.35}
   #timeline{gap:7px}
-  #timeline li{padding:7px 10px;gap:8px;border-radius:13px}
+  #timeline li{padding:7px 10px 7px 14px;gap:8px;border-radius:13px}
   #timeline .num{flex-basis:26px;height:26px;font-size:16px}
   #timeline h3{font-size:15.5px;line-height:1.2}
   /* phone hero: base height rule (80vw cap) keeps both faces in frame */
