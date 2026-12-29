@@ -116,6 +116,18 @@
       garlandField.appendChild(strand);
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
+    const bloomCount = width < 560 ? 7 : width < 900 ? 14 : width < 1500 ? 24 : 36;
+    const bloomKinds = ["rose", "jasmine", "marigold"];
+    for (let index = 0; index < bloomCount; index++) {
+      const bloom = document.createElement("span");
+      bloom.className = "interstitial-bloom";
+      bloom.style.left = `${4 + ((index * 37) % 92)}%`;
+      bloom.style.top = `${18 + ((index * 23) % 58)}%`;
+      bloom.style.setProperty("--tilt", `${(index * 47) % 360}deg`);
+      bloom.style.setProperty("--drift", `${6 + index % 5}s`);
+      bloom.innerHTML = flowerMarkup(bloomKinds[index % bloomKinds.length]);
+      garlandField.appendChild(bloom);
+    }
   }
   buildGarlands();
   let garlandResizeTimer;
