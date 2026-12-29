@@ -164,6 +164,7 @@
   const second = () => (side === "bride" ? C.groom : C.bride);
   const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
   const displayFamilyName = (person) => person.localizedFamilyNames?.[lang] || person.family;
+  const displayParents = (person) => person.localizedParents?.[lang] || person.parents;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -220,7 +221,7 @@
     $("#couple-names").textContent = `${displayName(a)} & ${displayName(b)}`;
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#parents-line").innerHTML =
-      `${rel(a)} ${a.parents}<br>${rel(b)} ${b.parents}`;
+      `${rel(a)} ${displayParents(a)}<br>${rel(b)} ${displayParents(b)}`;
     $("#hero-date").textContent = `${C.event.dateLabel} · ${C.event.timeLabel}`;
     $("#hero-venue").textContent = `${C.event.venue}, ${C.event.venueCity}`;
     $("#event-meta").textContent = C.event.meals;

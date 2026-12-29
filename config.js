@@ -9,6 +9,10 @@ window.WEDDING_CONFIG = {
     localizedNames: { gu: "પ્રવાલિકા", te: "ప్రవళిక" },
     fullName: "Pravalika Udaikumar Domal",
     parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal",
+    localizedParents: {
+      gu: "વનિતા ઉદયકુમાર દોમલ & ઉદયકુમાર વિજયકુમાર દોમલ",
+      te: "వనితా ఉదయకుమార్ డోమల్ & ఉదయకుమార్ విజయకుమార్ డోమల్",
+    },
     family: "Domal",
     localizedFamilyNames: { gu: "ડોમલ", te: "దోమల్" },
     whatsapp: "19729793778",          // country code + number, digits only
@@ -20,6 +24,10 @@ window.WEDDING_CONFIG = {
     localizedNames: { gu: "જયદીપ", te: "జయదీప్" },
     fullName: "Jaydeep Pritesh Dharamsey",
     parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey",
+    localizedParents: {
+      gu: "જિનલી પ્રિતેશ ધરમશી & પ્રિતેશ ભાલચંદ્ર ધરમશી",
+      te: "జినాలి ప్రిటేశ్ ధరమ్‌షి & ప్రీతేష్ భల్చంద్ర ధరంషీ",
+    },
     family: "Dharamsey",
     localizedFamilyNames: { gu: "ધરમસી", te: "ధరంసే" },
     whatsapp: "12267244179",
