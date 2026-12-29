@@ -190,16 +190,34 @@
   /* ---------- music (starts at 0:21, loops back to 0:21) ---------- */
   const audio = $("#music"), muteBtn = $("#mute");
   audio.src = C.music.src;
-  function startMusic() {
-    const begin = () => { try { audio.currentTime = C.music.startAtSeconds; } catch (e) {} audio.play().catch(() => {}); };
-    if (audio.readyState >= 1) begin();
-    else audio.addEventListener("loadedmetadata", begin, { once: true });
-    muteBtn.hidden = false;
+  function updateMusicButton() {
+    muteBtn.classList.toggle("muted", audio.muted || audio.paused);
+    muteBtn.setAttribute("aria-label", audio.paused ? "Play background music" : audio.muted ? "Unmute background music" : "Mute background music");
   }
-  audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().catch(() => {}); });
+  function startMusic() {
+    muteBtn.hidden = false;
+    const seekToMusicStart = () => {
+      if (audio.currentTime < C.music.startAtSeconds || audio.currentTime >= audio.duration) {
+        audio.currentTime = C.music.startAtSeconds;
+      }
+    };
+    if (audio.readyState >= 1) seekToMusicStart();
+    else audio.addEventListener("loadedmetadata", seekToMusicStart, { once: true });
+    audio.play().then(updateMusicButton).catch(updateMusicButton);
+  }
+  audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().then(updateMusicButton).catch(updateMusicButton); });
+  audio.addEventListener("play", updateMusicButton);
+  audio.addEventListener("pause", updateMusicButton);
+  audio.addEventListener("volumechange", updateMusicButton);
   muteBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.muted = false;
+      if (audio.readyState >= 1 && audio.currentTime < C.music.startAtSeconds) audio.currentTime = C.music.startAtSeconds;
+      audio.play().then(updateMusicButton).catch(updateMusicButton);
+      return;
+    }
     audio.muted = !audio.muted;
-    muteBtn.classList.toggle("muted", audio.muted);
+    updateMusicButton();
   });
 
   /* ---------- render inside ---------- */
