@@ -8,8 +8,8 @@
   /* Front-stage top decoration (reference: alternating hanging strands):
      orange marigold strands and white jasmine strands alternate from a
      short centre marigold strand behind Ganesha, mirrored left/right,
-     big floral clusters tucked into both top corners, breathing space
-     between strands (no dense wall). Every strand is its OWN pendulum:
+     breathing space between strands (no dense wall, no corner clusters).
+     Every strand is its OWN pendulum:
      gravity term from its length, own phase/amplitude/frequency/damping,
      so they never move together; cursor/touch pushes each strand by
      proximity. Pointer-events none; reduced-motion static. */
@@ -19,24 +19,15 @@
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let strands = [];
     // half = strand pairs each side of centre; spacing stays airy
-    const halfFor = (w) => w < 560 ? 2 : w <= 900 ? 3 : w <= 1600 ? 4 : 5;
+    const halfFor = (w) => w < 560 ? 4 : w <= 900 ? 5 : w <= 1600 ? 6 : 8;
     function build() {
       const w = innerWidth, half = halfFor(w);
       if (half === build.lastHalf && strands.length) return;
       build.lastHalf = half;
       host.textContent = "";
       strands = [];
-      // corner floral clusters (right one mirrored)
-      for (const side of ["left", "right"]) {
-        const cl = document.createElement("div");
-        cl.className = "flower-cluster cluster-" + side;
-        host.appendChild(cl);
-        strands.push({ el: cl, cx: side === "left" ? 40 : w - 40, angle: 0, vel: 0,
-          len: 150, amp: 0.35, freq: 0.32, phase: side === "left" ? 0 : 2.4,
-          damp: 0.5, push: 0.35, base: side === "right" ? " scaleX(-1)" : "" });
-      }
       const slots = half * 2 + 1;               // incl. centre strand
-      const inset = w < 560 ? 0.10 : 0.11;       // keep clear of clusters
+      const inset = w < 560 ? 0.045 : 0.05;      // strands span nearly full width
       const usable = w * (1 - inset * 2);
       for (let i = 0; i < slots; i++) {
         const fromCentre = Math.abs(i - half);  // 0 = centre
@@ -45,7 +36,7 @@
         const el = document.createElement("div");
         el.className = "strand " + (marigold ? "strand-marigold" : "strand-jasmine");
         // lengths mirrored: marigolds long, jasmine shorter, centre shortest
-        const tier = [0.52, 0.68, 0.96, 0.78, 1, 0.72, 0.92][fromCentre] || 0.85;
+        const tier = [0.52, 0.7, 0.97, 0.8, 1, 0.74, 0.93, 0.82, 0.98][fromCentre] || 0.88;
         el.style.left = cx + "px";
         el.style.height = (tier * 100) + "%";
         host.appendChild(el);
@@ -54,11 +45,11 @@
           el, cx, len: lenPx,
           angle: Math.sin(i * 2.399) * 1.6,     // golden-angle spread: no sync
           vel: Math.cos(i * 1.7) * 0.35,
-          amp: 0.55 + 0.5 * ((i * 37) % 5) / 4, // own breeze amplitude (deg)
+          amp: 0.8 + 0.7 * ((i * 37) % 5) / 4, // own breeze amplitude (deg)
           freq: 0.42 + 0.11 * ((i * 29) % 5),   // own breeze frequency
           phase: i * 2.399,                     // own phase
           damp: 0.22 + 0.13 * ((i * 17) % 4),   // own damping
-          push: marigold ? 0.8 : 1.15,          // jasmine lighter, moves more
+          push: marigold ? 1.1 : 1.5,          // jasmine lighter, moves more
           base: "",
         });
       }
@@ -83,30 +74,31 @@
                      + s.amp * 0.45 * Math.sin(t * s.freq * 2.7 + s.phase * 1.7);
         const acc = -gOverL * Math.sin((s.angle - breeze) * Math.PI / 180) * 57.3
                     - s.damp * s.vel;
-        s.vel += acc * dt; s.angle += s.vel * dt;
+        s.vel = Math.max(-150, Math.min(150, s.vel + acc * dt)); s.angle += s.vel * dt;
         s.el.style.transform = `rotate(${s.angle.toFixed(3)}deg)${s.base}`;
       }
       raf = requestAnimationFrame(loop);
     };
     if (!reducedMotion) { lastT = performance.now(); raf = requestAnimationFrame(loop); }
     const pushAt = (x, y, vx) => {
+      const capped = Math.max(-90, Math.min(90, vx));
       for (const s of strands) {
-        const prox = Math.max(0, 1 - Math.abs(x - s.cx) / 200);
-        if (prox > 0) s.vel += vx * 0.006 * prox * prox * s.push;
+        const prox = Math.max(0, 1 - Math.abs(x - s.cx) / 280);
+        if (prox > 0) s.vel += capped * 0.028 * Math.pow(prox, 1.4) * s.push;
       }
     };
     addEventListener("pointermove", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
-      if (px !== null && e.clientY < innerHeight * 0.5)
+      if (px !== null && e.clientY < innerHeight * 0.68)
         pushAt(e.clientX, e.clientY, e.clientX - px);
       px = e.clientX; py = e.clientY;
     }, { passive: true });
     addEventListener("pointerdown", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
-      if (e.clientY < innerHeight * 0.5)
-        pushAt(e.clientX, e.clientY, e.clientX < innerWidth / 2 ? 26 : -26);
+      if (e.clientY < innerHeight * 0.68)
+        pushAt(e.clientX, e.clientY, e.clientX < innerWidth / 2 ? 75 : -75);
       px = e.clientX; py = e.clientY;
     }, { passive: true });
     addEventListener("pointerup", () => { px = null; py = null; }, { passive: true });
@@ -223,7 +215,8 @@
 
   $("#front-bride-name").textContent = nm(C.bride, "firstName");
   $("#front-groom-name").textContent = nm(C.groom, "firstName");
-  $("#front-couple-img").alt = `${nm(C.bride, "firstName")} & ${nm(C.groom, "firstName")}`;
+  $("#front-bride-img").alt = nm(C.bride, "firstName");
+  $("#front-groom-img").alt = nm(C.groom, "firstName");
   // front stage follows a previously chosen language too
   $(".tap-hint").textContent = t().tapHint;
   $(".ganesha").alt = t().ganeshaAlt;
@@ -291,7 +284,8 @@
     if (metaDesc) metaDesc.content = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
     $("#front-bride-name").textContent = nm(C.bride, "firstName");
     $("#front-groom-name").textContent = nm(C.groom, "firstName");
-    $("#front-couple-img").alt = `${nm(C.bride, "firstName")} & ${nm(C.groom, "firstName")}`;
+    $("#front-bride-img").alt = nm(C.bride, "firstName");
+    $("#front-groom-img").alt = nm(C.groom, "firstName");
     $(".ganesha").alt = L.ganeshaAlt;
     $(".hero-photo img").alt = L.coupleAlt;
     $(".feet").alt = L.feetAlt;
@@ -320,8 +314,6 @@
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#rsvp-venue").textContent = C.event.venueAddress; // address stays Latin in every language
     $("#closing-names").textContent = `— ${nm(a, "firstName")} & ${nm(b, "firstName")}`;
-    $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
-    $("#closing-venue").textContent = C.event.venueAddress; // address stays Latin in every language
 
     $("#timeline").innerHTML = L.timeline.map((h, i) =>
       `<li><span class="num">${num(i + 1)}</span><h3>${h}</h3></li>`).join("");
