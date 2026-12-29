@@ -240,7 +240,7 @@
     $("#closing-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
 
     const ceremonyTitles = side === "groom"
-      ? [L.timeline[0][0], L.timeline[1][0], lang === "gu" ? "હસ્તમેળાપ" : "Hastmelap", "Pheras", "Bidai", L.timeline[5][0]]
+      ? [L.timeline[0][0], L.timeline[1][0], lang === "gu" ? "હસ્તમેળાપ" : "Hastmelap", lang === "gu" ? "સાત ફેરા" : "Pheras", "Bidai", L.timeline[5][0]]
       : L.timeline.map(([heading]) => heading).map((heading, index) =>
         index === 3 ? (lang === "te" ? "తలంబ్రాలు" : "Talambralu") : heading);
     $("#timeline").innerHTML = ceremonyTitles.map((heading, i) =>
