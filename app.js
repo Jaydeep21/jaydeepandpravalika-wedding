@@ -5,8 +5,9 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* Front-stage garlands: swagged arcs across the top plus long hanging
-     flower threads of varied lengths. Each thread is a pendulum driven by
+  /* Front-stage garlands: symmetrical swagged arcs across the top plus
+     thin mogra/jasmine threads in the gaps, lengths mirrored left/right.
+     Each thread is a pendulum driven by
      requestAnimationFrame (transform-only): a gentle independent breeze
      (own phase/amplitude/frequency) plus cursor/touch pushes that excite
      only nearby strands and decay smoothly. Desktop threads hang longer;
@@ -16,13 +17,6 @@
     const host = $(".garlands");
     if (!host) return;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // strand crops with their aspect ratios (width/height) for centring
-    const crops = [
-      { src: "garland-strand-marigold.webp", ar: 37 / 242 },
-      { src: "garland-strand-rose.webp", ar: 51 / 241 },
-      { src: "garland-strand-short.webp", ar: 36 / 190 },
-      { src: "garland-strand-mixed.webp", ar: 122 / 241 },
-    ];
     let threads = [];   // {el, x, len, angle, vel, phase, amp, freq}
     let raf = 0, lastT = 0;
     const pointer = { x: -9999, y: -9999, vx: 0, active: false };
@@ -35,49 +29,50 @@
       const VH = innerHeight || 800;
       const phone = W <= 560, tablet = W > 560 && W <= 1024;
 
-      /* Sparse, non-overlapping layout: counts derive from viewport width
-         with a guaranteed minimum gap between neighbouring pieces.
-         Swag crop is 155x198 (w/h = 0.783). */
+      /* Symmetrical layout: swags mirrored around the centre (one in the
+         middle, pairs at equal distances left/right, identical size and
+         top alignment). Swag crop is 155x198 (w/h = 0.783). */
       const swagH = Math.round(H * (phone ? 0.72 : 0.84));
       const swagW = Math.round(swagH * 155 / 198);
-      const minGap = phone ? 26 : tablet ? 44 : 64;
-      const swagCount = Math.max(2, Math.floor((W + minGap) / (swagW + minGap)));
-      const swagStep = W / swagCount;              // centres evenly spread
-      for (let i = 0; i < swagCount; i++) {
-        const cx = swagStep * (i + 0.5);
+      const minGap = phone ? 30 : tablet ? 34 : 38;
+      const step = swagW + minGap;
+      const pairs = Math.max(1, Math.floor((W / 2 - swagW / 2) / step));
+      const centres = [];
+      for (let k = -pairs; k <= pairs; k++) centres.push(W / 2 + k * step);
+      centres.forEach((cx, i) => {
+        const dist = Math.abs(i - pairs);        // 0 centre, mirrored pairs equal
         const swag = document.createElement("img");
         swag.src = "assets/garland-swag.webp"; swag.alt = ""; swag.className = "swag";
         swag.draggable = false;
-        swag.style.cssText = `left:${Math.round(cx - swagW / 2)}px;height:${swagH}px;width:${swagW}px;animation-duration:${4.6 + (i % 3) * 0.7}s;animation-delay:-${(i * 0.9).toFixed(2)}s`;
+        // mirrored pairs share sway timing so the row moves symmetrically
+        swag.style.cssText = `left:${Math.round(cx - swagW / 2)}px;top:-6px;height:${swagH}px;width:${swagW}px;animation-duration:${4.6 + dist * 0.55}s;animation-delay:-${(dist * 0.8).toFixed(2)}s`;
         host.appendChild(swag);
-      }
+      });
 
-      /* Long threads only in the gaps between swags (never on top of a
-         swag centre), at most one per gap, skipping alternate gaps on
-         narrow screens. Lengths varied, longest near edges. */
-      const maxTip = VH * (phone ? 0.27 : tablet ? 0.32 : 0.38);
-      const pattern = [1.0, 0.7, 0.88, 0.64, 0.94, 0.76];
-      let j = 0;
-      for (let i = 0; i < swagCount - 1; i++) {
-        if (phone && i % 2 === 1) continue;        // phone: every other gap
-        const x = swagStep * (i + 1);              // gap centre
-        const crop = crops[j % 3 === 2 && j % 6 !== 2 ? 3 : j % 3];
-        const edge = Math.abs(x / W - 0.5) * 2;
-        const len = Math.round(Math.min(maxTip, H * 1.45) * pattern[j % pattern.length] * (0.74 + 0.34 * edge));
-        const w = Math.max(10, Math.round(len * crop.ar));
-        const s = document.createElement("img");
-        s.src = "assets/" + crop.src; s.alt = ""; s.className = "strand";
-        s.draggable = false;
-        s.style.cssText = `left:${Math.round(x - w / 2)}px;height:${len}px;width:${w}px`;
-        host.appendChild(s);
+      /* Thin mogra/jasmine threads in every gap between swags: narrow
+         chains of small white flowers (CSS-built, ~16px wide). Lengths
+         are symmetrical — mirrored gaps get identical lengths, tops
+         aligned; longest toward the edges, shortest near the centre. */
+      const maxTip = VH * (phone ? 0.30 : tablet ? 0.34 : 0.40);
+      const threadW = phone ? 14 : 18;
+      for (let i = 0; i < centres.length - 1; i++) {
+        const x = (centres[i] + centres[i + 1]) / 2;   // gap centre
+        const mirror = Math.min(i, centres.length - 2 - i); // 0 = outermost gap
+        const gaps = centres.length - 1;
+        const centreDist = gaps > 1 ? mirror / ((gaps - 1) / 2 || 1) : 0; // 0 edge → 1 centre
+        const len = Math.round(Math.min(maxTip, H * 1.55) * (1 - 0.34 * Math.min(1, centreDist)));
+        const t = document.createElement("div");
+        t.className = "strand jasmine-thread";
+        t.style.cssText = `left:${Math.round(x - threadW / 2)}px;top:-6px;height:${len}px;width:${threadW}px`;
+        host.appendChild(t);
         threads.push({
-          el: s, x, len,
+          el: t, x, len,
           angle: 0, vel: 0,
-          phase: j * 1.37,
-          amp: 0.022 + (j % 4) * 0.007,
-          freq: 0.55 + (j % 5) * 0.09,
+          // mirrored threads share phase/amp/freq (symmetrical breeze)
+          phase: mirror * 1.37,
+          amp: 0.022 + (mirror % 4) * 0.007,
+          freq: 0.55 + (mirror % 5) * 0.09,
         });
-        j++;
       }
     };
 
@@ -136,7 +131,7 @@
 
   const I18N = {
     en: {
-      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar",
+      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View on Maps",
       ceremony: "The Ceremony",
       ceremonyIntro: "A simple guide for guests new to a South Indian wedding, 9:00 AM–2:00 PM with breakfast and lunch included. The exact order will be confirmed with the priest.",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
@@ -145,7 +140,7 @@
       welcome: (f) => `The ${f} family warmly welcomes you`,
       sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
-      fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
+      fallback: (num) => `Button not opening WhatsApp? <a href="https://wa.me/${num.replace(/\D/g, "")}">Tap here to message us on WhatsApp</a> or <a href="tel:${num.replace(/[^\d+]/g, "")}">call us</a>.`,
       meals: "Breakfast and lunch included · Indian vegetarian food",
       muhuratLabel: "Muhurat: 10:09 AM", timeRangeLabel: "9:00 AM – 2:00 PM", scroll: "SCROLL",
       tapHint: "Tap a person to open the invitation",
@@ -166,7 +161,7 @@
       ],
     },
     gu: {
-      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો",
+      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશામાં જુઓ",
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "દક્ષિણ ભારતીય લગ્નથી અપરિચિત મહેમાનો માટે સરળ માર્ગદર્શિકા, સવારે ૯:૦૦–બપોરે ૨:૦૦, નાસ્તો અને બપોરનું ભોજન સહિત. ચોક્કસ ક્રમ પુરોહિત સાથે નક્કી થશે.",
       rsvp: "જવાબ આપો", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
@@ -175,7 +170,7 @@
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
-      fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
+      fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">અમને WhatsApp પર સંદેશ મોકલવા અહીં ટૅપ કરો</a> અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">અમને કૉલ કરો</a>.`,
       meals: "નાસ્તો અને બપોરનું ભોજન સહિત · ભારતીય શાકાહારી ભોજન",
       muhuratLabel: "મુહૂર્ત: સવારે ૧૦:૦૯", timeRangeLabel: "સવારે ૯:૦૦ – બપોરે ૨:૦૦", scroll: "સ્ક્રોલ કરો",
       tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
@@ -196,7 +191,7 @@
       ],
     },
     te: {
-      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి",
+      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్‌లో చూడండి",
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "దక్షిణ భారత వివాహం గురించి తెలియని అతిథుల కోసం సరళమైన మార్గదర్శిని, ఉదయం 9:00–మధ్యాహ్నం 2:00, అల్పాహారం మరియు భోజనంతో సహా. ఖచ్చితమైన క్రమం పురోహితుడితో నిర్ధారించబడుతుంది.",
       rsvp: "స్పందించండి", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
@@ -205,7 +200,7 @@
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
-      fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
+      fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">మాకు WhatsApp లో సందేశం పంపడానికి ఇక్కడ నొక్కండి</a> లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">మాకు కాల్ చేయండి</a>.`,
       meals: "అల్పాహారం మరియు భోజనంతో సహా · భారతీయ శాఖాహార భోజనం",
       muhuratLabel: "ముహూర్తం: ఉదయం 10:09", timeRangeLabel: "ఉదయం 9:00 – మధ్యాహ్నం 2:00", scroll: "స్క్రోల్ చేయండి",
       tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
@@ -485,6 +480,36 @@
     const btn = e.target.closest(".person");
     if (btn) enter(btn.dataset.side, true);
   });
+  // scroll cue: smooth-scroll to Save the Date (window or inner scroller)
+  const scrollCue = $(".scroll-cue");
+  if (scrollCue) scrollCue.addEventListener("click", () => {
+    const target = $("#save-date");
+    if (!target) return;
+    const behavior = reduced ? "auto" : "smooth";
+    const toolbarH = $("#toolbar")?.offsetHeight || 0;
+    // find a scrollable ancestor (inner-container webviews), else window
+    let scroller = target.parentElement;
+    while (scroller && scroller !== document.body &&
+           !(scroller.scrollHeight > scroller.clientHeight + 4 &&
+             /(auto|scroll)/.test(getComputedStyle(scroller).overflowY))) {
+      scroller = scroller.parentElement;
+    }
+    if (scroller && scroller !== document.body) {
+      const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+                + scroller.scrollTop - toolbarH - 8;
+      scroller.scrollTo({ top, behavior });
+    } else if (target.scrollIntoView) {
+      target.scrollIntoView({ behavior, block: "start" });
+      // nudge for the sticky toolbar after the glide
+      if (toolbarH) setTimeout(() => window.scrollBy({ top: -toolbarH - 8, behavior: "auto" }), reduced ? 0 : 650);
+    } else {
+      window.scrollTo({ top: target.offsetTop - toolbarH - 8, behavior });
+    }
+  });
+  // maps button href from config (venue name lives in the href only)
+  const mapsBtn = $("#view-map");
+  if (mapsBtn && C.event.mapsUrl) mapsBtn.href = C.event.mapsUrl;
+
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));

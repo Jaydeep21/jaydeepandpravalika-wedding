@@ -51,6 +51,7 @@ window.WEDDING_CONFIG = {
     endISO: "2027-04-01T14:00:00-04:00",
     // Date/time labels are generated per UI language in app.js from startISO.
     muhurat: "10:09", // shown as "Muhurat: 10:09 AM" (localized in app.js)
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Deewan+Banquet+Piscataway+NJ", // href only; venue name not displayed
   },
   music: {
     src: "assets/music.mp3",
