@@ -193,9 +193,9 @@ img{max-width:100%;display:block}
   background-position:center 42%;opacity:.72;mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
 #ceremony{position:relative;margin:24px 0;padding:32px 16px;overflow:hidden}
-.ceremony-inner{position:relative;max-width:min(360px,88vw);margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;width:min(640px,88vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(27px,4.4vw,34px)}
-.ceremony-intro{max-width:360px;margin:6px auto 12px;color:#6d4a3e;line-height:1.4;font-size:13px}
+.ceremony-intro{max-width:640px;margin:6px auto 12px;color:#6d4a3e;line-height:1.4;font-size:13px}
 #timeline{list-style:none;text-align:left;display:grid;gap:8px}
 #timeline li{display:flex;gap:9px;align-items:center;min-height:48px;background:rgba(255,255,255,.52);
   border:1px solid rgba(190,120,90,.22);border-radius:12px;padding:7px 10px;
@@ -245,7 +245,7 @@ img{max-width:100%;display:block}
   #countdown div{min-width:52px}
   .card{margin:18px 12px;padding:24px 16px}
   #ceremony{margin:22px 0;padding:30px 12px}
-  .ceremony-inner{max-width:min(360px,88vw)}
+  .ceremony-inner{width:min(640px,88vw)}
   #timeline li{gap:10px;padding:13px 12px}
   #timeline .num{flex-basis:32px;height:32px}
 }
