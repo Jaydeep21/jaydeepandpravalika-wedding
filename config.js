@@ -11,7 +11,7 @@ window.WEDDING_CONFIG = {
     family: "Domal",
     whatsapp: "19729793778",          // country code + number, digits only
     greeting: "Namaskaram",
-    invocations: ["Shree Ganeshaya Namaha", "Jai Mata Di"],
+    invocations: ["శ్రీ గణేశాయ నమః |", "జై మాతా ది"],
   },
   groom: {
     firstName: "Jaydeep",
