@@ -5,9 +5,62 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
+  /* Front-stage garlands: swagged marigold + jasmine arcs across the top,
+     with strands hanging from each junction, each swaying on its own. */
+  (function buildGarlands() {
+    const host = $(".garlands");
+    if (!host) return;
+    const W = 1440, STEP = 180, SAG = 74;
+    const marigold = ["#f39c2c", "#e8862e", "#f7b733", "#ef9425"];
+    const flower = (x, y, r, kind, i) => {
+      const fill = kind === "jasmine" ? "#fffdf4" : kind === "rose" ? "#d65d7a" : marigold[i % marigold.length];
+      const core = kind === "jasmine" ? "#f2c14e" : kind === "rose" ? "#a83a55" : "#c25e08";
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="rgba(160,90,30,.25)" stroke-width="1"/>` +
+        `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.42).toFixed(1)}" fill="${core}"/>`;
+    };
+    let svg = `<svg viewBox="0 0 ${W} 320" preserveAspectRatio="xMidYMin slice" aria-hidden="true">`;
+    // corner flower clusters
+    [[-6, -6], [W + 6, -6]].forEach(([cx, cy], side) => {
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 8) * Math.PI * 0.55 + (side ? Math.PI * 0.45 : 0);
+        const d = 34 + (i % 3) * 30;
+        svg += flower(cx + Math.cos(a) * d * (side ? -1 : 1), cy + Math.abs(Math.sin(a)) * d + 18,
+          20 - (i % 3) * 3, i % 3 === 1 ? "rose" : i % 3 === 2 ? "jasmine" : "marigold", i);
+      }
+    });
+    // swagged arcs across the top
+    for (let x = 0; x < W; x += STEP) {
+      const dur = (4.6 + (x / STEP % 3) * 0.7).toFixed(2);
+      svg += `<g class="swag" style="animation-duration:${dur}s;animation-delay:-${(x / STEP * 0.9).toFixed(2)}s">`;
+      const n = 15;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const px = x + STEP * t;
+        const py = 6 + 2 * SAG * t * (1 - t); // quadratic sag, deepest mid-arc
+        svg += flower(px, py, 12.5, i % 2 ? "jasmine" : "marigold", i + x / STEP);
+        if (i % 5 === 2) svg += flower(px, py + 17, 8, "rose", i);
+      }
+      svg += "</g>";
+    }
+    // hanging strands at each junction, independent sway + length
+    const lengths = [196, 138, 224, 158, 238, 158, 224, 138, 196];
+    for (let j = 0; j <= W / STEP; j++) {
+      const x = j * STEP, len = lengths[j % lengths.length];
+      const dur = (3.4 + (j % 4) * 0.55).toFixed(2);
+      svg += `<g class="strand" style="animation-duration:${dur}s;animation-delay:-${(j * 0.63).toFixed(2)}s">`;
+      const count = Math.floor(len / 25);
+      for (let i = 0; i <= count; i++) {
+        svg += flower(x, 10 + i * 25, i === count ? 10 : 11.5,
+          i === count ? "rose" : (i + j) % 2 ? "jasmine" : "marigold", i + j);
+      }
+      svg += "</g>";
+    }
+    host.innerHTML = svg + "</svg>";
+  })();
+
   const I18N = {
     en: {
-      saveTheDate: "Save the Date", addToCalendar: "Add to Calendar", viewMap: "View Map",
+      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View Map",
       ceremony: "The Ceremony",
       ceremonyIntro: "A simple guide for guests new to a South Indian wedding, 9:00 AM–2:00 PM with breakfast and lunch included. The exact order will be confirmed with the priest.",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
@@ -27,7 +80,7 @@
       ],
     },
     gu: {
-      saveTheDate: "તારીખ યાદ રાખો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
+      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "દક્ષિણ ભારતીય લગ્નથી અપરિચિત મહેમાનો માટે સરળ માર્ગદર્શિકા, સવારે ૯:૦૦–બપોરે ૨:૦૦, નાસ્તો અને બપોરનું ભોજન સહિત. ચોક્કસ ક્રમ પુરોહિત સાથે નક્કી થશે.",
       rsvp: "RSVP", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
@@ -47,7 +100,7 @@
       ],
     },
     te: {
-      saveTheDate: "తేదీ గుర్తుంచుకోండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
+      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "దక్షిణ భారత వివాహం గురించి తెలియని అతిథుల కోసం సరళమైన మార్గదర్శిని, ఉదయం 9:00–మధ్యాహ్నం 2:00, అల్పాహారం మరియు భోజనంతో సహా. ఖచ్చితమైన క్రమం పురోహితుడితో నిర్ధారించబడుతుంది.",
       rsvp: "RSVP", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
@@ -76,6 +129,9 @@
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
   const t = () => I18N[lang];
+
+  $("#front-bride-name").textContent = C.bride.firstName;
+  $("#front-groom-name").textContent = C.groom.firstName;
 
   /* ---------- petals ---------- */
   if (!reduced) {
@@ -166,7 +222,7 @@
     const heart = `<svg viewBox="0 0 32 32"><path d="M16 28C6 20 3 14.5 3 10.2 3 6.4 5.9 4 9.2 4c2.8 0 5.3 1.6 6.8 4 1.5-2.4 4-4 6.8-4C26.1 4 29 6.4 29 10.2c0 4.3-3 9.8-13 17.8z" fill="#b23a48"/></svg>`;
     for (let d = 1; d <= daysInMonth; d++) {
       if ((firstDow + d - 1) % 7 === 0 && d > 1) rows += "</tr><tr>";
-      rows += d === day ? `<td class="day1">${heart}${d}</td>` : `<td>${d}</td>`;
+      rows += d === day ? `<td class="day1">${heart}<span>${d}</span></td>` : `<td>${d}</td>`;
     }
     $("#calendar").innerHTML =
       `<div class="cal-title">${monthName}</div><table>${rows}</tr></table>`;
@@ -222,7 +278,7 @@
       ], { duration: 850, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
       anim.onfinish = () => { burst(brideImg.left + brideImg.width * 0.72, brideImg.top + brideImg.height * 0.34); setTimeout(show, 320); };
     } else show();
-    startMusic();
+    if (animate) startMusic();
   }
   function burst(x, y) {
     for (let i = 0; i < 26; i++) {
@@ -240,6 +296,7 @@
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
   $("#edge-bride").addEventListener("click", () => { side = "bride"; sessionStorage.setItem("side", side); render(); });
   $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
+  $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
 

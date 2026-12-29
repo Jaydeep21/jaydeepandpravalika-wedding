@@ -26,30 +26,28 @@ img{max-width:100%;display:block}
   background:linear-gradient(180deg,var(--ivory),var(--blush) 60%,var(--peach));
   transition:opacity .7s ease}
 #front.leaving{opacity:0;pointer-events:none}
-.garlands{position:absolute;top:0;left:0;right:0;height:120px;pointer-events:none;
-  background:
-   radial-gradient(circle 7px at 4% 0,#fff 98%,transparent) ,
-   radial-gradient(circle 7px at 12% 26px,#f6a83c 98%,transparent),
-   radial-gradient(circle 7px at 20% 6px,#fff 98%,transparent),
-   radial-gradient(circle 7px at 30% 34px,#f6a83c 98%,transparent),
-   radial-gradient(circle 7px at 40% 10px,#fff 98%,transparent),
-   radial-gradient(circle 7px at 50% 38px,#f6a83c 98%,transparent),
-   radial-gradient(circle 7px at 60% 10px,#fff 98%,transparent),
-   radial-gradient(circle 7px at 70% 34px,#f6a83c 98%,transparent),
-   radial-gradient(circle 7px at 80% 6px,#fff 98%,transparent),
-   radial-gradient(circle 7px at 88% 26px,#f6a83c 98%,transparent),
-   radial-gradient(circle 7px at 96% 0,#fff 98%,transparent);
-  filter:drop-shadow(0 3px 3px rgba(180,90,40,.25))}
-.ganesha{width:74px;margin-top:56px;filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
-.front-couple{flex:1;width:100%;max-width:760px;display:flex;align-items:flex-end;
-  justify-content:center;gap:min(9vw,90px);padding:0 16px}
-.person{position:relative;display:flex;flex-direction:column;align-items:center;
+.garlands{position:absolute;top:0;left:0;right:0;height:clamp(160px,26dvh,250px);
+  pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px rgba(180,90,40,.22))}
+.garlands svg{width:100%;height:100%;display:block;overflow:visible}
+.garlands .strand{transform-box:fill-box;transform-origin:50% 0;
+  animation:garland-sway ease-in-out infinite alternate}
+.garlands .swag{transform-box:fill-box;transform-origin:50% 0;
+  animation:garland-sway-soft ease-in-out infinite alternate}
+@keyframes garland-sway{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
+@keyframes garland-sway-soft{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
+.ganesha{position:relative;z-index:2;width:66px;margin-top:clamp(92px,14dvh,126px);
+  filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
+.front-couple{flex:1;min-height:0;width:100%;max-width:760px;display:flex;align-items:flex-end;
+  justify-content:center;gap:min(9vw,90px);padding:0 16px max(8px,env(safe-area-inset-bottom))}
+.person{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;
   transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
-.person img{height:min(58dvh,520px);width:auto;filter:drop-shadow(0 10px 18px rgba(150,80,50,.28))}
-.groom-person img{height:min(60.9dvh,546px)} /* groom ~1cm taller, feet aligned */
+/* sized so head-to-feet + name always fit below the garlands, any viewport */
+.person img{height:min(52dvh,500px,calc(100dvh - 252px));width:auto;
+  filter:drop-shadow(0 10px 18px rgba(150,80,50,.28))}
+.groom-person img{height:min(54.6dvh,525px,calc((100dvh - 252px)*1.05))} /* groom ~1cm taller, feet aligned */
 .person:hover{transform:scale(1.035)}
 .person-name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,40px);
-  font-weight:600;color:#7a2e3a;padding:6px 0 18px;white-space:nowrap}
+  font-weight:600;color:#7a2e3a;padding:4px 0 10px;white-space:nowrap;line-height:1.15}
 
 /* genda phool idle toss (near groom's hand) */
 .genda{position:absolute;left:2%;top:52%;width:30px;height:30px;border-radius:50%;z-index:2;
@@ -69,6 +67,7 @@ img{max-width:100%;display:block}
   gap:10px;padding:10px 16px;background:rgba(255,249,241,.88);backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(190,120,90,.18);flex-wrap:nowrap}
 #team-badge{font-weight:500;color:var(--rose);white-space:nowrap;font-size:15px}
+#change-side{white-space:nowrap;font-size:13px;color:var(--muted);border:1px solid rgba(190,120,90,.35);border-radius:999px;padding:4px 10px}
 #lang-switch{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px;color:var(--muted)}
 #lang-switch button{padding:4px 7px;border-radius:999px}
 #lang-switch button.active{background:var(--rose);color:#fff}
@@ -92,10 +91,10 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 .hero-photo{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(150,80,50,.25)}
 .hero-photo img{width:100%;height:min(62dvh,560px);object-fit:cover}
 #invocations{margin-top:18px;color:#9a5a2e;line-height:1.7}
-#invocations.small{font-size:12.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#invocations.small{font-size:clamp(10px,3.05vw,12.5px);letter-spacing:.02em;white-space:nowrap}
 #invocations.large{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
 .welcome{margin-top:14px;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
-.hero h1{font-size:clamp(40px,9vw,72px);line-height:1.1;margin:8px 0;white-space:nowrap}
+.hero h1{font-size:clamp(29px,8.6vw,72px);line-height:1.1;margin:8px 0;white-space:nowrap}
 .parents{color:var(--muted);font-size:15.5px;line-height:1.65}
 .hero-meta{margin-top:16px;font-size:18px;line-height:1.6}
 .scroll-cue{margin-top:26px;font-size:11px;letter-spacing:.35em;color:var(--muted)}
@@ -115,7 +114,8 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 #calendar td{padding:7px 0;position:relative}
 #calendar td.day1{font-weight:600;color:#fff}
 #calendar td.day1 svg{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
-  width:34px;height:34px;z-index:-1}
+  width:34px;height:34px;z-index:0}
+#calendar td.day1 span{position:relative;z-index:1}
 #countdown{display:flex;justify-content:center;gap:18px;margin:18px 0 6px}
 #countdown div{min-width:58px}
 #countdown strong{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--rose)}
@@ -134,7 +134,7 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 .ceremony-bg{position:absolute;inset:0;background:url('assets/parents-mandap.webp') center/cover no-repeat;
   opacity:.45;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.ceremony-inner{position:relative;max-width:520px;margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;max-width:min(480px,76vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(32px,6vw,44px)}
 .ceremony-intro{color:#6d4a3e;line-height:1.65;margin:10px 0 24px}
 #timeline{list-style:none;text-align:left;display:grid;gap:14px}
@@ -174,7 +174,6 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
   body.at-ceremony .edge img{height:52dvh}
   body.at-ceremony .edge-right img{height:54.6dvh}
   .hero-photo img{height:46dvh}
-  #invocations.small{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
