@@ -20,38 +20,17 @@
 
 <!-- ============ FRONT STAGE: side picker ============ -->
 <section id="front" aria-label="Choose your side">
-  <div class="garland-field" id="garland-field" aria-hidden="true"></div>
+  <div class="garlands" aria-hidden="true"></div>
   <img class="ganesha" src="assets/ganesha.webp" alt="Lord Ganesha">
-  <p class="front-instruction">Tap a person to open the invitation</p>
+  <p class="tap-hint">Tap a person to open the invitation</p>
   <div class="front-couple">
     <button class="person bride-person" data-side="bride" aria-label="Pravalika's side">
-      <img src="assets/bride.webp" alt="Pravalika">
-      <span class="bride-eye-lid" aria-hidden="true"></span>
-      <span class="bride-expression" aria-hidden="true">
-        <span class="bride-surprised-eye"></span>
-        <span class="bride-surprised-mouth"></span>
-      </span>
+      <img class="char-img" id="front-bride-img" src="assets/bride-stand.webp" alt="Pravalika">
       <span class="person-name" id="front-bride-name">Pravalika</span>
     </button>
     <button class="person groom-person" data-side="groom" aria-label="Jaydeep's side">
-      <span class="groom-frame">
-        <svg class="groom-art" viewBox="0 0 510 1384" role="img" aria-label="Jaydeep">
-          <defs>
-            <mask id="groom-art-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="510" height="1384">
-              <rect width="510" height="1384" fill="white"></rect>
-              <path d="M42 695 C34 705 32 722 37 741 L47 775 C52 794 64 810 75 817 C84 822 91 814 89 803 L83 778 C91 765 94 750 91 735 L87 715 C84 702 75 695 64 694 Z" fill="black"></path>
-            </mask>
-            <clipPath id="groom-hand-clip" clipPathUnits="userSpaceOnUse">
-              <path d="M42 695 C34 705 32 722 37 741 L47 775 C52 794 64 810 75 817 C84 822 91 814 89 803 L83 778 C91 765 94 750 91 735 L87 715 C84 702 75 695 64 694 Z"></path>
-            </clipPath>
-          </defs>
-          <image href="assets/groom.webp" width="510" height="1384" mask="url(#groom-art-mask)"></image>
-          <g class="groom-throwing-hand">
-            <image href="assets/groom.webp" width="510" height="1384" clip-path="url(#groom-hand-clip)"></image>
-          </g>
-        </svg>
-        <span class="genda" id="genda" aria-hidden="true"></span>
-      </span>
+      <img class="genda" id="genda" src="assets/genda-flower.webp" alt="" aria-hidden="true">
+      <img class="char-img" id="front-groom-img" src="assets/groom-relaxed.webp" alt="Jaydeep">
       <span class="person-name" id="front-groom-name">Jaydeep</span>
     </button>
   </div>
@@ -59,6 +38,14 @@
 
 <!-- ============ INSIDE ============ -->
 <main id="inside" hidden>
+  <!-- edge characters (tap to switch side) -->
+  <button id="edge-bride" class="edge edge-left" aria-label="Switch to Pravalika's side">
+    <img src="assets/bride.webp" alt="">
+  </button>
+  <button id="edge-groom" class="edge edge-right" aria-label="Switch to Jaydeep's side">
+    <img src="assets/groom.webp" alt="">
+  </button>
+
   <header id="toolbar">
     <span id="team-badge"></span>
     <button id="change-side" data-i18n="changeSide">Change side</button>
@@ -74,8 +61,7 @@
     <div class="hero-photo"><img src="assets/couple-hero.webp" alt="Jaydeep and Pravalika illustration"></div>
     <p id="invocations"></p>
     <p id="welcome" class="welcome"></p>
-    <h1 id="couple-names"></h1>
-    <p id="parents-line" class="parents"></p>
+    <div id="names-stack"></div>
     <p class="hero-meta"><span id="hero-date"></span><br><span id="hero-venue"></span></p>
     <p class="scroll-cue" aria-hidden="true">SCROLL<span class="chev">⌄</span></p>
   </section>
@@ -96,8 +82,8 @@
   <section id="ceremony" class="reveal">
     <div class="ceremony-bg" aria-hidden="true"></div>
     <div class="ceremony-inner">
-      <h2 data-i18n="ceremony">The Ceremony</h2>
-      <p class="ceremony-intro" data-i18n="ceremonyIntro"></p>
+      <div class="ceremony-head"><h2 data-i18n="ceremony">The Ceremony</h2>
+      <p class="ceremony-intro" data-i18n="ceremonyIntro"></p></div>
       <ol id="timeline"></ol>
     </div>
   </section>
@@ -139,9 +125,10 @@
   </section>
 </main>
 
-<button id="mute" aria-label="Play background music" title="Play background music">▶</button>
+<button id="mute" hidden aria-label="Toggle music">♪</button>
 <audio id="music" preload="auto" src="assets/music.mp3"></audio>
 
+<div hidden aria-hidden="true"><img src="assets/groom-holding.webp" alt=""><img src="assets/groom-windup.webp" alt=""><img src="assets/groom-release.webp" alt=""><img src="assets/groom-follow.webp" alt=""><img src="assets/bride-reaction.webp" alt=""></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
