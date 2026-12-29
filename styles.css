@@ -29,19 +29,13 @@ img{max-width:100%;display:block}
 #front.leaving{opacity:0;pointer-events:none}
 #front{isolation:isolate;overflow:hidden}
 .garland-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.garland{position:absolute;top:-4px;width:30px;height:var(--length);display:flex;flex-direction:column;
+.garland{position:absolute;top:0;width:30px;height:var(--length);display:flex;flex-direction:column;
   align-items:center;gap:1px;transform-origin:50% 0;will-change:transform;
   filter:drop-shadow(0 2px 3px rgba(145,75,20,.3))}
 .garland::before{content:"";position:absolute;z-index:-1;top:0;bottom:7px;left:50%;width:2px;
   transform:translateX(-50%);background:linear-gradient(90deg,#bc792b,#f4d9a0 45%,#9b5d1d)}
 .garland-flower{position:relative;z-index:1;display:block;flex:0 0 25px;width:28px;height:25px}
 .flower-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(100,55,20,.24))}
-.garland:nth-child(3n){margin-top:4vh}
-.stage-floral{position:absolute;z-index:1;top:3vh;bottom:3vh;width:clamp(100px,10vw,180px);pointer-events:none}
-.stage-bloom{position:absolute;display:block;width:clamp(38px,4vw,82px);height:clamp(38px,4vw,82px);
-  transform:scale(var(--bloom-scale));transform-origin:center}
-.stage-floral-left{left:-12px}
-.stage-floral-right{right:-12px;transform:scaleX(-1)}
 .ganesha{position:relative;z-index:2;width:66px;margin-top:clamp(92px,14dvh,126px);
   filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
 .front-instruction{position:relative;z-index:2;margin:10px 0 4px;padding:8px 16px;
@@ -228,7 +222,6 @@ img{max-width:100%;display:block}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:560px){
-  .stage-floral{display:none}
   .front-instruction{margin:6px 0 2px;font-size:13px}
   #toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"team language" "change change";
     gap:6px 8px;padding:8px 10px}

@@ -93,7 +93,7 @@
   const garlandField = $("#garland-field");
   const garlands = [];
   if (garlandField) {
-    const positions = [8.5, 16.2, 23, 30.5, 37.6, 44.8, 51.5, 58.6, 65.2, 72.4, 79.8, 87, 94];
+    const positions = Array.from({ length: 18 }, (_, index) => 4 + index * (92 / 17));
     positions.forEach((left, index) => {
       const strand = document.createElement("div");
       strand.className = `garland ${index % 2 ? "jasmine" : "marigold"}`;
@@ -112,23 +112,6 @@
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
   }
-  const stageBlooms = [
-    [".stage-floral-left", [[30, 1, 1.05], [0, 16, 0.82], [35, 31, 0.95], [0, 48, 0.8], [36, 64, 1.08], [3, 81, 0.85], [28, 94, 0.92]]],
-    [".stage-floral-right", [[35, 1, 1.05], [0, 16, 0.82], [32, 31, 0.95], [3, 48, 0.8], [34, 64, 1.08], [0, 81, 0.85], [30, 94, 0.92]]],
-  ];
-  stageBlooms.forEach(([selector, blooms]) => {
-    const cluster = $(selector);
-    blooms.forEach(([left, top, scale], index) => {
-      const bloom = document.createElement("span");
-      const kind = ["marigold", "rose", "jasmine", "marigold", "rose", "jasmine", "marigold"][index];
-      bloom.className = `stage-bloom ${kind}`;
-      bloom.style.left = `${left}%`;
-      bloom.style.top = `${top}%`;
-      bloom.style.setProperty("--bloom-scale", scale);
-      bloom.innerHTML = flowerMarkup(kind);
-      cluster.appendChild(bloom);
-    });
-  });
   $("#genda").innerHTML = flowerMarkup("marigold");
   let pointerX = null, lastPointerAt = 0, lastFrameAt = 0;
   $("#front").addEventListener("pointermove", (event) => {
