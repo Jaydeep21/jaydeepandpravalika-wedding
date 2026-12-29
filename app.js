@@ -147,7 +147,7 @@
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
       meals: "Breakfast and lunch included · Indian vegetarian food",
-      muhuratLabel: "Muhurat: 10:09 AM", scroll: "SCROLL",
+      muhuratLabel: "Muhurat: 10:09 AM", timeRangeLabel: "9:00 AM – 2:00 PM", scroll: "SCROLL",
       tapHint: "Tap a person to open the invitation",
       docTitle: "Wedding Invitation", weddingWord: "Wedding",
       icsDesc: "Breakfast and lunch included. Indian vegetarian food.",
@@ -177,7 +177,7 @@
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
       fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
       meals: "નાસ્તો અને બપોરનું ભોજન સહિત · ભારતીય શાકાહારી ભોજન",
-      muhuratLabel: "મુહૂર્ત: સવારે ૧૦:૦૯", scroll: "સ્ક્રોલ કરો",
+      muhuratLabel: "મુહૂર્ત: સવારે ૧૦:૦૯", timeRangeLabel: "સવારે ૯:૦૦ – બપોરે ૨:૦૦", scroll: "સ્ક્રોલ કરો",
       tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
       docTitle: "લગ્ન આમંત્રણ", weddingWord: "લગ્ન",
       icsDesc: "નાસ્તો અને બપોરનું ભોજન સહિત. ભારતીય શાકાહારી ભોજન.",
@@ -207,7 +207,7 @@
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
       fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
       meals: "అల్పాహారం మరియు భోజనంతో సహా · భారతీయ శాఖాహార భోజనం",
-      muhuratLabel: "ముహూర్తం: ఉదయం 10:09", scroll: "స్క్రోల్ చేయండి",
+      muhuratLabel: "ముహూర్తం: ఉదయం 10:09", timeRangeLabel: "ఉదయం 9:00 – మధ్యాహ్నం 2:00", scroll: "స్క్రోల్ చేయండి",
       tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
       docTitle: "వివాహ ఆహ్వానం", weddingWord: "వివాహం",
       icsDesc: "అల్పాహారం మరియు భోజనంతో సహా. భారతీయ శాఖాహార భోజనం.",
@@ -340,9 +340,9 @@
     $("#hero-date").textContent = dateLabel();
     $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#event-meta").textContent = L.meals;
-    $("#rsvp-meta").textContent = `${dateLabel()} · ${L.muhuratLabel}`;
+    $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
-    $("#closing-meta").textContent = `${dateLabel()} · ${L.muhuratLabel}`;
+    $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
 
     $("#timeline").innerHTML = L.timeline.map((h, i) =>
       `<li><span class="num">${num(i + 1)}</span><h3>${h}</h3></li>`).join("");
