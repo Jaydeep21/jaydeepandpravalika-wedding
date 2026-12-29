@@ -8,13 +8,13 @@ step, no dependencies** — what you see in this repo is exactly what gets hoste
 Any static server works, e.g.:
 
 ```bash
-cd wedding-site-export
-python3 -m http.server 8000
+cd /Users/jd/Projects/jaydeepandpravalika-wedding
+python3 dev_server.py
 # open http://localhost:8000
 ```
 
-(Opening `index.html` directly also works, but a local server matches how
-guests will load it.)
+The local server hot swaps `styles.css` and reloads the page when HTML, JavaScript,
+configuration, or artwork changes. Opening `index.html` directly skips hot reload.
 
 ## Deploy on Cloudflare Pages (free)
 
@@ -35,7 +35,7 @@ No database or backend is needed — RSVP goes through WhatsApp links.
 | What to change | Where |
 |---|---|
 | Names, parents, family names | `config.js` → `bride` / `groom` |
-| WhatsApp RSVP numbers + greetings | `config.js` → `whatsapp`, `whatsappDisplay`, `greeting` |
+| WhatsApp RSVP recipients + greetings | `config.js` → `whatsapp`, `greeting` |
 | Invocations | `config.js` → `invocations` (bride), `invocationsGujarati` (groom) |
 | Date, time, venue, map link, meals line | `config.js` → `event` |
 | Music file / start point (0:21) | `config.js` → `music`; file at `assets/music.mp3` |

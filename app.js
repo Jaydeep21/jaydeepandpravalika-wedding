@@ -16,7 +16,7 @@
       welcome: (f) => `The ${f} family warmly welcomes you`,
       sonOf: "Son of", daughterOf: "Daughter of", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
-      fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
+      fallback: () => "WhatsApp not opening? Please contact the family directly.",
       timeline: [
         ["Welcome, breakfast & Ganesh puja", "Guests arrive to a warm welcome and breakfast, and the ceremony begins with prayers to Lord Ganesha."],
         ["Garland exchange", "The bride and groom exchange flower garlands — a joyful moment, often with family cheering them on."],
@@ -36,7 +36,7 @@
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
-      fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
+      fallback: () => "WhatsApp ન ખુલતું હોય તો કૃપા કરીને પરિવારનો સીધો સંપર્ક કરો.",
       timeline: [
         ["સ્વાગત, નાસ્તો અને ગણેશ પૂજા", "મહેમાનોનું હાર્દિક સ્વાગત અને નાસ્તો, અને વિધિની શરૂઆત ભગવાન ગણેશની પ્રાર્થનાથી થાય છે."],
         ["વરમાળા", "કન્યા અને વર ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેનો આનંદમય ક્ષણ."],
@@ -56,7 +56,7 @@
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
-      fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
+      fallback: () => "WhatsApp తెరవకపోతే, దయచేసి కుటుంబాన్ని నేరుగా సంప్రదించండి.",
       timeline: [
         ["స్వాగతం, అల్పాహారం & గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
         ["దండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
@@ -70,8 +70,58 @@
 
   let side = sessionStorage.getItem("side") || null;   // 'bride' | 'groom'
   let lang = sessionStorage.getItem("lang") || "en";
+  let transitionStarted = false;
+  let rsvpSelecting = false;
   const counts = { adults: 2, children: 0 };
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- hanging flower garlands ---------- */
+  const garlandField = $("#garland-field");
+  const garlands = [];
+  if (garlandField) {
+    const positions = [8.5, 16.2, 23, 30.5, 37.6, 44.8, 51.5, 58.6, 65.2, 72.4, 79.8, 87, 94];
+    positions.forEach((left, index) => {
+      const strand = document.createElement("div");
+      strand.className = `garland ${index % 2 ? "jasmine" : "marigold"}`;
+      strand.style.left = `${left}%`;
+      const lengthVh = 27 + (index * 13 % 22);
+      strand.style.setProperty("--length", `${lengthVh}vh`);
+      const flowerCount = Math.max(8, Math.round(lengthVh * innerHeight / 2500));
+      for (let i = 0; i < flowerCount; i++) {
+        const flower = document.createElement("span");
+        flower.className = "garland-flower";
+        strand.appendChild(flower);
+      }
+      garlandField.appendChild(strand);
+      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth });
+    });
+  }
+  let pointerX = null, pointerVelocity = 0, lastPointerAt = 0;
+  $("#front").addEventListener("pointermove", (event) => {
+    if (reduced) return;
+    const now = performance.now();
+    if (pointerX !== null) {
+      const elapsed = Math.max(8, now - lastPointerAt);
+      pointerVelocity = Math.max(-1.8, Math.min(1.8, (event.clientX - pointerX) / elapsed));
+    }
+    pointerX = event.clientX;
+    lastPointerAt = now;
+  }, { passive: true });
+  function swayGarlands() {
+    if (!reduced) {
+      if (performance.now() - lastPointerAt > 110) pointerVelocity *= 0.82;
+      for (const garland of garlands) {
+        const proximity = pointerX === null ? 0 : Math.max(0, 1 - Math.abs(pointerX - garland.anchorX) / 260);
+        garland.velocity += pointerVelocity * proximity * 2.2 - garland.angle * 0.012;
+        garland.velocity *= 0.955;
+        garland.angle += garland.velocity;
+        garland.angle = Math.max(-20, Math.min(20, garland.angle));
+        garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
+      }
+    }
+    requestAnimationFrame(swayGarlands);
+  }
+  requestAnimationFrame(swayGarlands);
 
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
@@ -151,7 +201,8 @@
       `Wishing you both a beautiful celebration!`);
     $("#adults-count").textContent = counts.adults;
     $("#children-count").textContent = counts.children;
-    $("#rsvp-fallback").innerHTML = L.fallback(a.whatsappDisplay);
+    $("#rsvp-fallback").textContent = L.fallback();
+    $("#send-whatsapp").textContent = rsvpSelecting ? L.joyfullyAccept : L.sendWhatsApp;
   }
 
   /* ---------- calendar + countdown ---------- */
@@ -166,7 +217,7 @@
     const heart = `<svg viewBox="0 0 32 32"><path d="M16 28C6 20 3 14.5 3 10.2 3 6.4 5.9 4 9.2 4c2.8 0 5.3 1.6 6.8 4 1.5-2.4 4-4 6.8-4C26.1 4 29 6.4 29 10.2c0 4.3-3 9.8-13 17.8z" fill="#b23a48"/></svg>`;
     for (let d = 1; d <= daysInMonth; d++) {
       if ((firstDow + d - 1) % 7 === 0 && d > 1) rows += "</tr><tr>";
-      rows += d === day ? `<td class="day1">${heart}${d}</td>` : `<td>${d}</td>`;
+      rows += d === day ? `<td class="day1">${heart}<span>${d}</span></td>` : `<td>${d}</td>`;
     }
     $("#calendar").innerHTML =
       `<div class="cal-title">${monthName}</div><table>${rows}</tr></table>`;
@@ -197,6 +248,8 @@
 
   /* ---------- enter / switch side ---------- */
   function enter(chosen, animate) {
+    if (transitionStarted) return;
+    transitionStarted = true;
     side = chosen;
     sessionStorage.setItem("side", side);
     render(); buildCalendar(); tickCountdown();
@@ -208,32 +261,37 @@
       observeReveals();
     };
     if (animate && !reduced) {
-      // groom throws the genda phool; bride reacts and runs before the invitation glides in
+      // A short wrist flick leads the flower into its throw arc.
       const genda = $("#genda");
-      const from = genda.getBoundingClientRect();
-      const brideImg = $(".bride-person img").getBoundingClientRect();
-      const dx = brideImg.left + brideImg.width * 0.72 - from.left;
-      const dy = brideImg.top + brideImg.height * 0.34 - from.top;
-      const impactX = brideImg.left + brideImg.width * 0.72;
-      const impactY = brideImg.top + brideImg.height * 0.34;
+      const groom = $(".groom-person");
+      groom.classList.add("throwing");
       genda.style.animation = "none";
-      const anim = genda.animate([
-        { transform: "translate(0,0) rotate(0deg)" },
-        { transform: `translate(${dx / 2}px,${dy - 130}px) rotate(300deg)`, offset: 0.55 },
-        { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
-      ], { duration: 850, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
-      anim.onfinish = () => {
-        burst(impactX, impactY);
-        $(".bride-person").classList.add("hit-reaction");
-        const drop = Math.max(80, window.innerHeight - impactY - 24);
-        const fall = genda.animate([
+      setTimeout(() => {
+        const from = genda.getBoundingClientRect();
+        const brideImg = $(".bride-person img").getBoundingClientRect();
+        const impactX = brideImg.left + brideImg.width * 0.72;
+        const impactY = brideImg.top + brideImg.height * 0.34;
+        const dx = impactX - from.left;
+        const dy = impactY - from.top;
+        const anim = genda.animate([
+          { transform: "translate(0,-20px) rotate(0deg)" },
+          { transform: `translate(${dx * 0.12}px,${dy - 145}px) rotate(150deg)`, offset: 0.2 },
+          { transform: `translate(${dx * 0.58}px,${dy - 165}px) rotate(360deg)`, offset: 0.63 },
           { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
-          { transform: `translate(${dx + 22}px,${dy + drop}px) rotate(820deg)` },
-        ], { duration: 520, easing: "cubic-bezier(.45,0,.8,.45)", fill: "forwards" });
-        fall.onfinish = () => genda.classList.add("fallen");
-        setTimeout(() => $(".bride-person").classList.add("running"), 430);
-        setTimeout(show, 1280);
-      };
+        ], { duration: 1050, easing: "cubic-bezier(.25,.6,.4,1)", fill: "forwards" });
+        anim.onfinish = () => {
+          burst(impactX, impactY);
+          $(".bride-person").classList.add("hit-reaction");
+          const drop = Math.max(80, window.innerHeight - impactY - 24);
+          const fall = genda.animate([
+            { transform: `translate(${dx}px,${dy}px) rotate(560deg)` },
+            { transform: `translate(${dx + 22}px,${dy + drop}px) rotate(820deg)` },
+          ], { duration: 520, easing: "cubic-bezier(.45,0,.8,.45)", fill: "forwards" });
+          fall.onfinish = () => genda.classList.add("fallen");
+          setTimeout(() => $(".bride-person").classList.add("running"), 430);
+          setTimeout(show, 1520);
+        };
+      }, 105);
     } else show();
     startMusic();
   }
@@ -258,8 +316,10 @@
 
   /* ---------- RSVP counts ---------- */
   $("#accept-btn").addEventListener("click", () => {
+    rsvpSelecting = true;
     $("#counts").hidden = false;
     $("#accept-btn").hidden = true;
+    $("#send-whatsapp").textContent = t().joyfullyAccept;
     $("#counts").scrollIntoView?.({ behavior: reduced ? "auto" : "smooth", block: "center" });
   });
   $$("[data-step]").forEach((btn) => btn.addEventListener("click", () => {

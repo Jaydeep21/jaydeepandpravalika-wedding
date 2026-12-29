@@ -10,7 +10,6 @@ window.WEDDING_CONFIG = {
     parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal",
     family: "Domal",
     whatsapp: "19729793778",          // country code + number, digits only
-    whatsappDisplay: "+1 972-979-3778",
     greeting: "Namaskaram",
     invocations: ["Shree Ganeshaya Namaha", "Jai Mata Di"],
   },
@@ -20,7 +19,6 @@ window.WEDDING_CONFIG = {
     parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey",
     family: "Dharamsey",
     whatsapp: "12267244179",
-    whatsappDisplay: "+1 226-724-4179",
     greeting: "Jai Jinendra",
     // Shown in very small Gujarati script, one line, below the hero photo.
     invocationsGujarati:

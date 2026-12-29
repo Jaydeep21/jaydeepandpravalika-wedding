@@ -20,16 +20,39 @@
 
 <!-- ============ FRONT STAGE: side picker ============ -->
 <section id="front" aria-label="Choose your side">
-  <div class="garlands" aria-hidden="true"></div>
+  <div class="garland-field" id="garland-field" aria-hidden="true"></div>
+  <div class="stage-floral stage-floral-left" aria-hidden="true"></div>
+  <div class="stage-floral stage-floral-right" aria-hidden="true"></div>
   <img class="ganesha" src="assets/ganesha.webp" alt="Lord Ganesha">
   <div class="front-couple">
     <button class="person bride-person" data-side="bride" aria-label="Pravalika's side">
       <img src="assets/bride.webp" alt="Pravalika">
+      <span class="bride-eye-lid" aria-hidden="true"></span>
+      <span class="bride-expression" aria-hidden="true">
+        <span class="bride-surprised-eye"></span>
+        <span class="bride-surprised-mouth"></span>
+      </span>
       <span class="person-name" id="front-bride-name">Pravalika</span>
     </button>
     <button class="person groom-person" data-side="groom" aria-label="Jaydeep's side">
-      <span class="genda" id="genda" aria-hidden="true"></span>
-      <img src="assets/groom.webp" alt="Jaydeep">
+      <span class="groom-frame">
+        <svg class="groom-art" viewBox="0 0 510 1384" role="img" aria-label="Jaydeep">
+          <defs>
+            <mask id="groom-art-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="510" height="1384">
+              <rect width="510" height="1384" fill="white"></rect>
+              <path d="M42 695 C34 705 32 722 37 741 L47 775 C52 794 64 810 75 817 C84 822 91 814 89 803 L83 778 C91 765 94 750 91 735 L87 715 C84 702 75 695 64 694 Z" fill="black"></path>
+            </mask>
+            <clipPath id="groom-hand-clip" clipPathUnits="userSpaceOnUse">
+              <path d="M42 695 C34 705 32 722 37 741 L47 775 C52 794 64 810 75 817 C84 822 91 814 89 803 L83 778 C91 765 94 750 91 735 L87 715 C84 702 75 695 64 694 Z"></path>
+            </clipPath>
+          </defs>
+          <image href="assets/groom.webp" width="510" height="1384" mask="url(#groom-art-mask)"></image>
+          <g class="groom-throwing-hand">
+            <image href="assets/groom.webp" width="510" height="1384" clip-path="url(#groom-hand-clip)"></image>
+          </g>
+        </svg>
+        <span class="genda" id="genda" aria-hidden="true"></span>
+      </span>
       <span class="person-name" id="front-groom-name">Jaydeep</span>
     </button>
   </div>
