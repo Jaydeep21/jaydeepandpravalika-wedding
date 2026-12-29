@@ -191,16 +191,17 @@ img{max-width:100%;display:block}
 .ceremony-bg{position:absolute;inset:0;background:url('assets/parents-mandap.webp') center/cover no-repeat;
   background-position:center 42%;opacity:.72;mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.ceremony-inner{position:relative;max-width:min(640px,82vw);margin:0 auto;text-align:center}
-.ceremony-inner h2{font-size:clamp(30px,5.4vw,40px)}
-.ceremony-intro{color:#6d4a3e;line-height:1.5;margin:8px 0 18px;font-size:15px}
-#timeline{list-style:none;text-align:left;display:grid;gap:10px}
-#timeline li{display:flex;gap:12px;align-items:center;min-height:62px;background:rgba(255,255,255,.52);
-  border:1px solid rgba(190,120,90,.22);border-radius:15px;padding:10px 14px;
+#ceremony{position:relative;margin:24px 0;padding:32px 16px;overflow:hidden}
+.ceremony-inner{position:relative;max-width:min(360px,88vw);margin:0 auto;text-align:center}
+.ceremony-inner h2{font-size:clamp(27px,4.4vw,34px)}
+.ceremony-intro{max-width:360px;margin:6px auto 12px;color:#6d4a3e;line-height:1.4;font-size:13px}
+#timeline{list-style:none;text-align:left;display:grid;gap:8px}
+#timeline li{display:flex;gap:9px;align-items:center;min-height:48px;background:rgba(255,255,255,.52);
+  border:1px solid rgba(190,120,90,.22);border-radius:12px;padding:7px 10px;
   box-shadow:0 8px 18px rgba(150,80,50,.1);backdrop-filter:blur(1px)}
-#timeline .num{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  background:var(--peach);color:var(--rose);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px}
-#timeline h3{font-size:clamp(15px,1.7vw,18px);font-weight:600;line-height:1.3;margin:0;
+#timeline .num{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--peach);color:var(--rose);font-family:'Cormorant Garamond',serif;font-weight:600;font-size:16px}
+#timeline h3{font-size:clamp(13px,1.25vw,15px);font-weight:600;line-height:1.3;margin:0;
   text-shadow:0 1px 1px rgba(255,255,255,.55)}
 
 /* RSVP steppers */
@@ -242,8 +243,8 @@ img{max-width:100%;display:block}
   #countdown{gap:8px;flex-wrap:wrap}
   #countdown div{min-width:52px}
   .card{margin:18px 12px;padding:24px 16px}
-  #ceremony{margin:26px 0;padding:36px 12px}
-  .ceremony-inner{max-width:100%}
+  #ceremony{margin:22px 0;padding:30px 12px}
+  .ceremony-inner{max-width:min(360px,88vw)}
   #timeline li{gap:10px;padding:13px 12px}
   #timeline .num{flex-basis:32px;height:32px}
 }
