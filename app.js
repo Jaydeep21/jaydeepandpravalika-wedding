@@ -84,6 +84,8 @@
       marigold: { petal: ["#ffb52f", "#ef810c"], edge: "#c55e08", center: "#ffd653" },
       jasmine: { petal: ["#fff9e8", "#f1e2bb"], edge: "#c8b487", center: "#e9b521" },
       rose: { petal: ["#f26086", "#cc315e"], edge: "#9f2148", center: "#ffd77b" },
+      softJasmine: { petal: ["#fffdf9", "#f7eeee"], edge: "#d9c9c3", center: "#e8d5d0" },
+      softRose: { petal: ["#f8e6e8", "#f3eeee"], edge: "#d9bec1", center: "#ead5c8" },
     }[kind];
     const petals = Array.from({ length: 10 }, (_, index) =>
       `<path d="M20 3 C15 2 13 9 20 17 C27 9 25 2 20 3Z" transform="rotate(${index * 36} 20 20)" fill="${palette.petal[index % 2]}" stroke="${palette.edge}" stroke-width="1.15"/>`
@@ -116,8 +118,27 @@
       garlandField.appendChild(strand);
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
+    const miniCount = Math.ceil((count - 1) / 2);
+    const mainGap = 94 / Math.max(1, count - 1);
+    for (let index = 0; index < miniCount; index++) {
+      const strand = document.createElement("div");
+      strand.className = "garland mini-garland";
+      const left = 3 + (index * 2 + 1) * mainGap;
+      strand.style.left = `${left}%`;
+      const lengthVh = 18 + (index * 7 % 13);
+      strand.style.setProperty("--length", `${lengthVh}vh`);
+      const flowerCount = Math.max(7, Math.round(lengthVh * innerHeight / 3200));
+      for (let flowerIndex = 0; flowerIndex < flowerCount; flowerIndex++) {
+        const flower = document.createElement("span");
+        flower.className = "garland-flower";
+        flower.innerHTML = flowerMarkup(flowerIndex % 3 === 1 ? "softRose" : "softJasmine");
+        strand.appendChild(flower);
+      }
+      garlandField.appendChild(strand);
+      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 1.13 });
+    }
     const bloomCount = width < 560 ? 7 : width < 900 ? 14 : width < 1500 ? 24 : 36;
-    const bloomKinds = ["rose", "jasmine", "marigold"];
+    const bloomKinds = ["softRose", "softJasmine"];
     for (let index = 0; index < bloomCount; index++) {
       const bloom = document.createElement("span");
       bloom.className = "interstitial-bloom";
@@ -145,7 +166,7 @@
       const speed = Math.max(-700, Math.min(700, (event.clientX - pointerX) / elapsed));
       for (const garland of garlands) {
         const proximity = Math.max(0, 1 - Math.abs(event.clientX - garland.anchorX) / 300);
-        garland.velocity += speed * proximity * 0.003;
+        garland.velocity += speed * proximity * 0.00012;
       }
     }
     pointerX = event.clientX;
@@ -157,11 +178,11 @@
     if (!reduced) {
       for (const garland of garlands) {
         const seconds = now / 1000;
-        const breeze = Math.sin(seconds * 0.55 + garland.phase) * 1.2 +
-          Math.sin(seconds * 0.27 + garland.phase * 1.4) * 0.45;
-        garland.velocity += ((breeze - garland.angle) * 3.6 - garland.velocity * 2.1) * dt;
+        const breeze = Math.sin(seconds * 0.42 + garland.phase) * 0.32 +
+          Math.sin(seconds * 0.21 + garland.phase * 1.4) * 0.12;
+        garland.velocity += ((breeze - garland.angle) * 2.4 - garland.velocity * 2.6) * dt;
         garland.angle += garland.velocity * dt;
-        garland.angle = Math.max(-7, Math.min(7, garland.angle));
+        garland.angle = Math.max(-0.7, Math.min(0.7, garland.angle));
         garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
       }
     }
@@ -235,6 +256,7 @@
     audio.muted = !audio.muted;
     updateMusicButton();
   });
+  startMusic();
 
   /* ---------- render inside ---------- */
   function waLink(person, text) {

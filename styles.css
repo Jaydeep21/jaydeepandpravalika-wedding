@@ -35,6 +35,9 @@ img{max-width:100%;display:block}
 .garland::before{content:"";position:absolute;z-index:-1;top:0;bottom:7px;left:50%;width:2px;
   transform:translateX(-50%);background:linear-gradient(90deg,#bc792b,#f4d9a0 45%,#9b5d1d)}
 .garland-flower{position:relative;z-index:1;display:block;flex:0 0 25px;width:28px;height:25px}
+.mini-garland{width:20px;filter:drop-shadow(0 1px 2px rgba(140,95,95,.2))}
+.mini-garland::before{width:1px;background:linear-gradient(90deg,#d4b7b8,#fff9f5 50%,#d4b7b8)}
+.mini-garland .garland-flower{flex-basis:18px;width:19px;height:18px}
 .flower-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(100,55,20,.24))}
 .interstitial-bloom{position:absolute;z-index:0;display:block;width:clamp(18px,1.8vw,30px);height:clamp(18px,1.8vw,30px);
   opacity:.92;pointer-events:none;animation:bloom-drift var(--drift) ease-in-out infinite alternate}
