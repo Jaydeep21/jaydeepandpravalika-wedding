@@ -45,7 +45,7 @@ img{max-width:100%;display:block}
 #front.leaving{opacity:0;pointer-events:none}
 /* alternating marigold/jasmine strands across the top (no corner
    clusters); each strand pivots at its hanging point (own pendulum) */
-:root{--garland-h:clamp(210px,34dvh,340px);--char-h:min(58dvh,calc(100dvh - var(--garland-h) - 108px),72vw)}
+:root{--garland-h:clamp(270px,44dvh,470px);--char-h:min(50dvh,calc(100dvh - var(--garland-h) - 100px),68vw)}
 .garlands{position:absolute;top:0;left:0;width:100%;height:var(--garland-h);overflow:hidden;
   pointer-events:none!important;z-index:1}
 .garlands,.garlands *{pointer-events:none!important}
@@ -245,9 +245,9 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:560px){
-  :root{--garland-h:clamp(185px,32dvh,270px)}
+  :root{--garland-h:clamp(250px,43dvh,380px)}
   .tap-hint{font-size:13px}
-  :root{--char-h:min(48dvh,calc(100dvh - var(--garland-h) - 104px),70vw)}
+  :root{--char-h:min(46dvh,calc(100dvh - var(--garland-h) - 100px),74vw)}
   .front-couple{padding:0 10px max(6px,env(safe-area-inset-bottom))}
   .person-name{padding:5px .08em 7px}
   #mute{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:38px;height:38px;font-size:16px}
@@ -283,7 +283,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #lang-switch button{padding:4px 5px}
 }
 @media (min-width:561px) and (max-width:900px){
-  :root{--garland-h:clamp(200px,33dvh,300px);--char-h:min(54dvh,calc(100dvh - var(--garland-h) - 108px),70vw)}
+  :root{--garland-h:clamp(260px,42dvh,420px);--char-h:min(48dvh,calc(100dvh - var(--garland-h) - 104px),68vw)}
   /* tablet portrait: portrait art cover; mothers layered above cards */
   #ceremony{min-height:100dvh}
   .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp')}

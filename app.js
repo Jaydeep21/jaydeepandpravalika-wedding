@@ -22,8 +22,9 @@
     const halfFor = (w) => w < 560 ? 4 : w <= 900 ? 5 : w <= 1600 ? 6 : 8;
     function build() {
       const w = innerWidth, half = halfFor(w);
-      if (half === build.lastHalf && strands.length) return;
-      build.lastHalf = half;
+      const hBucket = Math.round(innerHeight / 40);
+      if (half === build.lastHalf && hBucket === build.lastH && strands.length) return;
+      build.lastHalf = half; build.lastH = hBucket;
       host.textContent = "";
       strands = [];
       const slots = half * 2 + 1;               // incl. centre strand
@@ -36,7 +37,7 @@
         const el = document.createElement("div");
         el.className = "strand " + (marigold ? "strand-marigold" : "strand-jasmine");
         // lengths mirrored: marigolds long, jasmine shorter, centre shortest
-        const tier = [0.52, 0.7, 0.97, 0.8, 1, 0.74, 0.93, 0.82, 0.98][fromCentre] || 0.88;
+        const tier = [0.6, 0.8, 1, 0.87, 1, 0.82, 0.97, 0.89, 1][fromCentre] || 0.92;
         el.style.left = cx + "px";
         el.style.height = (tier * 100) + "%";
         host.appendChild(el);
@@ -45,11 +46,11 @@
           el, cx, len: lenPx,
           angle: Math.sin(i * 2.399) * 1.6,     // golden-angle spread: no sync
           vel: Math.cos(i * 1.7) * 0.35,
-          amp: 0.8 + 0.7 * ((i * 37) % 5) / 4, // own breeze amplitude (deg)
+          amp: 1.0 + 0.8 * ((i * 37) % 5) / 4, // own breeze amplitude (deg)
           freq: 0.42 + 0.11 * ((i * 29) % 5),   // own breeze frequency
           phase: i * 2.399,                     // own phase
-          damp: 0.22 + 0.13 * ((i * 17) % 4),   // own damping
-          push: marigold ? 1.1 : 1.5,          // jasmine lighter, moves more
+          damp: 0.16 + 0.1 * ((i * 17) % 4),   // own damping
+          push: marigold ? 1.35 : 1.85,          // jasmine lighter, moves more
           base: "",
         });
       }
@@ -74,32 +75,42 @@
                      + s.amp * 0.45 * Math.sin(t * s.freq * 2.7 + s.phase * 1.7);
         const acc = -gOverL * Math.sin((s.angle - breeze) * Math.PI / 180) * 57.3
                     - s.damp * s.vel;
-        s.vel = Math.max(-150, Math.min(150, s.vel + acc * dt)); s.angle += s.vel * dt;
+        s.vel = Math.max(-230, Math.min(230, s.vel + acc * dt)); s.angle += s.vel * dt;
         s.el.style.transform = `rotate(${s.angle.toFixed(3)}deg)${s.base}`;
       }
       raf = requestAnimationFrame(loop);
     };
     if (!reducedMotion) { lastT = performance.now(); raf = requestAnimationFrame(loop); }
+    // Very sensitive: wide radius, velocity-based impulse, and even a
+    // slow drift nudges strands (low threshold), so hover/touch anywhere
+    // in the top ~90% visibly swings the nearby strands.
     const pushAt = (x, y, vx) => {
-      const capped = Math.max(-90, Math.min(90, vx));
+      const radius = Math.max(380, Math.min(560, innerWidth * 0.42));
+      const capped = Math.max(-150, Math.min(150, vx));
+      const impulse = Math.sign(capped) * (3 + Math.abs(capped)); // low threshold
       for (const s of strands) {
-        const prox = Math.max(0, 1 - Math.abs(x - s.cx) / 280);
-        if (prox > 0) s.vel += capped * 0.028 * Math.pow(prox, 1.4) * s.push;
+        const prox = Math.max(0, 1 - Math.abs(x - s.cx) / radius);
+        if (prox > 0) s.vel += impulse * 0.055 * Math.pow(prox, 1.1) * s.push;
       }
     };
+    let pt = 0;
     addEventListener("pointermove", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
-      if (px !== null && e.clientY < innerHeight * 0.68)
-        pushAt(e.clientX, e.clientY, e.clientX - px);
-      px = e.clientX; py = e.clientY;
+      const now = performance.now();
+      if (px !== null && e.clientY < innerHeight * 0.9) {
+        const dt = Math.max(8, now - pt);
+        const vxPerFrame = ((e.clientX - px) / dt) * 16.7; // velocity, frame-normalised
+        if (vxPerFrame !== 0) pushAt(e.clientX, e.clientY, vxPerFrame);
+      }
+      px = e.clientX; py = e.clientY; pt = now;
     }, { passive: true });
     addEventListener("pointerdown", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
-      if (e.clientY < innerHeight * 0.68)
-        pushAt(e.clientX, e.clientY, e.clientX < innerWidth / 2 ? 75 : -75);
-      px = e.clientX; py = e.clientY;
+      if (e.clientY < innerHeight * 0.9)
+        pushAt(e.clientX, e.clientY, e.clientX < innerWidth / 2 ? 130 : -130);
+      px = e.clientX; py = e.clientY; pt = performance.now();
     }, { passive: true });
     addEventListener("pointerup", () => { px = null; py = null; }, { passive: true });
   })();
