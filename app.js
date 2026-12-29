@@ -318,6 +318,7 @@
     $("#hero-date").textContent = dateLabel();
     $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
+    $("#rsvp-venue").textContent = C.event.venueAddress; // address stays Latin in every language
     $("#closing-names").textContent = `${nm(a, "firstName")} & ${nm(b, "firstName")}`;
     $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#closing-venue").textContent = C.event.venueAddress; // address stays Latin in every language
