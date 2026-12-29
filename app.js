@@ -148,7 +148,6 @@
       sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: (num) => `Button not opening WhatsApp? <a href="https://wa.me/${num.replace(/\D/g, "")}">Tap here to message us on WhatsApp</a> or <a href="tel:${num.replace(/[^\d+]/g, "")}">call us</a>.`,
-      meals: "Breakfast and lunch included · Indian vegetarian food",
       muhuratLabel: "Muhurat: 10:09 AM", timeRangeLabel: "9:00 AM – 2:00 PM", scroll: "SCROLL",
       tapHint: "Tap a person to open the invitation",
       docTitle: "Wedding Invitation", weddingWord: "Wedding",
@@ -178,7 +177,6 @@
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
       fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">અમને WhatsApp પર સંદેશ મોકલવા અહીં ટૅપ કરો</a> અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">અમને કૉલ કરો</a>.`,
-      meals: "નાસ્તો અને બપોરનું ભોજન સહિત · ભારતીય શાકાહારી ભોજન",
       muhuratLabel: "મુહૂર્ત: સવારે ૧૦:૦૯", timeRangeLabel: "સવારે ૯:૦૦ – બપોરે ૨:૦૦", scroll: "સ્ક્રોલ કરો",
       tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
       docTitle: "લગ્ન આમંત્રણ", weddingWord: "લગ્ન",
@@ -208,7 +206,6 @@
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
       fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">మాకు WhatsApp లో సందేశం పంపడానికి ఇక్కడ నొక్కండి</a> లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">మాకు కాల్ చేయండి</a>.`,
-      meals: "అల్పాహారం మరియు భోజనంతో సహా · భారతీయ శాఖాహార భోజనం",
       muhuratLabel: "ముహూర్తం: ఉదయం 10:09", timeRangeLabel: "ఉదయం 9:00 – మధ్యాహ్నం 2:00", scroll: "స్క్రోల్ చేయండి",
       tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
       docTitle: "వివాహ ఆహ్వానం", weddingWord: "వివాహం",
@@ -352,7 +349,6 @@
       `<p class="stack-parents">${rel(b)} ${nm(b, "parents")}</p>`;
     $("#hero-date").textContent = dateLabel();
     $("#hero-muhurat").textContent = L.muhuratLabel;
-    $("#event-meta").textContent = L.meals;
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#closing-names").textContent = `${nm(a, "firstName")} & ${nm(b, "firstName")}`;
     $("#closing-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
