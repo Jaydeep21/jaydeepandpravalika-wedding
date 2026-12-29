@@ -245,9 +245,12 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:560px){
-  :root{--garland-h:clamp(250px,43dvh,380px)}
+  /* mobile only: much longer threads (~56dvh band, longest tips reach
+     the hint pill / just above the characters); characters slightly
+     smaller so figure + name still fit inside 100dvh */
+  :root{--garland-h:clamp(310px,56dvh,540px);
+    --char-h:min(40dvh,calc(100dvh - var(--garland-h) - 72px),72vw)}
   .tap-hint{font-size:13px}
-  :root{--char-h:min(46dvh,calc(100dvh - var(--garland-h) - 100px),74vw)}
   .front-couple{padding:0 10px max(6px,env(safe-area-inset-bottom))}
   .person-name{padding:5px .08em 7px}
   #mute{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:38px;height:38px;font-size:16px}
