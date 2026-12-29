@@ -210,7 +210,7 @@
 
     const inv = $("#invocations");
     if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
-    else { inv.innerHTML = C.bride.invocations.join("<br>"); inv.className = "large"; }
+    else { inv.textContent = C.bride.invocations.join(" "); inv.className = "large"; }
 
     $("#welcome").textContent = L.welcome(a.family);
     $("#couple-names").textContent = `${a.firstName} & ${b.firstName}`;
