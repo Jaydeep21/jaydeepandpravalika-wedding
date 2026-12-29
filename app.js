@@ -92,8 +92,13 @@
   }
   const garlandField = $("#garland-field");
   const garlands = [];
-  if (garlandField) {
-    const positions = Array.from({ length: 18 }, (_, index) => 4 + index * (92 / 17));
+  function buildGarlands() {
+    if (!garlandField) return;
+    garlandField.replaceChildren();
+    garlands.length = 0;
+    const width = window.innerWidth;
+    const count = width < 560 ? 8 : width < 900 ? 14 : width < 1500 ? 20 : 26;
+    const positions = Array.from({ length: count }, (_, index) => 3 + index * (94 / Math.max(1, count - 1)));
     positions.forEach((left, index) => {
       const strand = document.createElement("div");
       strand.className = `garland ${index % 2 ? "jasmine" : "marigold"}`;
@@ -112,6 +117,12 @@
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
   }
+  buildGarlands();
+  let garlandResizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(garlandResizeTimer);
+    garlandResizeTimer = setTimeout(buildGarlands, 120);
+  }, { passive: true });
   $("#genda").innerHTML = flowerMarkup("marigold");
   let pointerX = null, lastPointerAt = 0, lastFrameAt = 0;
   $("#front").addEventListener("pointermove", (event) => {
