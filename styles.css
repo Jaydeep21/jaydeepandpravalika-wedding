@@ -117,22 +117,19 @@ img{max-width:100%;display:block}
 #lang-switch button.active{background:var(--rose);color:#fff}
 
 
-/* Hero: the whole 16:9 illustration (1344x756) shown uncropped with
-   object-fit:contain in a tall band; a blurred copy of the same image
-   fills the leftover space so there are no hard bars and no cropped
-   faces/bodies. Copy sits below on soft ivory, never over the photo. */
+/* Hero: full-screen cover photo (100dvh minus the sticky toolbar), no
+   blurred bars. Height is capped at 80vw so on portrait phones — where a
+   literal full-height cover of this 16:9 art would show only the centre
+   ~28% slice and crop BOTH faces out — the visible slice stays ~70% wide
+   and both faces stay in frame; copy below fills the rest of the screen.
+   On landscape/desktop the cap never binds: true full-screen cover. */
 .hero{position:relative;z-index:16;text-align:center;padding:0;margin:0 auto;width:100%;max-width:none;
-  min-height:92dvh;display:flex;flex-direction:column;
+  display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
-.hero-photo{position:relative;flex:0 0 auto;height:58dvh;overflow:hidden;pointer-events:none;
-  display:grid;place-items:center;background:linear-gradient(180deg,var(--ivory),var(--blush))}
-.hero-photo::before{content:"";position:absolute;inset:-48px;
-  background:url('assets/couple-hero.webp') 50% 50%/cover no-repeat;
-  filter:blur(30px) saturate(1.05);transform:scale(1.08);opacity:.6}
-.hero-photo::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  box-shadow:inset 0 0 90px rgba(255,249,241,.55)}
-.hero-photo img{position:relative;z-index:1;display:block;width:100%;height:100%;
-  object-fit:contain;object-position:50% 50%;pointer-events:none}
+.hero-photo{position:relative;flex:0 0 auto;height:min(calc(100dvh - 52px),80vw);
+  overflow:hidden;pointer-events:none}
+.hero-photo img{display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 35%;pointer-events:none}
 .hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   position:relative;margin-top:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
@@ -186,19 +183,27 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
 .btn-big{display:block;width:100%;max-width:420px;margin:14px auto 0;padding:15px 24px;font-size:17px;text-align:center}
 .btn-wa{background:#25a35a;box-shadow:0 8px 18px rgba(37,163,90,.3)}
 
-/* ceremony over parents-mandap backdrop: ONE image, contain, never tiled
-   or cropped. Section height follows the art's aspect (16:9 desktop,
-   9:16 phone) so parents/mandap/fire show whole; compact semi-transparent
-   title cards sit in the centre column, clear of the parents' faces. */
+/* ceremony over parents-mandap backdrop: full-bleed cover art, compact
+   semi-transparent title cards in the centre column, and a second copy of
+   the SAME art (.ceremony-parents, identical size/position so it aligns
+   pixel-for-pixel) layered ABOVE the cards, masked with two feathered
+   ellipses around the two mothers — so both mothers (bride's mom in
+   green/gold on the left, groom's mom in red/gold on the right) render on
+   top of the card layer and are never covered by it. */
 #ceremony{position:relative;margin:0;width:100%;padding:28px 16px;overflow:hidden;
   /* full-bleed: 100% width, at least 100dvh tall, backdrop covers the
      whole section edge to edge (no margins/gaps) */
   min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
-.ceremony-bg{position:absolute;inset:0;
+.ceremony-bg,.ceremony-parents{position:absolute;inset:0;
   background:url('assets/parents-mandap-desktop.webp') 50% 50%/cover no-repeat;
   opacity:.92}
-.ceremony-inner{position:relative;width:min(400px,62vw);margin:0 auto;text-align:center}
+.ceremony-parents{z-index:3;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 12% 36% at 21% 67%,#000 58%,transparent 72%),
+                     radial-gradient(ellipse 12% 36% at 78% 67%,#000 58%,transparent 72%);
+          mask-image:radial-gradient(ellipse 12% 36% at 21% 67%,#000 58%,transparent 72%),
+                     radial-gradient(ellipse 12% 36% at 78% 67%,#000 58%,transparent 72%)}
+.ceremony-inner{position:relative;z-index:1;width:min(400px,62vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(38px,10vw,62px)}
 html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(30px,7.5vw,42px)}
 .ceremony-head{background:rgba(255,252,246,.88);backdrop-filter:blur(2px);border:1px solid rgba(190,120,90,.22);
@@ -221,10 +226,9 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 .stepper button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rose);
   color:var(--rose);font-size:22px;line-height:1;background:#fff}
 .stepper strong{font-size:20px;min-width:24px;text-align:center}
-.fallback{font-family:var(--font-serif);margin-top:18px;font-size:16.5px;color:var(--muted);line-height:1.55}
-.fallback a{color:var(--rose)}
 
 .closing{text-align:center;padding:36px 18px 10px;width:min(760px,100%);margin:0 auto}
+.closing-venue{margin-top:6px;font-size:17px}
 .closing-names{font-family:var(--font-script);font-size:min(76px,11.5vw);line-height:1.3;padding:4px .16em;color:#7a2e3a;white-space:nowrap}
 .feet{margin:26px auto 0;border-radius:22px;box-shadow:0 18px 40px rgba(150,80,50,.25);max-width:min(520px,92vw)}
 
@@ -246,21 +250,27 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .person-name{padding:8px .18em 10px}
   .genda{width:22px} /* left/top % palm anchor unchanged on phone */
   #mute{right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));width:38px;height:38px;font-size:16px}
-  /* portrait art contain at section aspect; 54vw card column keeps both
-     mothers' faces clear at the edges */
+  /* portrait art cover full-screen; mothers layered above the cards */
   #ceremony{min-height:100dvh;padding:20px 8px}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp')}
-  .ceremony-inner{width:min(300px,62vw,calc(100vw - 150px))} /* ~62vw, capped so mothers stay clear at 320px */
-  .ceremony-inner h2{font-size:clamp(30px,9vw,40px)}
+  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp')}
+  /* mothers sit at ~15%/~79% of the cover-cropped phone art; feathered
+     ellipses put them above the cards, cards narrowed to 52vw so the
+     overlay fade ends before the number chips / title text */
+  .ceremony-parents{
+    -webkit-mask-image:radial-gradient(ellipse 13% 27% at 15% 74%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 13% 27% at 79% 74%,#000 58%,transparent 72%);
+            mask-image:radial-gradient(ellipse 13% 27% at 15% 74%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 13% 27% at 79% 74%,#000 58%,transparent 72%)}
+  .ceremony-inner{width:min(272px,52vw)}
+  .ceremony-inner h2{font-size:clamp(28px,8vw,36px)}
   html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(24px,7vw,32px)}
   .ceremony-head{padding:9px 10px 8px;margin-bottom:8px;border-radius:16px}
   .ceremony-intro{font-size:15px;line-height:1.35}
   #timeline{gap:7px}
   #timeline li{padding:7px 10px;gap:8px;border-radius:13px}
   #timeline .num{flex-basis:26px;height:26px;font-size:16px}
-  #timeline h3{font-size:16.5px;line-height:1.2}
-  /* phone hero: 58dvh contain band (whole image, blurred fill), compact copy */
-  .hero-photo{height:58dvh}
+  #timeline h3{font-size:15.5px;line-height:1.2}
+  /* phone hero: base height rule (80vw cap) keeps both faces in frame */
   .hero-copy{padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
   .stack-name{font-size:clamp(42px,11vw,56px);line-height:1.22}
   .stack-parents{font-size:16.5px;margin-bottom:4px}
@@ -273,17 +283,19 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 }
 @media (min-width:561px) and (max-width:900px){
   :root{--garland-h:clamp(140px,20dvh,190px)}
-  /* tablet portrait: portrait art contain, height capped so the section
-     stays scrollable; card column clear of parents' faces */
+  /* tablet portrait: portrait art cover; mothers layered above cards */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp')}
-  .ceremony-inner{width:min(400px,54vw)}
+  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp')}
+  .ceremony-parents{
+    -webkit-mask-image:radial-gradient(ellipse 11% 32% at 21% 76%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 11% 32% at 74% 76%,#000 58%,transparent 72%);
+            mask-image:radial-gradient(ellipse 11% 32% at 21% 76%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 11% 32% at 74% 76%,#000 58%,transparent 72%)}
+  .ceremony-inner{width:min(360px,48vw)}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
-  /* desktop hero: tall 68dvh band, whole illustration contain/centred
-     over its own blurred backdrop; compact copy below on ivory */
-  .hero{min-height:100dvh}
-  .hero-photo{height:68dvh}
+  /* desktop hero: base rule = full-screen cover (100dvh - toolbar);
+     compact copy below on ivory */
   .hero-copy{flex:1;justify-content:center;margin-top:0;
     padding:12px 24px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg,var(--ivory),var(--blush))}
@@ -305,3 +317,11 @@ html:lang(gu) .person-name,html:lang(te) .person-name{font-weight:600;font-size:
 html:lang(gu) .stack-name,html:lang(te) .stack-name{font-weight:600;font-size:clamp(38px,10vw,64px);line-height:1.4}
 html:lang(gu) .closing-names,html:lang(te) .closing-names{font-weight:600;font-size:min(58px,10vw);line-height:1.45}
 html:lang(gu) .welcome,html:lang(te) .welcome{text-transform:none;letter-spacing:.02em}
+
+@media (min-width:901px) and (max-width:1279px) and (min-aspect-ratio:1/1){
+  .ceremony-parents{
+    -webkit-mask-image:radial-gradient(ellipse 13% 36% at 13% 67%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 13% 36% at 87% 67%,#000 58%,transparent 72%);
+            mask-image:radial-gradient(ellipse 13% 36% at 13% 67%,#000 58%,transparent 72%),
+                       radial-gradient(ellipse 13% 36% at 87% 67%,#000 58%,transparent 72%)}
+}
