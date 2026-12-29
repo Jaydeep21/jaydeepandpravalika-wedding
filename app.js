@@ -27,48 +27,55 @@
       const W = host.clientWidth || innerWidth;
       const H = host.clientHeight || 200;          // swag band height
       const VH = innerHeight || 800;
-      const phone = W <= 560, tablet = W > 560 && W <= 1024;
+      const phone = W <= 560, tablet = W > 560 && W <= 900;
 
-      /* Symmetrical layout: swags mirrored around the centre (one in the
-         middle, pairs at equal distances left/right, identical size and
-         top alignment). Swag crop is 155x198 (w/h = 0.783). */
-      const swagH = Math.round(H * (phone ? 0.72 : 0.84));
-      const swagW = Math.round(swagH * 155 / 198);
-      const minGap = phone ? 30 : tablet ? 34 : 38;
-      const step = swagW + minGap;
-      const pairs = Math.max(1, Math.floor((W / 2 - swagW / 2) / step));
+      /* Perfectly mirrored layout, computed from the centre out:
+         one centre swag plus equal pairs left/right. Positions are kept
+         as exact floats (never rounded per-item, which broke mirroring
+         by a pixel), so every left item at x has its twin at W - x.
+         Swag crop is 155x198 (w/h = 0.783). */
+      const pairs = phone ? 1 : W <= 900 ? 2 : 3;      // 3 / 5 / 7 swags
+      const edge = phone ? 10 : tablet ? 18 : 28;      // outer margin, both sides
+      const wantGap = phone ? 34 : tablet ? 42 : 56;   // room for a jasmine thread
+      const maxSwagW = H * (phone ? 0.72 : 0.84) * 155 / 198;
+      const fillSwagW = (W - 2 * edge - 2 * pairs * wantGap) / (2 * pairs + 1);
+      const swagW = Math.min(maxSwagW, fillSwagW);
+      const swagH = swagW * 198 / 155;
+      const firstCx = edge + swagW / 2;
+      const step = (W - 2 * firstCx) / (2 * pairs);
       const centres = [];
       for (let k = -pairs; k <= pairs; k++) centres.push(W / 2 + k * step);
       centres.forEach((cx, i) => {
         const dist = Math.abs(i - pairs);        // 0 centre, mirrored pairs equal
         const swag = document.createElement("img");
-        swag.src = "assets/garland-swag.webp"; swag.alt = ""; swag.className = "swag";
+        swag.src = "assets/garland-swag.webp"; swag.alt = "";
+        // right-hand swags sway in mirror image (reverse), centre stays still
+        swag.className = "swag" + (i > pairs ? " mirror" : i === pairs ? " centre" : "");
         swag.draggable = false;
-        // mirrored pairs share sway timing so the row moves symmetrically
-        swag.style.cssText = `left:${Math.round(cx - swagW / 2)}px;top:-6px;height:${swagH}px;width:${swagW}px;animation-duration:${4.6 + dist * 0.55}s;animation-delay:-${(dist * 0.8).toFixed(2)}s`;
+        swag.style.cssText = `left:${(cx - swagW / 2).toFixed(2)}px;top:-6px;height:${swagH.toFixed(2)}px;width:${swagW.toFixed(2)}px;animation-duration:${4.6 + dist * 0.55}s;animation-delay:-${(dist * 0.8).toFixed(2)}s`;
         host.appendChild(swag);
       });
 
-      /* Thin mogra/jasmine threads in every gap between swags: narrow
-         chains of small white flowers (CSS-built, ~16px wide). Lengths
-         are symmetrical — mirrored gaps get identical lengths, tops
-         aligned; longest toward the edges, shortest near the centre. */
+      /* Thin mogra/jasmine thread in EVERY gap between swags — both
+         sides, no exceptions, no thick marigold/rose strand images.
+         Mirrored gaps get identical lengths and mirrored breeze sign;
+         longest toward the edges, shortest near the centre. */
       const maxTip = VH * (phone ? 0.30 : tablet ? 0.34 : 0.40);
-      const threadW = phone ? 14 : 18;
-      for (let i = 0; i < centres.length - 1; i++) {
+      const threadW = phone ? 16 : 18;
+      const gaps = centres.length - 1;
+      for (let i = 0; i < gaps; i++) {
         const x = (centres[i] + centres[i + 1]) / 2;   // gap centre
-        const mirror = Math.min(i, centres.length - 2 - i); // 0 = outermost gap
-        const gaps = centres.length - 1;
-        const centreDist = gaps > 1 ? mirror / ((gaps - 1) / 2 || 1) : 0; // 0 edge → 1 centre
-        const len = Math.round(Math.min(maxTip, H * 1.55) * (1 - 0.34 * Math.min(1, centreDist)));
+        const mirror = Math.min(i, gaps - 1 - i);      // 0 = outermost gap
+        const centreDist = gaps > 2 ? mirror / (pairs - 1 || 1) : 0; // 0 edge → 1 centre
+        const len = Math.min(maxTip, H * 1.5) * (1 - 0.3 * Math.min(1, centreDist));
         const t = document.createElement("div");
         t.className = "strand jasmine-thread";
-        t.style.cssText = `left:${Math.round(x - threadW / 2)}px;top:-6px;height:${len}px;width:${threadW}px`;
+        t.style.cssText = `left:${(x - threadW / 2).toFixed(2)}px;top:-6px;height:${len.toFixed(2)}px;width:${threadW}px`;
         host.appendChild(t);
         threads.push({
           el: t, x, len,
           angle: 0, vel: 0,
-          // mirrored threads share phase/amp/freq (symmetrical breeze)
+          sign: x < W / 2 ? 1 : -1,   // breeze mirrors around the centre
           phase: mirror * 1.37,
           amp: 0.022 + (mirror % 4) * 0.007,
           freq: 0.55 + (mirror % 5) * 0.09,
@@ -80,8 +87,8 @@
     // light damping so pushes swing and decay naturally
     const stepPhysics = (t, dt) => {
       for (const th of threads) {
-        const breeze = th.amp * Math.sin(t * th.freq + th.phase)
-                     + th.amp * 0.45 * Math.sin(t * th.freq * 2.3 + th.phase * 1.7);
+        const breeze = th.sign * (th.amp * Math.sin(t * th.freq + th.phase)
+                     + th.amp * 0.45 * Math.sin(t * th.freq * 2.3 + th.phase * 1.7));
         const lenM = Math.max(0.35, th.len / 380);  // effective pendulum length (m)
         const acc = -(9.8 / lenM) * Math.sin(th.angle - breeze) - 0.55 * th.vel;
         th.vel += acc * dt;
@@ -480,31 +487,29 @@
     const btn = e.target.closest(".person");
     if (btn) enter(btn.dataset.side, true);
   });
-  // scroll cue: smooth-scroll to Save the Date (window or inner scroller)
+  // Scroll cue is a native <a href="#save-the-date">, so it works even
+  // if this script fails. JS only enhances it with a smooth glide and
+  // falls back to the native anchor jump if the glide doesn't move.
   const scrollCue = $(".scroll-cue");
-  if (scrollCue) scrollCue.addEventListener("click", () => {
-    const target = $("#save-date");
-    if (!target) return;
-    const behavior = reduced ? "auto" : "smooth";
-    const toolbarH = $("#toolbar")?.offsetHeight || 0;
-    // find a scrollable ancestor (inner-container webviews), else window
-    let scroller = target.parentElement;
-    while (scroller && scroller !== document.body &&
-           !(scroller.scrollHeight > scroller.clientHeight + 4 &&
-             /(auto|scroll)/.test(getComputedStyle(scroller).overflowY))) {
-      scroller = scroller.parentElement;
+  if (scrollCue) scrollCue.addEventListener("click", (e) => {
+    const target = document.getElementById("save-the-date");
+    if (!target || reduced || !target.scrollIntoView) return; // native jump
+    e.preventDefault();
+    const before = window.scrollY;
+    try {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch {
+      location.hash = "save-the-date";
+      return;
     }
-    if (scroller && scroller !== document.body) {
-      const top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top
-                + scroller.scrollTop - toolbarH - 8;
-      scroller.scrollTo({ top, behavior });
-    } else if (target.scrollIntoView) {
-      target.scrollIntoView({ behavior, block: "start" });
-      // nudge for the sticky toolbar after the glide
-      if (toolbarH) setTimeout(() => window.scrollBy({ top: -toolbarH - 8, behavior: "auto" }), reduced ? 0 : 650);
-    } else {
-      window.scrollTo({ top: target.offsetTop - toolbarH - 8, behavior });
-    }
+    history.replaceState(null, "", "#save-the-date");
+    // bulletproof: if nothing moved shortly after, do the native jump
+    setTimeout(() => {
+      if (Math.abs(window.scrollY - before) < 4 &&
+          target.getBoundingClientRect().top > innerHeight) {
+        location.hash = "save-the-date";
+      }
+    }, 450);
   });
   // maps button href from config (venue name lives in the href only)
   const mapsBtn = $("#view-map");

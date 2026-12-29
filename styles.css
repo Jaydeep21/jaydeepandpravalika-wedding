@@ -55,16 +55,18 @@ img{max-width:100%;display:block}
    repeating down a fine stem (CSS-built, no image needed) */
 .garlands .jasmine-thread{position:absolute;transform-origin:50% 0;pointer-events:none!important;
   background:
-    radial-gradient(circle at 50% 50%,#f3c969 0 1.6px,rgba(243,201,105,0) 2.2px),
-    radial-gradient(circle at 32% 38%,#fffdf4 0 3.4px,rgba(255,253,244,0) 4.4px),
-    radial-gradient(circle at 68% 38%,#fff8e6 0 3.4px,rgba(255,248,230,0) 4.4px),
-    radial-gradient(circle at 32% 66%,#fff8e6 0 3.4px,rgba(255,248,230,0) 4.4px),
-    radial-gradient(circle at 68% 66%,#fffdf4 0 3.4px,rgba(255,253,244,0) 4.4px),
-    linear-gradient(90deg,transparent calc(50% - .75px),rgba(140,160,110,.65) calc(50% - .75px),rgba(140,160,110,.65) calc(50% + .75px),transparent calc(50% + .75px));
-  background-size:100% 17px,100% 17px,100% 17px,100% 17px,100% 17px,100% 100%;
+    radial-gradient(circle at 50% 50%,#e8a93d 0 2px,rgba(232,169,61,0) 2.8px),
+    radial-gradient(circle at 30% 36%,#ffffff 0 4px,rgba(214,178,140,.55) 4.8px,rgba(255,255,255,0) 5.8px),
+    radial-gradient(circle at 70% 36%,#fff6e2 0 4px,rgba(214,178,140,.55) 4.8px,rgba(255,246,226,0) 5.8px),
+    radial-gradient(circle at 30% 68%,#fff6e2 0 4px,rgba(214,178,140,.55) 4.8px,rgba(255,246,226,0) 5.8px),
+    radial-gradient(circle at 70% 68%,#ffffff 0 4px,rgba(214,178,140,.55) 4.8px,rgba(255,255,255,0) 5.8px),
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(122,146,92,.8) calc(50% - 1px),rgba(122,146,92,.8) calc(50% + 1px),transparent calc(50% + 1px));
+  background-size:100% 16px,100% 16px,100% 16px,100% 16px,100% 16px,100% 100%;
   background-repeat:repeat-y,repeat-y,repeat-y,repeat-y,repeat-y,no-repeat;
-  filter:drop-shadow(0 2px 2px rgba(180,120,60,.25))}
+  filter:drop-shadow(0 2px 2px rgba(160,100,50,.35))}
 .garlands .swag{animation:garland-sway-soft ease-in-out infinite alternate}
+.garlands .swag.mirror{animation-direction:alternate-reverse}
+.garlands .swag.centre{animation:none}
 @keyframes garland-sway-soft{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
 .ganesha{position:relative;z-index:2;width:66px;margin-top:calc(var(--garland-h) - 34px);pointer-events:none!important;
   filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
@@ -122,8 +124,8 @@ img{max-width:100%;display:block}
 .hero{position:relative;z-index:16;text-align:center;padding:0;margin:0 auto;width:100%;max-width:none;
   min-height:92dvh;display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
-.hero-photo{flex:0 0 auto;overflow:hidden}
-.hero-photo img{width:100%;height:min(46dvh,68vw);object-fit:cover;object-position:47% 30%}
+.hero-photo{flex:0 0 auto;overflow:hidden;pointer-events:none}
+.hero-photo img{width:100%;height:min(46dvh,68vw);object-fit:cover;object-position:47% 30%;pointer-events:none}
 .hero-copy{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   position:relative;margin-top:0;padding:20px 20px calc(16px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
@@ -141,7 +143,8 @@ img{max-width:100%;display:block}
 .stack-amp{font-family:var(--font-script);color:var(--rose);font-size:36px;line-height:1.1;padding:0 .2em}
 .parents{font-family:var(--font-serif);color:var(--muted);font-size:18px;line-height:1.6}
 .hero-meta{font-family:var(--font-serif);margin-top:12px;font-size:clamp(19px,5vw,22px);line-height:1.5}
-.scroll-cue{margin-top:8px;padding:14px 34px 10px;font-size:11px;letter-spacing:.35em;color:var(--muted);cursor:pointer;background:none;border:none;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.scroll-cue{position:relative;z-index:5;display:inline-block;margin-top:8px;padding:14px 34px 10px;font-size:11px;letter-spacing:.35em;color:var(--muted);cursor:pointer;background:none;border:none;font-family:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#save-the-date{scroll-margin-top:76px}
 .scroll-cue .chev{display:block;font-size:20px;letter-spacing:0;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Gujarati:wght@500;600&family=Noto+Serif+Telugu:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261229-garland-scroll">
 </head>
 <body>
 
@@ -60,12 +60,12 @@
       <p id="welcome" class="welcome"></p>
       <div id="names-stack"></div>
       <p class="hero-meta"><span id="hero-date"></span><br><span id="hero-muhurat"></span></p>
-      <button type="button" class="scroll-cue" aria-label="Scroll to Save the Date"><span data-i18n="scroll">SCROLL</span><span class="chev" aria-hidden="true">⌄</span></button>
+      <a href="#save-the-date" class="scroll-cue" aria-label="Scroll to Save the Date"><span data-i18n="scroll">SCROLL</span><span class="chev" aria-hidden="true">⌄</span></a>
     </div>
   </section>
 
   <!-- save the date -->
-  <section class="card reveal" id="save-date">
+  <section class="card reveal" id="save-the-date">
     <h2 data-i18n="saveTheDate">Save the Date</h2>
     <div id="calendar"></div>
     <div id="countdown" aria-live="off"></div>
@@ -127,7 +127,7 @@
 <audio id="music" preload="auto" src="assets/music.mp3"></audio>
 
 <div hidden aria-hidden="true"><img src="assets/groom-holding.webp" alt=""><img src="assets/groom-windup.webp" alt=""><img src="assets/groom-release.webp" alt=""><img src="assets/groom-follow.webp" alt=""><img src="assets/bride-reaction.webp" alt=""></div>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=20261229-garland-scroll"></script>
+<script src="app.js?v=20261229-garland-scroll"></script>
 </body>
 </html>
