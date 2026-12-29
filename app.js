@@ -241,7 +241,8 @@
 
     const ceremonyTitles = side === "groom"
       ? [L.timeline[0][0], L.timeline[1][0], "Hastmelap", "Pheras", "Bidai", L.timeline[5][0]]
-      : L.timeline.map(([heading]) => heading).map((heading, index) => index === 3 ? "Talambralu" : heading);
+      : L.timeline.map(([heading]) => heading).map((heading, index) =>
+        index === 3 ? (lang === "te" ? "తలంబ్రాలు" : "Talambralu") : heading);
     $("#timeline").innerHTML = ceremonyTitles.map((heading, i) =>
       `<li><span class="num">${i + 1}</span><h3>${heading}</h3></li>`).join("");
 
