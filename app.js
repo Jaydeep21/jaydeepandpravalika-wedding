@@ -165,6 +165,8 @@
   const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
   const displayFamilyName = (person) => person.localizedFamilyNames?.[lang] || person.family;
   const displayParents = (person) => person.localizedParents?.[lang] || person.parents;
+  const displayEventDateTime = () => C.event.localizedDateTimes?.[lang] || `${C.event.dateLabel} · ${C.event.timeLabel}`;
+  const displayEventVenue = () => C.event.localizedVenues?.[lang] || `${C.event.venue}, ${C.event.venueCity}`;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -222,13 +224,13 @@
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#parents-line").innerHTML =
       `${rel(a)} ${displayParents(a)}<br>${rel(b)} ${displayParents(b)}`;
-    $("#hero-date").textContent = `${C.event.dateLabel} · ${C.event.timeLabel}`;
-    $("#hero-venue").textContent = `${C.event.venue}, ${C.event.venueCity}`;
+    $("#hero-date").textContent = displayEventDateTime();
+    $("#hero-venue").textContent = displayEventVenue();
     $("#event-meta").textContent = C.event.meals;
     $("#maps-btn").href = C.event.mapsUrl;
-    $("#rsvp-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}, ${C.event.venueCity}`;
+    $("#rsvp-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
     $("#closing-names").textContent = `${displayName(a)} & ${displayName(b)}`;
-    $("#closing-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}`;
+    $("#closing-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
 
     const ceremonyTitles = side === "groom"
       ? [L.timeline[0][0], L.timeline[1][0], "Hastmelap", "Pheras", "Bidai", L.timeline[5][0]]

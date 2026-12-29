@@ -42,8 +42,16 @@ window.WEDDING_CONFIG = {
     endISO: "2027-04-01T14:00:00-04:00",
     dateLabel: "Thursday, 1 April 2027",
     timeLabel: "9:00 AM – 2:00 PM",
+    localizedDateTimes: {
+      gu: "ગુરુવાર, 1 એપ્રિલ 2027 · સવારે 9:00 થી બપોરે 2:00 વાગ્યા સુધી",
+      te: "గురువారం, 1 ఏప్రిల్ 2027 · ఉదయం 9:00 – మధ్యాహ్నం 2:00",
+    },
     venue: "Deewan Banquet",
     venueCity: "Piscataway, New Jersey",
+    localizedVenues: {
+      gu: "દીવાન બેન્ક્વેટ, પિસ્કાટા‌વે, ન્યૂ જર્સી",
+      te: "దీవాన్ బ్యాంకెట్ (Deewan Banquet), పిస్కటావే, న్యూజెర్సీ",
+    },
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Deewan+Banquet+Piscataway+NJ",
     meals: "Breakfast and lunch included · Indian vegetarian food",
