@@ -225,8 +225,11 @@
     $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
     $("#closing-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}`;
 
-    $("#timeline").innerHTML = L.timeline.map(([h, p], i) =>
-      `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
+    const ceremonyTitles = side === "groom"
+      ? [L.timeline[0][0], L.timeline[1][0], "Hastmelap", "Pheras", "Bidai", L.timeline[5][0]]
+      : L.timeline.map(([heading]) => heading).map((heading, index) => index === 3 ? "Talambralu" : heading);
+    $("#timeline").innerHTML = ceremonyTitles.map((heading, i) =>
+      `<li><span class="num">${i + 1}</span><h3>${heading}</h3></li>`).join("");
 
     // WhatsApp RSVP (message stays in English, greeting + name order follow side)
     const acceptText =
