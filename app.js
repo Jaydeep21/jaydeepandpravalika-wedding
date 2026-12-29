@@ -33,40 +33,51 @@
       const W = host.clientWidth || innerWidth;
       const H = host.clientHeight || 200;          // swag band height
       const VH = innerHeight || 800;
-      const phone = W <= 560;
-      const step = phone ? Math.max(92, W / 3.4) : Math.max(120, Math.min(190, W / 7));
+      const phone = W <= 560, tablet = W > 560 && W <= 1024;
 
-      // swags across the top (soft CSS sway)
-      for (let x = -step / 2, i = 0; x < W + step / 2; x += step, i++) {
+      /* Sparse, non-overlapping layout: counts derive from viewport width
+         with a guaranteed minimum gap between neighbouring pieces.
+         Swag crop is 155x198 (w/h = 0.783). */
+      const swagH = Math.round(H * (phone ? 0.72 : 0.84));
+      const swagW = Math.round(swagH * 155 / 198);
+      const minGap = phone ? 26 : tablet ? 44 : 64;
+      const swagCount = Math.max(2, Math.floor((W + minGap) / (swagW + minGap)));
+      const swagStep = W / swagCount;              // centres evenly spread
+      for (let i = 0; i < swagCount; i++) {
+        const cx = swagStep * (i + 0.5);
         const swag = document.createElement("img");
         swag.src = "assets/garland-swag.webp"; swag.alt = ""; swag.className = "swag";
-        swag.style.cssText = `left:${x}px;height:${Math.round(H * (phone ? 0.78 : 0.92))}px;width:auto;animation-duration:${4.6 + (i % 3) * 0.7}s;animation-delay:-${(i * 0.9).toFixed(2)}s`;
+        swag.draggable = false;
+        swag.style.cssText = `left:${Math.round(cx - swagW / 2)}px;height:${swagH}px;width:${swagW}px;animation-duration:${4.6 + (i % 3) * 0.7}s;animation-delay:-${(i * 0.9).toFixed(2)}s`;
         host.appendChild(swag);
       }
 
-      // long hanging threads: at swag junctions and between them.
-      // Length varies per thread and by position — longest near the edges,
-      // shorter toward the centre so the couple's faces stay clear.
-      const maxTip = VH * (phone ? 0.30 : 0.46);   // lowest a thread tip may reach
-      const pattern = [1.0, 0.72, 0.9, 0.62, 0.96, 0.78, 0.86, 0.68];
-      const tStep = phone ? Math.max(58, W / 6) : Math.max(86, Math.min(128, W / 11));
+      /* Long threads only in the gaps between swags (never on top of a
+         swag centre), at most one per gap, skipping alternate gaps on
+         narrow screens. Lengths varied, longest near edges. */
+      const maxTip = VH * (phone ? 0.27 : tablet ? 0.32 : 0.38);
+      const pattern = [1.0, 0.7, 0.88, 0.64, 0.94, 0.76];
       let j = 0;
-      for (let x = tStep * 0.35; x < W; x += tStep, j++) {
-        const crop = crops[j % 3 === 2 && j % 6 !== 2 ? 3 : j % 3]; // mixed cluster occasionally
-        const edge = Math.abs(x / W - 0.5) * 2;                    // 0 centre → 1 edge
-        const len = Math.round(Math.min(maxTip, H * 1.55) * pattern[j % pattern.length] * (0.72 + 0.38 * edge));
-        const w = Math.round(len * crop.ar);
+      for (let i = 0; i < swagCount - 1; i++) {
+        if (phone && i % 2 === 1) continue;        // phone: every other gap
+        const x = swagStep * (i + 1);              // gap centre
+        const crop = crops[j % 3 === 2 && j % 6 !== 2 ? 3 : j % 3];
+        const edge = Math.abs(x / W - 0.5) * 2;
+        const len = Math.round(Math.min(maxTip, H * 1.45) * pattern[j % pattern.length] * (0.74 + 0.34 * edge));
+        const w = Math.max(10, Math.round(len * crop.ar));
         const s = document.createElement("img");
         s.src = "assets/" + crop.src; s.alt = ""; s.className = "strand";
+        s.draggable = false;
         s.style.cssText = `left:${Math.round(x - w / 2)}px;height:${len}px;width:${w}px`;
         host.appendChild(s);
         threads.push({
           el: s, x, len,
           angle: 0, vel: 0,
-          phase: j * 1.37,                          // independent breeze phase
-          amp: 0.022 + (j % 4) * 0.007,             // breeze amplitude (rad)
-          freq: 0.55 + (j % 5) * 0.09,              // breeze frequency (rad/s)
+          phase: j * 1.37,
+          amp: 0.022 + (j % 4) * 0.007,
+          freq: 0.55 + (j % 5) * 0.09,
         });
+        j++;
       }
     };
 
@@ -385,18 +396,23 @@
   });
 
   /* ---------- enter / switch side ---------- */
+  let entering = false;
   function enter(chosen, animate) {
+    if (entering) return; entering = true;
     side = chosen;
     sessionStorage.setItem("side", side);
     render(); buildCalendar(); tickCountdown();
     const front = $("#front"), inside = $("#inside");
+    let shown = false;
     const show = () => {
+      if (shown) return; shown = true;
       inside.hidden = false;
       front.classList.add("leaving");
       setTimeout(() => { front.style.display = "none"; }, 750);
       observeReveals();
     };
     if (animate && !reduced) {
+      setTimeout(show, 2600); // safety: never trap guests on front stage
       // groom pose sequence: holding -> windup -> release/follow, flower flies to bride
       const groomImg = $("#front-groom-img"), brideImgEl = $("#front-bride-img"), genda = $("#genda");
       // holding/windup artwork already has the flower baked into the hand,
@@ -445,7 +461,11 @@
       ], { duration: 950, easing: "ease-out" }).onfinish = () => p.remove();
     }
   }
-  $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
+  // delegated: full figure + name hit area, immune to child img/span targets
+  $(".front-couple").addEventListener("click", (e) => {
+    const btn = e.target.closest(".person");
+    if (btn) enter(btn.dataset.side, true);
+  });
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));
