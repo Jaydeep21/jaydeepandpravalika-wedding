@@ -106,7 +106,7 @@
         strand.appendChild(flower);
       }
       garlandField.appendChild(strand);
-      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth });
+      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
   }
   const stageBlooms = [
@@ -127,26 +127,32 @@
     });
   });
   $("#genda").innerHTML = flowerMarkup("marigold");
-  let pointerX = null, pointerVelocity = 0, lastPointerAt = 0;
+  let pointerX = null, lastPointerAt = 0, lastFrameAt = 0;
   $("#front").addEventListener("pointermove", (event) => {
     if (reduced) return;
     const now = performance.now();
-    if (pointerX !== null) {
-      const elapsed = Math.max(8, now - lastPointerAt);
-      pointerVelocity = Math.max(-1.8, Math.min(1.8, (event.clientX - pointerX) / elapsed));
+    if (pointerX !== null && lastPointerAt) {
+      const elapsed = Math.max(0.016, (now - lastPointerAt) / 1000);
+      const speed = Math.max(-700, Math.min(700, (event.clientX - pointerX) / elapsed));
+      for (const garland of garlands) {
+        const proximity = Math.max(0, 1 - Math.abs(event.clientX - garland.anchorX) / 300);
+        garland.velocity += speed * proximity * 0.003;
+      }
     }
     pointerX = event.clientX;
     lastPointerAt = now;
   }, { passive: true });
-  function swayGarlands() {
+  function swayGarlands(now) {
+    const dt = lastFrameAt ? Math.min(0.05, (now - lastFrameAt) / 1000) : 0.016;
+    lastFrameAt = now;
     if (!reduced) {
-      if (performance.now() - lastPointerAt > 110) pointerVelocity *= 0.82;
       for (const garland of garlands) {
-        const proximity = pointerX === null ? 0 : Math.max(0, 1 - Math.abs(pointerX - garland.anchorX) / 260);
-        garland.velocity += pointerVelocity * proximity * 2.2 - garland.angle * 0.012;
-        garland.velocity *= 0.955;
-        garland.angle += garland.velocity;
-        garland.angle = Math.max(-20, Math.min(20, garland.angle));
+        const seconds = now / 1000;
+        const breeze = Math.sin(seconds * 0.55 + garland.phase) * 1.2 +
+          Math.sin(seconds * 0.27 + garland.phase * 1.4) * 0.45;
+        garland.velocity += ((breeze - garland.angle) * 3.6 - garland.velocity * 2.1) * dt;
+        garland.angle += garland.velocity * dt;
+        garland.angle = Math.max(-7, Math.min(7, garland.angle));
         garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
       }
     }
