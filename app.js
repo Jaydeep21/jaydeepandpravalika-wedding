@@ -5,52 +5,62 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* Front-stage top decoration: ONLY hanging jasmine/mogra chains
-     (assets/jasmine-thread.webp) covering the whole top edge-to-edge,
-     no empty space. Two overlapping rows (back row offset half a slot)
-     so no background shows through; count scales with width (fewer,
-     wider chains on small devices, still full coverage). Lengths in
-     three tiers, mirrored left/right; gentle independent sway with
-     cursor/touch push. Pointer-events none; reduced-motion static. */
-  (function buildJasmineChains() {
+  /* Front-stage top decoration (reference: alternating hanging strands):
+     orange marigold strands and white jasmine strands alternate from a
+     short centre marigold strand behind Ganesha, mirrored left/right,
+     big floral clusters tucked into both top corners, breathing space
+     between strands (no dense wall). Every strand is its OWN pendulum:
+     gravity term from its length, own phase/amplitude/frequency/damping,
+     so they never move together; cursor/touch pushes each strand by
+     proximity. Pointer-events none; reduced-motion static. */
+  (function buildStrands() {
     const host = $(".garlands");
     if (!host) return;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let chains = [];
-    const countFor = (w) =>
-      w < 560 ? Math.max(10, Math.round(w / 34)) :
-      w <= 900 ? Math.round(w / 48) :
-      Math.min(30, Math.round(w / 54));
-    const tiers = [1, 0.8, 0.92]; // length tiers, mirrored by index
+    let strands = [];
+    // half = strand pairs each side of centre; spacing stays airy
+    const halfFor = (w) => w < 560 ? 2 : w <= 900 ? 3 : w <= 1600 ? 4 : 5;
     function build() {
-      const w = innerWidth;
-      const count = countFor(w);
-      if (count === build.lastCount && chains.length) return;
-      build.lastCount = count;
+      const w = innerWidth, half = halfFor(w);
+      if (half === build.lastHalf && strands.length) return;
+      build.lastHalf = half;
       host.textContent = "";
-      chains = [];
-      const slot = w / count;
-      const chainW = slot * 1.5; // overlap neighbours: no gaps
-      for (let row = 0; row < 2; row++) {
-        for (let i = 0; i < count + row; i++) {
-          const img = document.createElement("img");
-          img.src = "assets/jasmine-thread.webp"; img.alt = ""; img.draggable = false;
-          img.className = "jasmine-chain" + (row ? " chain-back" : "");
-          const cx = (i + (row ? 0 : 0.5)) * slot; // back row offset half slot
-          img.style.left = (cx - chainW / 2) + "px";
-          img.style.width = chainW + "px";
-          const mirrorIdx = Math.min(i, count - 1 - Math.min(i, count - 1));
-          const tier = tiers[(mirrorIdx + row) % tiers.length];
-          img.style.height = (tier * 100) + "%";
-          host.appendChild(img);
-          chains.push({
-            el: img, cx, angle: 0, vel: 0,
-            amp: 0.7 + 0.25 * ((mirrorIdx + row) % 3),
-            freq: 0.55 + 0.12 * ((mirrorIdx * 7 + row * 3) % 4),
-            phase: mirrorIdx * 0.85 + row * 1.3,
-            push: row ? 0.7 : 1,
-          });
-        }
+      strands = [];
+      // corner floral clusters (right one mirrored)
+      for (const side of ["left", "right"]) {
+        const cl = document.createElement("div");
+        cl.className = "flower-cluster cluster-" + side;
+        host.appendChild(cl);
+        strands.push({ el: cl, cx: side === "left" ? 40 : w - 40, angle: 0, vel: 0,
+          len: 150, amp: 0.35, freq: 0.32, phase: side === "left" ? 0 : 2.4,
+          damp: 0.5, push: 0.35, base: side === "right" ? " scaleX(-1)" : "" });
+      }
+      const slots = half * 2 + 1;               // incl. centre strand
+      const inset = w < 560 ? 0.10 : 0.11;       // keep clear of clusters
+      const usable = w * (1 - inset * 2);
+      for (let i = 0; i < slots; i++) {
+        const fromCentre = Math.abs(i - half);  // 0 = centre
+        const marigold = fromCentre % 2 === 0;  // centre + every other
+        const cx = w * inset + usable * (slots === 1 ? 0.5 : i / (slots - 1));
+        const el = document.createElement("div");
+        el.className = "strand " + (marigold ? "strand-marigold" : "strand-jasmine");
+        // lengths mirrored: marigolds long, jasmine shorter, centre shortest
+        const tier = [0.52, 0.68, 0.96, 0.78, 1, 0.72, 0.92][fromCentre] || 0.85;
+        el.style.left = cx + "px";
+        el.style.height = (tier * 100) + "%";
+        host.appendChild(el);
+        const lenPx = tier * host.clientHeight || 240;
+        strands.push({
+          el, cx, len: lenPx,
+          angle: Math.sin(i * 2.399) * 1.6,     // golden-angle spread: no sync
+          vel: Math.cos(i * 1.7) * 0.35,
+          amp: 0.55 + 0.5 * ((i * 37) % 5) / 4, // own breeze amplitude (deg)
+          freq: 0.42 + 0.11 * ((i * 29) % 5),   // own breeze frequency
+          phase: i * 2.399,                     // own phase
+          damp: 0.22 + 0.13 * ((i * 17) % 4),   // own damping
+          push: marigold ? 0.8 : 1.15,          // jasmine lighter, moves more
+          base: "",
+        });
       }
     }
     build();
@@ -59,36 +69,47 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(build, 150);
     }, { passive: true });
-    let raf = 0, lastT = 0, px = null;
+    let raf = 0, lastT = 0, px = null, py = null;
     const loop = (now) => {
       const front = $("#front");
       if (!front || front.style.display === "none") { raf = 0; return; }
       const dt = Math.min(0.033, Math.max(0.001, (now - lastT) / 1000 || 0.016));
       lastT = now;
       const t = now / 1000;
-      for (const c of chains) {
-        const breeze = c.amp * Math.sin(t * c.freq + c.phase)
-                     + c.amp * 0.4 * Math.sin(t * c.freq * 2.3 + c.phase * 1.7);
-        const acc = -2.4 * (c.angle - breeze) - 0.75 * c.vel;
-        c.vel += acc * dt; c.angle += c.vel * dt;
-        c.el.style.transform = `rotate(${c.angle.toFixed(3)}deg)`;
+      for (const s of strands) {
+        // true pendulum: angular accel = -(g/L) sin(angle) + breeze torque
+        const gOverL = 1500 / Math.max(90, s.len); // longer strand = slower
+        const breeze = s.amp * Math.sin(t * s.freq * Math.PI * 2 * 0.16 + s.phase)
+                     + s.amp * 0.45 * Math.sin(t * s.freq * 2.7 + s.phase * 1.7);
+        const acc = -gOverL * Math.sin((s.angle - breeze) * Math.PI / 180) * 57.3
+                    - s.damp * s.vel;
+        s.vel += acc * dt; s.angle += s.vel * dt;
+        s.el.style.transform = `rotate(${s.angle.toFixed(3)}deg)${s.base}`;
       }
       raf = requestAnimationFrame(loop);
     };
     if (!reducedMotion) { lastT = performance.now(); raf = requestAnimationFrame(loop); }
+    const pushAt = (x, y, vx) => {
+      for (const s of strands) {
+        const prox = Math.max(0, 1 - Math.abs(x - s.cx) / 200);
+        if (prox > 0) s.vel += vx * 0.006 * prox * prox * s.push;
+      }
+    };
     addEventListener("pointermove", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
-      if (px !== null && e.clientY < innerHeight * 0.45) {
-        const vx = e.clientX - px;
-        for (const c of chains) {
-          const prox = Math.max(0, 1 - Math.abs(e.clientX - c.cx) / 220);
-          c.vel += vx * 0.004 * prox * c.push;
-        }
-      }
-      px = e.clientX;
+      if (px !== null && e.clientY < innerHeight * 0.5)
+        pushAt(e.clientX, e.clientY, e.clientX - px);
+      px = e.clientX; py = e.clientY;
     }, { passive: true });
-    addEventListener("pointerup", () => { px = null; }, { passive: true });
+    addEventListener("pointerdown", (e) => {
+      const front = $("#front");
+      if (!front || front.style.display === "none" || reducedMotion) return;
+      if (e.clientY < innerHeight * 0.5)
+        pushAt(e.clientX, e.clientY, e.clientX < innerWidth / 2 ? 26 : -26);
+      px = e.clientX; py = e.clientY;
+    }, { passive: true });
+    addEventListener("pointerup", () => { px = null; py = null; }, { passive: true });
   })();
 
   const I18N = {
@@ -388,43 +409,28 @@
     if (animate) startMusic();
   }
   function flowerShower() {
-    // Rich full-screen shower: ~160 pieces in two waves over ~1.6s —
-    // marigolds (genda asset), jasmine strand pieces, and CSS petals/leaves
-    // in marigold orange/yellow, rose pink/red, jasmine white, green.
+    // Rich full-screen shower: ~160 painted pieces in two waves over
+    // ~1.6s, cropped from the shower-pieces sheet (orange/yellow
+    // marigold, pink petal, red rose, jasmine, leaf).
     const box = document.createElement("div");
     box.className = "flower-shower";
     box.setAttribute("aria-hidden", "true");
     document.body.appendChild(box);
-    const petalColors = [
-      ["#fff7e6", "#f59e0b"], ["#fff3c4", "#fbbf24"], // marigold orange/yellow
-      ["#ffe4ec", "#ec4899"], ["#ffd1dc", "#be123c"], // rose pink/red
-      ["#ffffff", "#fef3c7"], ["#fffbeb", "#fde68a"], // jasmine white/cream
+    const pieces = [
+      "assets/shower-marigold-orange.webp", "assets/shower-marigold-yellow.webp",
+      "assets/shower-petal-pink.webp", "assets/shower-rose-red.webp",
+      "assets/shower-jasmine.webp", "assets/shower-leaf.webp",
     ];
-    const leafColors = [["#dcfce7", "#16a34a"], ["#bbf7d0", "#15803d"]];
     const TOTAL = 160;
     for (let i = 0; i < TOTAL; i++) {
       const wave = i < TOTAL / 2 ? 0 : 1;
-      const kind = i % 10; // 0-1 marigold img, 2 jasmine img, 3 leaf, 4-9 petal
-      const isImg = kind <= 2;
-      const p = document.createElement(isImg ? "img" : "span");
-      if (kind <= 1) { p.src = "assets/genda-flower.webp"; p.alt = ""; p.className = "shower-flower"; }
-      else if (kind === 2) { p.src = "assets/jasmine-thread.webp"; p.alt = ""; p.className = "shower-jasmine"; }
-      else if (kind === 3) p.className = "shower-leaf";
-      else p.className = "shower-petal";
+      const p = document.createElement("img");
+      p.src = pieces[i % pieces.length]; p.alt = ""; p.draggable = false;
+      p.className = "shower-piece";
       const depth = Math.random(); // 0 far/small .. 1 near/large
-      const size = kind <= 1 ? 18 + depth * 34
-        : kind === 2 ? 12 + depth * 12
-        : 10 + depth * 20;
+      const size = 16 + depth * 38;
       p.style.left = (Math.random() * 102 - 1) + "%";
       p.style.width = size + "px";
-      if (!isImg) {
-        p.style.height = (kind === 3 ? size * 0.55 : size) + "px";
-        const pair = kind === 3
-          ? leafColors[i % leafColors.length]
-          : petalColors[i % petalColors.length];
-        p.style.background =
-          `radial-gradient(circle at 30% 30%, ${pair[0]}, ${pair[1]})`;
-      }
       if (depth > 0.85) p.style.filter = "blur(.6px) drop-shadow(0 6px 8px rgba(160,80,10,.35))";
       box.appendChild(p);
       const drift = (Math.random() - 0.5) * 220;
