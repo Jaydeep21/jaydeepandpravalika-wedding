@@ -20,6 +20,7 @@ window.WEDDING_CONFIG = {
     fullName: "Jaydeep Pritesh Dharamsey",
     parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey",
     family: "Dharamsey",
+    localizedFamilyNames: { gu: "ધરમસી", te: "ధరంసే" },
     whatsapp: "12267244179",
     greeting: "Jai Jinendra",
     // Shown in very small Gujarati script, one line, below the hero photo.

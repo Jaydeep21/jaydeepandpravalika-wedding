@@ -163,6 +163,7 @@
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
   const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
+  const displayFamilyName = (person) => person.localizedFamilyNames?.[lang] || person.family;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -215,7 +216,7 @@
     if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
     else { inv.textContent = C.bride.invocations.join(" "); inv.className = "large"; }
 
-    $("#welcome").textContent = L.welcome(a.family);
+    $("#welcome").textContent = L.welcome(displayFamilyName(a));
     $("#couple-names").textContent = `${displayName(a)} & ${displayName(b)}`;
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#parents-line").innerHTML =
