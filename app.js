@@ -380,43 +380,67 @@
     };
     if (animate && !reduced) {
       // No throw animation: static characters, full-screen flower shower
-      // (~1.2s), music starts, then move inside.
-      setTimeout(show, 2600); // safety: never trap guests on front stage
+      // (~1.6s, two waves), music starts, then move inside.
+      setTimeout(show, 3200); // safety: never trap guests on front stage
       flowerShower();
-      setTimeout(show, 1250);
+      setTimeout(show, 1650);
     } else show();
     if (animate) startMusic();
   }
   function flowerShower() {
-    // Full-screen shower of marigolds + petals falling for ~1.2s.
+    // Rich full-screen shower: ~160 pieces in two waves over ~1.6s —
+    // marigolds (genda asset), jasmine strand pieces, and CSS petals/leaves
+    // in marigold orange/yellow, rose pink/red, jasmine white, green.
     const box = document.createElement("div");
     box.className = "flower-shower";
     box.setAttribute("aria-hidden", "true");
     document.body.appendChild(box);
-    const colors = ["#f4a9a0", "#ffd9c9", "#f7c8d0", "#f2b879", "#e8862e"];
-    for (let i = 0; i < 80; i++) {
-      const marigold = i % 3 === 0;
-      const p = document.createElement(marigold ? "img" : "span");
-      if (marigold) { p.src = "assets/genda-flower.webp"; p.alt = ""; }
-      p.className = marigold ? "shower-flower" : "shower-petal";
-      const size = marigold ? 20 + Math.random() * 26 : 10 + Math.random() * 14;
-      p.style.left = Math.random() * 100 + "%";
+    const petalColors = [
+      ["#fff7e6", "#f59e0b"], ["#fff3c4", "#fbbf24"], // marigold orange/yellow
+      ["#ffe4ec", "#ec4899"], ["#ffd1dc", "#be123c"], // rose pink/red
+      ["#ffffff", "#fef3c7"], ["#fffbeb", "#fde68a"], // jasmine white/cream
+    ];
+    const leafColors = [["#dcfce7", "#16a34a"], ["#bbf7d0", "#15803d"]];
+    const TOTAL = 160;
+    for (let i = 0; i < TOTAL; i++) {
+      const wave = i < TOTAL / 2 ? 0 : 1;
+      const kind = i % 10; // 0-1 marigold img, 2 jasmine img, 3 leaf, 4-9 petal
+      const isImg = kind <= 2;
+      const p = document.createElement(isImg ? "img" : "span");
+      if (kind <= 1) { p.src = "assets/genda-flower.webp"; p.alt = ""; p.className = "shower-flower"; }
+      else if (kind === 2) { p.src = "assets/jasmine-thread.webp"; p.alt = ""; p.className = "shower-jasmine"; }
+      else if (kind === 3) p.className = "shower-leaf";
+      else p.className = "shower-petal";
+      const depth = Math.random(); // 0 far/small .. 1 near/large
+      const size = kind <= 1 ? 18 + depth * 34
+        : kind === 2 ? 12 + depth * 12
+        : 10 + depth * 20;
+      p.style.left = (Math.random() * 102 - 1) + "%";
       p.style.width = size + "px";
-      if (!marigold) {
-        p.style.height = size + "px";
-        p.style.background = `radial-gradient(circle at 30% 30%, #fff3e8, ${colors[i % colors.length]})`;
+      if (!isImg) {
+        p.style.height = (kind === 3 ? size * 0.55 : size) + "px";
+        const pair = kind === 3
+          ? leafColors[i % leafColors.length]
+          : petalColors[i % petalColors.length];
+        p.style.background =
+          `radial-gradient(circle at 30% 30%, ${pair[0]}, ${pair[1]})`;
       }
+      if (depth > 0.85) p.style.filter = "blur(.6px) drop-shadow(0 6px 8px rgba(160,80,10,.35))";
       box.appendChild(p);
-      const drift = (Math.random() - 0.5) * 180;
-      const spin = (Math.random() - 0.5) * 720;
+      const drift = (Math.random() - 0.5) * 220;
+      const sway = 24 + Math.random() * 56;
+      const spin = (Math.random() - 0.5) * 900;
+      const delay = wave * 550 + Math.random() * 380;
       p.animate([
-        { transform: "translate(0,-8vh) rotate(0deg)", opacity: 1 },
-        { transform: `translate(${drift * 0.5}px,55vh) rotate(${spin * 0.6}deg)`, opacity: 1, offset: 0.55 },
-        { transform: `translate(${drift}px,112vh) rotate(${spin}deg)`, opacity: 0.9 },
-      ], { duration: 950 + Math.random() * 450, delay: Math.random() * 250,
+        { transform: "translate(0,-10vh) rotate(0deg)", opacity: 0 },
+        { transform: `translate(${drift * .25 + sway}px,28vh) rotate(${spin * .3}deg)`, opacity: 1, offset: 0.28 },
+        { transform: `translate(${drift * .55 - sway}px,58vh) rotate(${spin * .6}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${drift * .8 + sway * .6}px,86vh) rotate(${spin * .85}deg)`, opacity: 1, offset: 0.8 },
+        { transform: `translate(${drift}px,114vh) rotate(${spin}deg)`, opacity: 0.92 },
+      ], { duration: 900 + Math.random() * 500, delay,
            easing: "cubic-bezier(.25,.5,.45,1)", fill: "both" });
     }
-    setTimeout(() => box.remove(), 1750);
+    setTimeout(() => box.remove(), 2500);
   }
   // delegated: full figure + name hit area, immune to child img/span targets
   $(".front-couple").addEventListener("click", (e) => {

@@ -75,9 +75,10 @@ img{max-width:100%;display:block}
 /* full-screen flower shower on side selection */
 .flower-shower{position:fixed;inset:0;z-index:60;pointer-events:none!important;overflow:hidden}
 .flower-shower *{pointer-events:none!important}
-.shower-flower,.shower-petal{position:absolute;top:0;opacity:0;will-change:transform;
+.shower-flower,.shower-jasmine,.shower-petal,.shower-leaf{position:absolute;top:0;opacity:0;will-change:transform;
   filter:drop-shadow(0 4px 6px rgba(160,80,10,.3))}
-.shower-petal{border-radius:80% 0 80% 0;opacity:.92}
+.shower-petal{border-radius:80% 0 80% 0}
+.shower-leaf{border-radius:100% 0 100% 0}
 
 /* ---------- inside ---------- */
 #inside{position:relative;z-index:1;width:100%;margin-inline:auto;padding-bottom:70px}
