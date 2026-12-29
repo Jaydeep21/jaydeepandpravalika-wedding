@@ -168,7 +168,10 @@
   const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
   const displayFamilyName = (person) => person.localizedFamilyNames?.[lang] || person.family;
   const displayParents = (person) => person.localizedParents?.[lang] || person.parents;
-  const displayEventDateTime = () => C.event.localizedDateTimes?.[lang] || `${C.event.dateLabel} · ${C.event.timeLabel}`;
+  const numberLocale = () => ({ en: "en-US", gu: "gu-IN-u-nu-gujr", te: "te-IN-u-nu-telu" })[lang] || lang;
+  const formatNumber = (value) => new Intl.NumberFormat(numberLocale(), { useGrouping: false }).format(value);
+  const localizeDigits = (value) => String(value).replace(/\d/g, (digit) => formatNumber(Number(digit)));
+  const displayEventDateTime = () => localizeDigits(C.event.localizedDateTimes?.[lang] || `${C.event.dateLabel} · ${C.event.timeLabel}`);
   const displayEventVenue = () => C.event.localizedVenues?.[lang] || `${C.event.venue}, ${C.event.venueCity}`;
   const displayEventMeals = () => C.event.localizedMeals?.[lang] || C.event.meals;
   const t = () => I18N[lang];
@@ -263,7 +266,7 @@
     const y = start.getFullYear(), m = start.getMonth(), day = start.getDate();
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const locale = { en: "en-US", gu: "gu-IN", te: "te-IN" }[lang] || lang;
+    const locale = numberLocale();
     const monthName = start.toLocaleString(locale, { month: "long", year: "numeric" });
     const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: "short" });
     const numberFormat = new Intl.NumberFormat(locale, { useGrouping: false });
@@ -288,7 +291,7 @@
     const L = t();
     $("#countdown").innerHTML =
       [[d, L.days], [h, L.hours], [mi, L.mins], [s, L.secs]]
-        .map(([v, label]) => `<div><strong>${v}</strong><span>${label}</span></div>`).join("");
+        .map(([v, label]) => `<div><strong>${formatNumber(v)}</strong><span>${label}</span></div>`).join("");
   }
   $("#add-cal").addEventListener("click", () => {
     const fmt = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
