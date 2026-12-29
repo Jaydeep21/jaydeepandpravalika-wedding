@@ -203,16 +203,18 @@
   const audio = $("#music"), muteBtn = $("#mute");
   audio.src = C.music.src;
   function updateMusicButton() {
-    muteBtn.classList.toggle("muted", audio.muted || audio.paused);
-    muteBtn.setAttribute("aria-label", audio.paused ? "Play background music" : audio.muted ? "Unmute background music" : "Mute background music");
+    const label = audio.paused ? "Play background music" : audio.muted ? "Unmute background music" : "Mute background music";
+    muteBtn.textContent = audio.paused ? "▶" : "♪";
+    muteBtn.classList.toggle("muted", !audio.paused && audio.muted);
+    muteBtn.setAttribute("aria-label", label);
+    muteBtn.title = label;
+  }
+  function seekToMusicStart() {
+    if (audio.currentTime < C.music.startAtSeconds || audio.currentTime >= audio.duration) {
+      audio.currentTime = C.music.startAtSeconds;
+    }
   }
   function startMusic() {
-    muteBtn.hidden = false;
-    const seekToMusicStart = () => {
-      if (audio.currentTime < C.music.startAtSeconds || audio.currentTime >= audio.duration) {
-        audio.currentTime = C.music.startAtSeconds;
-      }
-    };
     if (audio.readyState >= 1) seekToMusicStart();
     else audio.addEventListener("loadedmetadata", seekToMusicStart, { once: true });
     audio.play().then(updateMusicButton).catch(updateMusicButton);
@@ -221,10 +223,12 @@
   audio.addEventListener("play", updateMusicButton);
   audio.addEventListener("pause", updateMusicButton);
   audio.addEventListener("volumechange", updateMusicButton);
+  updateMusicButton();
   muteBtn.addEventListener("click", () => {
     if (audio.paused) {
       audio.muted = false;
-      if (audio.readyState >= 1 && audio.currentTime < C.music.startAtSeconds) audio.currentTime = C.music.startAtSeconds;
+      if (audio.readyState >= 1) seekToMusicStart();
+      else audio.addEventListener("loadedmetadata", seekToMusicStart, { once: true });
       audio.play().then(updateMusicButton).catch(updateMusicButton);
       return;
     }
