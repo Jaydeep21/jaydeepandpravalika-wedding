@@ -55,6 +55,10 @@ window.WEDDING_CONFIG = {
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Deewan+Banquet+Piscataway+NJ",
     meals: "Breakfast and lunch included · Indian vegetarian food",
+    localizedMeals: {
+      gu: "નાસ્તો અને બપોરનું ભોજન સામેલ છે · ભારતીય શાકાહારી ભોજન",
+      te: "అల్పాహారం మరియు మధ్యాహ్న భోజనం చేర్చబడ్డాయి · భారతీయ శాకాహార భోజనం",
+    },
   },
   music: {
     src: "assets/music.mp3",

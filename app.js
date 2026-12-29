@@ -15,6 +15,7 @@
       sendWhatsApp: "Send via WhatsApp", cantWait: "We can’t wait to celebrate with you",
       welcome: (f) => `The ${f} family warmly welcomes you`,
       sonOf: "Son of", daughterOf: "Daughter of", team: (n) => `Team ${n}`,
+      calendarSummary: (a, b) => `${a} & ${b} Wedding`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: () => "WhatsApp not opening? Please contact the family directly.",
       timeline: [
@@ -35,6 +36,7 @@
       sendWhatsApp: "WhatsApp પર મોકલો", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
+      calendarSummary: (a, b) => `${a} અને ${b}ના લગ્ન`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
       fallback: () => "WhatsApp ન ખુલતું હોય તો કૃપા કરીને પરિવારનો સીધો સંપર્ક કરો.",
       timeline: [
@@ -55,6 +57,7 @@
       sendWhatsApp: "WhatsApp ద్వారా పంపండి", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
+      calendarSummary: (a, b) => `${a} & ${b} వివాహం`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
       fallback: () => "WhatsApp తెరవకపోతే, దయచేసి కుటుంబాన్ని నేరుగా సంప్రదించండి.",
       timeline: [
@@ -167,6 +170,7 @@
   const displayParents = (person) => person.localizedParents?.[lang] || person.parents;
   const displayEventDateTime = () => C.event.localizedDateTimes?.[lang] || `${C.event.dateLabel} · ${C.event.timeLabel}`;
   const displayEventVenue = () => C.event.localizedVenues?.[lang] || `${C.event.venue}, ${C.event.venueCity}`;
+  const displayEventMeals = () => C.event.localizedMeals?.[lang] || C.event.meals;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -226,7 +230,7 @@
       `${rel(a)} ${displayParents(a)}<br>${rel(b)} ${displayParents(b)}`;
     $("#hero-date").textContent = displayEventDateTime();
     $("#hero-venue").textContent = displayEventVenue();
-    $("#event-meta").textContent = C.event.meals;
+    $("#event-meta").textContent = displayEventMeals();
     $("#maps-btn").href = C.event.mapsUrl;
     $("#rsvp-meta").textContent = `${displayEventDateTime()} · ${displayEventVenue()}`;
     $("#closing-names").textContent = `${displayName(a)} & ${displayName(b)}`;
@@ -259,13 +263,20 @@
     const y = start.getFullYear(), m = start.getMonth(), day = start.getDate();
     const firstDow = new Date(y, m, 1).getDay();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const monthName = start.toLocaleString("en-US", { month: "long", year: "numeric" });
-    let cells = ["Su","Mo","Tu","We","Th","Fr","Sa"].map((d) => `<th>${d}</th>`).join("");
+    const locale = { en: "en-US", gu: "gu-IN", te: "te-IN" }[lang] || lang;
+    const monthName = start.toLocaleString(locale, { month: "long", year: "numeric" });
+    const weekdayFormat = new Intl.DateTimeFormat(locale, { weekday: "short" });
+    const numberFormat = new Intl.NumberFormat(locale, { useGrouping: false });
+    const cells = Array.from({ length: 7 }, (_, index) => {
+      const sunday = new Date(2023, 0, 1 + index, 12);
+      return `<th>${weekdayFormat.format(sunday)}</th>`;
+    }).join("");
     let rows = `<tr>${cells}</tr><tr>` + "<td></td>".repeat(firstDow);
     const heart = `<svg viewBox="0 0 32 32"><path d="M16 28C6 20 3 14.5 3 10.2 3 6.4 5.9 4 9.2 4c2.8 0 5.3 1.6 6.8 4 1.5-2.4 4-4 6.8-4C26.1 4 29 6.4 29 10.2c0 4.3-3 9.8-13 17.8z" fill="#b23a48"/></svg>`;
     for (let d = 1; d <= daysInMonth; d++) {
       if ((firstDow + d - 1) % 7 === 0 && d > 1) rows += "</tr><tr>";
-      rows += d === day ? `<td class="day1">${heart}<span>${d}</span></td>` : `<td>${d}</td>`;
+      const dayLabel = numberFormat.format(d);
+      rows += d === day ? `<td class="day1">${heart}<span>${dayLabel}</span></td>` : `<td>${dayLabel}</td>`;
     }
     $("#calendar").innerHTML =
       `<div class="cal-title">${monthName}</div><table>${rows}</tr></table>`;
@@ -284,9 +295,9 @@
     const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding//EN", "BEGIN:VEVENT",
       `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date().toISOString())}`,
       `DTSTART:${fmt(C.event.startISO)}`, `DTEND:${fmt(C.event.endISO)}`,
-      `SUMMARY:${first().firstName} & ${second().firstName} Wedding`,
-      `LOCATION:${C.event.venue}, ${C.event.venueCity}`,
-      `DESCRIPTION:Breakfast and lunch included. Indian vegetarian food.`,
+      `SUMMARY:${t().calendarSummary(displayName(first()), displayName(second()))}`,
+      `LOCATION:${displayEventVenue()}`,
+      `DESCRIPTION:${displayEventMeals()}`,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
@@ -359,7 +370,7 @@
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
-    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
+    btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));
 
   /* ---------- RSVP counts ---------- */
   $("#accept-btn").addEventListener("click", () => {
