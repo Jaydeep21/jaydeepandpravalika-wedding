@@ -14,7 +14,7 @@
       adults: "Adults attending", children: "Children attending (under 12 years)",
       sendWhatsApp: "Send via WhatsApp", cantWait: "We can’t wait to celebrate with you",
       welcome: (f) => `The ${f} family warmly welcomes you`,
-      sonOf: "Son of", daughterOf: "Daughter of", team: (n) => `Team ${n}`,
+      sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       calendarSummary: (a, b) => `${a} & ${b} Wedding`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: () => "WhatsApp not opening? Please contact the family directly.",
