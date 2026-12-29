@@ -4,11 +4,11 @@
   --card:rgba(255,255,255,.82);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;width:100%;overflow-x:hidden;overflow-x:clip}
 body{
   font-family:'Jost',system-ui,sans-serif;color:var(--ink);
   background:linear-gradient(180deg,var(--ivory),var(--blush) 55%,var(--peach));
-  min-height:100dvh;overflow-x:hidden;
+  min-height:100dvh;width:100%;margin-inline:auto;overflow-x:hidden;overflow-x:clip;
 }
 h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;color:#7a2e3a}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -27,7 +27,7 @@ img{max-width:100%;display:block}
   transition:opacity .7s ease}
 #front.leaving{opacity:0;pointer-events:none}
 :root{--garland-h:clamp(160px,26dvh,250px)}
-.garlands{position:absolute;top:0;left:0;right:0;height:var(--garland-h);overflow:visible;
+.garlands{position:absolute;top:0;left:0;right:0;height:var(--garland-h);overflow:hidden;
   pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px rgba(180,90,40,.22))}
 .garlands img{position:absolute;top:-6px;transform-origin:50% 0;pointer-events:none}
 .garlands .strand{animation:garland-sway ease-in-out infinite alternate}
@@ -38,7 +38,7 @@ img{max-width:100%;display:block}
   filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
 .tap-hint{position:relative;z-index:2;margin-top:8px;font-size:14px;letter-spacing:.04em;color:var(--muted);
   background:rgba(255,252,246,.85);padding:5px 14px;border-radius:999px;white-space:nowrap}
-.front-couple{flex:1;min-height:0;width:100%;max-width:760px;display:flex;align-items:flex-end;
+.front-couple{flex:1;min-height:0;width:100%;max-width:760px;margin-inline:auto;display:flex;align-items:flex-end;
   justify-content:center;gap:min(9vw,90px);padding:0 16px max(8px,env(safe-area-inset-bottom))}
 .person{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;
   transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
@@ -62,8 +62,8 @@ img{max-width:100%;display:block}
 }
 
 /* ---------- inside ---------- */
-#inside{position:relative;z-index:1;padding-bottom:70px}
-#toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+#inside{position:relative;z-index:1;width:100%;margin-inline:auto;padding-bottom:70px}
+#toolbar{position:sticky;top:0;z-index:20;width:100%;margin-inline:auto;display:flex;justify-content:space-between;align-items:center;
   gap:10px;padding:10px 16px;background:rgba(255,249,241,.88);backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(190,120,90,.18);flex-wrap:nowrap}
 #team-badge{font-weight:500;color:var(--rose);white-space:nowrap;font-size:15px}
@@ -72,28 +72,12 @@ img{max-width:100%;display:block}
 #lang-switch button{padding:4px 7px;border-radius:999px}
 #lang-switch button.active{background:var(--rose);color:#fff}
 
-/* edge characters */
-.edge{position:fixed;bottom:0;z-index:15;padding:0;transition:all .8s cubic-bezier(.3,.7,.3,1);
-  -webkit-tap-highlight-color:transparent}
-.edge img{height:34dvh;width:auto;filter:drop-shadow(0 8px 14px rgba(150,80,50,.3))}
-.edge-left{left:0;transform:translateX(-46%)}
-.edge-right{right:0;transform:translateX(46%)}
-.edge-right img{height:35.7dvh}
-.edge.faded{opacity:.45;filter:saturate(.75)}
-.edge.selected{opacity:1}
-/* ceremony: edge couple steps back — smaller, faded, mostly off-edge —
-   so the painted parents + cards own the section (no overlap of faces) */
-body.at-ceremony .edge{opacity:.5}
-body.at-ceremony .edge img{height:27dvh}
-body.at-ceremony .edge-right img{height:28.35dvh} /* groom ~5% taller */
-body.at-ceremony .edge-left{transform:translateX(-58%)}
-body.at-ceremony .edge-right{transform:translateX(58%)}
 
 /* full-bleed hero: photo edge-to-edge, copy on soft ivory gradient below it.
    Portrait: photo band is capped by width (68vw) so cover-crop keeps both
    faces whole (16:9 source; a 92dvh-tall portrait crop would cut them off),
    and the gradient copy fills the rest of the ~92dvh hero. No blur bands. */
-.hero{position:relative;z-index:16;text-align:center;padding:0;margin:0;max-width:none;
+.hero{position:relative;z-index:16;text-align:center;padding:0;margin:0 auto;width:100%;max-width:none;
   min-height:92dvh;display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
 .hero-photo{flex:0 0 auto;overflow:hidden}
@@ -117,7 +101,7 @@ body.at-ceremony .edge-right{transform:translateX(58%)}
 .scroll-cue .chev{display:block;font-size:20px;letter-spacing:0;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
-.card{max-width:640px;margin:26px auto;padding:30px 24px;text-align:center;
+.card{width:min(640px,calc(100% - 32px));margin:26px auto;padding:30px 24px;text-align:center;
   background:var(--card);border:1px solid rgba(190,120,90,.2);border-radius:24px;
   box-shadow:0 14px 34px rgba(150,80,50,.14)}
 .card h2,.closing h2{font-size:clamp(30px,6vw,42px);margin-bottom:14px}
@@ -157,7 +141,7 @@ body.at-ceremony .edge-right{transform:translateX(58%)}
   background:url('assets/parents-mandap-desktop.webp') 50% 72%/cover no-repeat;
   opacity:.55;mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
-.ceremony-inner{position:relative;max-width:min(460px,68vw);margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;width:min(460px,68vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(32px,6vw,44px)}
 .ceremony-head{background:rgba(255,252,246,.93);border:1px solid rgba(190,120,90,.22);
   border-radius:20px;padding:20px 18px 14px;margin-bottom:18px;box-shadow:0 12px 28px rgba(120,70,45,.16)}
@@ -182,7 +166,7 @@ body.at-ceremony .edge-right{transform:translateX(58%)}
 .fallback{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.6}
 .fallback a{color:var(--rose)}
 
-.closing{text-align:center;padding:36px 18px 10px;max-width:760px;margin:0 auto}
+.closing{text-align:center;padding:36px 18px 10px;width:min(760px,100%);margin:0 auto}
 .closing-names{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,6vw,44px);font-weight:600;color:#7a2e3a}
 .feet{margin:26px auto 0;border-radius:22px;box-shadow:0 18px 40px rgba(150,80,50,.25);max-width:min(520px,92vw)}
 
@@ -204,20 +188,20 @@ body.at-ceremony .edge-right{transform:translateX(58%)}
   .person-name{padding:3px 0 7px}
   .genda{width:22px;top:46%}
   #mute{right:10px;top:calc(60px + env(safe-area-inset-top));width:40px;height:40px;font-size:17px}
-  .edge img{height:26dvh}.edge-right img{height:27.3dvh}
-  body.at-ceremony .edge img{height:21dvh}
-  body.at-ceremony .edge-right img{height:22.05dvh}
-  body.at-ceremony .edge-left{transform:translateX(-60%)}
-  body.at-ceremony .edge-right{transform:translateX(60%)}
   /* portrait art, single image: 140% wide pushes both mothers' faces clear
      of the 58vw card column; height capped at its aspect height
      (140vw / 0.5625 ≈ 249vw) so it never tiles — gradient fills the rest */
   .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp');
     background-size:140% auto;background-position:50% 68%;
     height:min(100%,249vw)}
-  .ceremony-inner{max-width:58vw}
+  .ceremony-inner{width:58vw}
   #timeline li{padding:13px 12px;gap:10px}
   #timeline p{font-size:14px}
+  #toolbar{gap:6px;padding:9px 10px}
+  #team-badge{font-size:13.5px}
+  #change-side{font-size:12px;padding:4px 8px}
+  #lang-switch{gap:3px;font-size:13px}
+  #lang-switch button{padding:4px 5px}
 }
 @media (min-width:561px) and (max-width:900px){
   /* tablet portrait: portrait art once, 132% wide so all four parents'
@@ -226,11 +210,7 @@ body.at-ceremony .edge-right{transform:translateX(58%)}
   .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp');
     background-size:132% auto;background-position:50% 100%;
     height:min(100%,235vw)}
-  .ceremony-inner{max-width:min(430px,62vw)}
-  body.at-ceremony .edge img{height:24dvh}
-  body.at-ceremony .edge-right img{height:25.2dvh}
-  body.at-ceremony .edge-left{transform:translateX(-58%)}
-  body.at-ceremony .edge-right{transform:translateX(58%)}
+  .ceremony-inner{width:min(430px,62vw)}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
   .hero{min-height:calc(100dvh - 57px);justify-content:flex-end}

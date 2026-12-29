@@ -56,7 +56,7 @@
       ganeshaAlt: "Lord Ganesha", coupleAlt: "Jaydeep and Pravalika illustration",
       feetAlt: "Painting of the bride and groom's feet",
       chooseSide: "Choose your side", language: "Language", toggleMusic: "Toggle music",
-      sideOf: (n) => `${n}'s side`, switchToSide: (n) => `Switch to ${n}'s side`,
+      sideOf: (n) => `${n}'s side`,
       fewerAdults: "Fewer adults", moreAdults: "More adults",
       fewerChildren: "Fewer children", moreChildren: "More children",
       timeline: [
@@ -86,7 +86,7 @@
       ganeshaAlt: "ભગવાન ગણેશ", coupleAlt: "Jaydeep અને Pravalika નું ચિત્ર",
       feetAlt: "કન્યા અને વરના પગનું ચિત્ર",
       chooseSide: "તમારી બાજુ પસંદ કરો", language: "ભાષા", toggleMusic: "સંગીત ચાલુ/બંધ કરો",
-      sideOf: (n) => `${n} ની બાજુ`, switchToSide: (n) => `${n} ની બાજુ પર જાઓ`,
+      sideOf: (n) => `${n} ની બાજુ`,
       fewerAdults: "ઓછા પુખ્ત વયના", moreAdults: "વધુ પુખ્ત વયના",
       fewerChildren: "ઓછા બાળકો", moreChildren: "વધુ બાળકો",
       timeline: [
@@ -116,7 +116,7 @@
       ganeshaAlt: "గణేశుడు", coupleAlt: "Jaydeep మరియు Pravalika చిత్రం",
       feetAlt: "వధూవరుల పాదాల చిత్రం",
       chooseSide: "మీ వైపు ఎంచుకోండి", language: "భాష", toggleMusic: "సంగీతం ఆన్/ఆఫ్ చేయండి",
-      sideOf: (n) => `${n} వైపు`, switchToSide: (n) => `${n} వైపుకు మారండి`,
+      sideOf: (n) => `${n} వైపు`,
       fewerAdults: "తక్కువ పెద్దలు", moreAdults: "ఎక్కువ పెద్దలు",
       fewerChildren: "తక్కువ పిల్లలు", moreChildren: "ఎక్కువ పిల్లలు",
       timeline: [
@@ -166,7 +166,7 @@
     for (let i = 0; i < 22; i++) {
       const p = document.createElement("span");
       p.className = "petal";
-      p.style.left = Math.random() * 100 + "vw";
+      p.style.left = Math.random() * 100 + "%";
       p.style.animationDuration = 9 + Math.random() * 9 + "s";
       p.style.animationDelay = -Math.random() * 14 + "s";
       p.style.width = p.style.height = 8 + Math.random() * 8 + "px";
@@ -200,8 +200,6 @@
     $$("#lang-switch button").forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
 
     $("#team-badge").textContent = L.team(a.firstName);
-    $("#edge-bride").className = "edge edge-left " + (side === "bride" ? "selected" : "faded");
-    $("#edge-groom").className = "edge edge-right " + (side === "groom" ? "selected" : "faded");
 
     const inv = $("#invocations");
     inv.textContent = a.invocations[lang];
@@ -217,8 +215,6 @@
     $(".tap-hint").textContent = L.tapHint;
     $(".bride-person").setAttribute("aria-label", L.sideOf(C.bride.firstName));
     $(".groom-person").setAttribute("aria-label", L.sideOf(C.groom.firstName));
-    $("#edge-bride").setAttribute("aria-label", L.switchToSide(C.bride.firstName));
-    $("#edge-groom").setAttribute("aria-label", L.switchToSide(C.groom.firstName));
     $("#lang-switch").setAttribute("aria-label", L.language);
     muteBtn.setAttribute("aria-label", L.toggleMusic);
     $$("[data-step]").forEach((btn) => {
@@ -356,8 +352,6 @@
     }
   }
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
-  $("#edge-bride").addEventListener("click", () => { side = "bride"; sessionStorage.setItem("side", side); render(); });
-  $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
   $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); buildCalendar(); tickCountdown(); }));
@@ -381,10 +375,6 @@
       if (e.isIntersecting) e.target.classList.add("in");
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
-    // couple grows beside parents while ceremony is on screen
-    const cio = new IntersectionObserver((es) => es.forEach((e) =>
-      document.body.classList.toggle("at-ceremony", e.isIntersecting)), { threshold: 0.18 });
-    cio.observe($("#ceremony"));
   }
 
   setInterval(tickCountdown, 1000);
