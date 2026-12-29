@@ -76,6 +76,17 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- hanging flower garlands ---------- */
+  function flowerMarkup(kind) {
+    const palette = {
+      marigold: { petal: ["#ffb52f", "#ef810c"], edge: "#c55e08", center: "#ffd653" },
+      jasmine: { petal: ["#fff9e8", "#f1e2bb"], edge: "#c8b487", center: "#e9b521" },
+      rose: { petal: ["#f26086", "#cc315e"], edge: "#9f2148", center: "#ffd77b" },
+    }[kind];
+    const petals = Array.from({ length: 10 }, (_, index) =>
+      `<path d="M20 3 C15 2 13 9 20 17 C27 9 25 2 20 3Z" transform="rotate(${index * 36} 20 20)" fill="${palette.petal[index % 2]}" stroke="${palette.edge}" stroke-width="1.15"/>`
+    ).join("");
+    return `<svg class="flower-art" viewBox="0 0 40 40" aria-hidden="true"><g>${petals}</g><circle cx="20" cy="20" r="7" fill="${palette.edge}"/><circle cx="20" cy="20" r="4.5" fill="${palette.center}"/><circle cx="18.5" cy="18.5" r="1.1" fill="#fff5c2"/></svg>`;
+  }
   const garlandField = $("#garland-field");
   const garlands = [];
   if (garlandField) {
@@ -90,12 +101,32 @@
       for (let i = 0; i < flowerCount; i++) {
         const flower = document.createElement("span");
         flower.className = "garland-flower";
+        const kind = i === flowerCount - 1 ? "rose" : index % 2 ? "jasmine" : "marigold";
+        flower.innerHTML = flowerMarkup(kind);
         strand.appendChild(flower);
       }
       garlandField.appendChild(strand);
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth });
     });
   }
+  const stageBlooms = [
+    [".stage-floral-left", [[30, 1, 1.05], [0, 16, 0.82], [35, 31, 0.95], [0, 48, 0.8], [36, 64, 1.08], [3, 81, 0.85], [28, 94, 0.92]]],
+    [".stage-floral-right", [[35, 1, 1.05], [0, 16, 0.82], [32, 31, 0.95], [3, 48, 0.8], [34, 64, 1.08], [0, 81, 0.85], [30, 94, 0.92]]],
+  ];
+  stageBlooms.forEach(([selector, blooms]) => {
+    const cluster = $(selector);
+    blooms.forEach(([left, top, scale], index) => {
+      const bloom = document.createElement("span");
+      const kind = ["marigold", "rose", "jasmine", "marigold", "rose", "jasmine", "marigold"][index];
+      bloom.className = `stage-bloom ${kind}`;
+      bloom.style.left = `${left}%`;
+      bloom.style.top = `${top}%`;
+      bloom.style.setProperty("--bloom-scale", scale);
+      bloom.innerHTML = flowerMarkup(kind);
+      cluster.appendChild(bloom);
+    });
+  });
+  $("#genda").innerHTML = flowerMarkup("marigold");
   let pointerX = null, pointerVelocity = 0, lastPointerAt = 0;
   $("#front").addEventListener("pointermove", (event) => {
     if (reduced) return;
