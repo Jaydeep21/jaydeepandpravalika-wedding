@@ -162,6 +162,7 @@
 
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
+  const displayName = (person) => person.localizedNames?.[lang] || person.firstName;
   const t = () => I18N[lang];
 
   $("#front-bride-name").textContent = C.bride.firstName;
@@ -206,14 +207,16 @@
     $$("[data-i18n]").forEach((el) => { if (L[el.dataset.i18n]) el.textContent = L[el.dataset.i18n]; });
     $$("#lang-switch button").forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
 
-    $("#team-badge").textContent = L.team(a.firstName);
+    $("#front-bride-name").textContent = displayName(C.bride);
+    $("#front-groom-name").textContent = displayName(C.groom);
+    $("#team-badge").textContent = L.team(displayName(a));
 
     const inv = $("#invocations");
     if (side === "groom") { inv.textContent = C.groom.invocationsGujarati; inv.className = "small"; }
     else { inv.textContent = C.bride.invocations.join(" "); inv.className = "large"; }
 
     $("#welcome").textContent = L.welcome(a.family);
-    $("#couple-names").textContent = `${a.firstName} & ${b.firstName}`;
+    $("#couple-names").textContent = `${displayName(a)} & ${displayName(b)}`;
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#parents-line").innerHTML =
       `${rel(a)} ${a.parents}<br>${rel(b)} ${b.parents}`;
@@ -222,7 +225,7 @@
     $("#event-meta").textContent = C.event.meals;
     $("#maps-btn").href = C.event.mapsUrl;
     $("#rsvp-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}, ${C.event.venueCity}`;
-    $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
+    $("#closing-names").textContent = `${displayName(a)} & ${displayName(b)}`;
     $("#closing-meta").textContent = `${C.event.dateLabel} · ${C.event.venue}`;
 
     const ceremonyTitles = side === "groom"

@@ -6,6 +6,7 @@
 window.WEDDING_CONFIG = {
   bride: {
     firstName: "Pravalika",
+    localizedNames: { gu: "પ્રવાલિકા", te: "ప్రవళిక" },
     fullName: "Pravalika Udaikumar Domal",
     parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal",
     family: "Domal",
@@ -15,6 +16,7 @@ window.WEDDING_CONFIG = {
   },
   groom: {
     firstName: "Jaydeep",
+    localizedNames: { gu: "જયદીપ", te: "జయదీప్" },
     fullName: "Jaydeep Pritesh Dharamsey",
     parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey",
     family: "Dharamsey",
