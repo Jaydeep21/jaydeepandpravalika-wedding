@@ -7,7 +7,7 @@
 
   const I18N = {
     en: {
-      saveTheDate: "Save the Date", addToCalendar: "Add to Calendar", viewMap: "View Map",
+      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View Map",
       ceremony: "The Ceremony",
       ceremonyIntro: "A simple guide for guests new to a South Indian wedding, 9:00 AM–2:00 PM with breakfast and lunch included. The exact order will be confirmed with the priest.",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
@@ -27,7 +27,7 @@
       ],
     },
     gu: {
-      saveTheDate: "તારીખ યાદ રાખો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
+      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "દક્ષિણ ભારતીય લગ્નથી અપરિચિત મહેમાનો માટે સરળ માર્ગદર્શિકા, સવારે ૯:૦૦–બપોરે ૨:૦૦, નાસ્તો અને બપોરનું ભોજન સહિત. ચોક્કસ ક્રમ પુરોહિત સાથે નક્કી થશે.",
       rsvp: "RSVP", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
@@ -47,7 +47,7 @@
       ],
     },
     te: {
-      saveTheDate: "తేదీ గుర్తుంచుకోండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
+      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "దక్షిణ భారత వివాహం గురించి తెలియని అతిథుల కోసం సరళమైన మార్గదర్శిని, ఉదయం 9:00–మధ్యాహ్నం 2:00, అల్పాహారం మరియు భోజనంతో సహా. ఖచ్చితమైన క్రమం పురోహితుడితో నిర్ధారించబడుతుంది.",
       rsvp: "RSVP", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
@@ -126,6 +126,9 @@
   const first = () => (side === "bride" ? C.bride : C.groom);
   const second = () => (side === "bride" ? C.groom : C.bride);
   const t = () => I18N[lang];
+
+  $("#front-bride-name").textContent = C.bride.firstName;
+  $("#front-groom-name").textContent = C.groom.firstName;
 
   /* ---------- petals ---------- */
   if (!reduced) {
@@ -293,7 +296,7 @@
         };
       }, 105);
     } else show();
-    startMusic();
+    if (animate) startMusic();
   }
   function burst(x, y) {
     for (let i = 0; i < 26; i++) {
@@ -311,6 +314,7 @@
   $$(".person").forEach((btn) => btn.addEventListener("click", () => enter(btn.dataset.side, true)));
   $("#edge-bride").addEventListener("click", () => { side = "bride"; sessionStorage.setItem("side", side); render(); });
   $("#edge-groom").addEventListener("click", () => { side = "groom"; sessionStorage.setItem("side", side); render(); });
+  $("#change-side").addEventListener("click", () => { side = side === "bride" ? "groom" : "bride"; sessionStorage.setItem("side", side); render(); });
   $$("#lang-switch button").forEach((btn) =>
     btn.addEventListener("click", () => { lang = btn.dataset.lang; sessionStorage.setItem("lang", lang); render(); tickCountdown(); }));
 

@@ -55,13 +55,15 @@ img{max-width:100%;display:block}
    radial-gradient(circle at 35% 82%,#fff7dc 0 24px,#cdb887 25px 29px,transparent 31px)}
 .stage-floral-left{left:-12px}
 .stage-floral-right{right:-12px;transform:scaleX(-1)}
-.ganesha{position:relative;z-index:2;width:74px;margin-top:56px;filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
-.front-couple{position:relative;z-index:2;flex:1;width:100%;max-width:760px;display:flex;align-items:flex-end;
-  justify-content:center;gap:min(9vw,90px);padding:0 16px}
-.person{position:relative;display:flex;flex-direction:column;align-items:center;
+.ganesha{position:relative;z-index:2;width:66px;margin-top:clamp(92px,14dvh,126px);
+  filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
+.front-couple{position:relative;z-index:2;flex:1;min-height:0;width:100%;max-width:760px;display:flex;align-items:flex-end;
+  justify-content:center;gap:min(9vw,90px);padding:0 16px max(8px,env(safe-area-inset-bottom))}
+.person{position:relative;display:flex;flex-direction:column;align-items:center;min-height:0;
   transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
-.person img{height:min(58dvh,520px);width:auto;filter:drop-shadow(0 10px 18px rgba(150,80,50,.28))}
-.groom-frame{position:relative;display:block;height:min(60.9dvh,546px);aspect-ratio:510/1384}
+.person img{height:min(52dvh,500px,calc(100dvh - 252px));width:auto;
+  filter:drop-shadow(0 10px 18px rgba(150,80,50,.28))}
+.groom-frame{position:relative;display:block;height:min(54.6dvh,525px,calc((100dvh - 252px)*1.05));aspect-ratio:510/1384}
 .groom-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(150,80,50,.28))}
 .groom-throwing-hand{transform-box:view-box;transform-origin:64px 700px}
 .groom-person.throwing .groom-throwing-hand{animation:groom-hand-flick .44s cubic-bezier(.35,.1,.55,1) both}
@@ -92,7 +94,7 @@ img{max-width:100%;display:block}
 .groom-person.throwing .genda{animation:none}
 .person:hover{transform:scale(1.035)}
 .person-name{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,6vw,40px);
-  font-weight:600;color:#7a2e3a;padding:6px 0 18px;white-space:nowrap}
+  font-weight:600;color:#7a2e3a;padding:4px 0 10px;white-space:nowrap;line-height:1.15}
 
 /* genda phool idle toss (near groom's hand) */
 .genda{position:absolute;left:calc(12.5% - 15px);top:calc(55% - 15px);width:30px;height:30px;border-radius:50%;z-index:2;
@@ -130,6 +132,8 @@ img{max-width:100%;display:block}
   gap:10px;padding:10px 16px;background:rgba(255,249,241,.88);backdrop-filter:blur(8px);
   border-bottom:1px solid rgba(190,120,90,.18);flex-wrap:nowrap}
 #team-badge{font-weight:500;color:var(--rose);white-space:nowrap;font-size:15px}
+#change-side{white-space:nowrap;font-size:13px;color:var(--muted);border:1px solid rgba(190,120,90,.35);
+  border-radius:999px;padding:4px 10px}
 #lang-switch{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:14px;color:var(--muted)}
 #lang-switch button{padding:4px 7px;border-radius:999px}
 #lang-switch button.active{background:var(--rose);color:#fff}
@@ -204,7 +208,7 @@ body.at-ceremony .edge-right{transform:translateX(-6%)}
 .ceremony-bg{position:absolute;inset:0;background:url('assets/parents-mandap.webp') center/cover no-repeat;
   opacity:.45;mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.ceremony-inner{position:relative;max-width:520px;margin:0 auto;text-align:center}
+.ceremony-inner{position:relative;max-width:min(480px,76vw);margin:0 auto;text-align:center}
 .ceremony-inner h2{font-size:clamp(32px,6vw,44px)}
 .ceremony-intro{color:#6d4a3e;line-height:1.65;margin:10px 0 24px}
 #timeline{list-style:none;text-align:left;display:grid;gap:14px}
