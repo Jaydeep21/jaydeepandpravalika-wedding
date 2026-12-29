@@ -5,44 +5,60 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* Front-stage multi-layer hanging flowers: arch + back/mid/front
-     wisteria layers, each swaying independently (parallax: back slow/
-     small, front faster/bigger) with cursor/touch push. Symmetrical
-     full-width artwork, pointer-events none. Reduced-motion: static. */
-  (function buildFlowerLayers() {
+  /* Front-stage top decoration: ONLY hanging jasmine/mogra chains
+     (assets/jasmine-thread.webp) covering the whole top edge-to-edge,
+     no empty space. Two overlapping rows (back row offset half a slot)
+     so no background shows through; count scales with width (fewer,
+     wider chains on small devices, still full coverage). Lengths in
+     three tiers, mirrored left/right; gentle independent sway with
+     cursor/touch push. Pointer-events none; reduced-motion static. */
+  (function buildJasmineChains() {
     const host = $(".garlands");
     if (!host) return;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const defs = [
-      { src: "assets/flowers-back.webp", cls: "flower-layer layer-back", amp: 0.35, freq: 0.35, phase: 0.0, push: 0.25 },
-      { src: "assets/flowers-mid.webp", cls: "flower-layer layer-mid", amp: 0.6, freq: 0.5, phase: 1.4, push: 0.55 },
-      { src: "assets/flowers-front.webp", cls: "flower-layer layer-front", amp: 0.95, freq: 0.68, phase: 2.7, push: 1.0 },
-      { src: "assets/flowers-arch.webp", cls: "flower-layer layer-arch", amp: 0.22, freq: 0.3, phase: 0.7, push: 0.15 },
-      { src: "assets/jasmine-thread.webp", cls: "jasmine-side side-left", amp: 1.5, freq: 0.8, phase: 0.4, push: 1.2 },
-      { src: "assets/jasmine-thread.webp", cls: "jasmine-side side-right", amp: 1.5, freq: 0.8, phase: 0.4, push: 1.2 },
-    ];
-    const layers = defs.map((d) => {
-      let el;
-      if (d.cls.startsWith("flower-layer")) {
-        // Full-bleed mirrored tiling: centre tile + scaleX(-1) side tiles
-        // so the artwork covers 100vw edge-to-edge at any width (incl.
-        // 1920px desktop) with seamless mirrored joins and no empty gaps.
-        el = document.createElement("div");
-        el.className = d.cls;
-        [-1, 1, -1].forEach((flip) => {
-          const tile = document.createElement("img");
-          tile.src = d.src; tile.alt = ""; tile.draggable = false;
-          tile.className = "flower-tile";
-          if (flip < 0) tile.style.transform = "scaleX(-1)";
-          el.appendChild(tile);
-        });
-      } else {
-        el = document.createElement("img");
-        el.src = d.src; el.alt = ""; el.draggable = false; el.className = d.cls;
+    let chains = [];
+    const countFor = (w) =>
+      w < 560 ? Math.max(10, Math.round(w / 34)) :
+      w <= 900 ? Math.round(w / 48) :
+      Math.min(30, Math.round(w / 54));
+    const tiers = [1, 0.8, 0.92]; // length tiers, mirrored by index
+    function build() {
+      const w = innerWidth;
+      const count = countFor(w);
+      if (count === build.lastCount && chains.length) return;
+      build.lastCount = count;
+      host.textContent = "";
+      chains = [];
+      const slot = w / count;
+      const chainW = slot * 1.5; // overlap neighbours: no gaps
+      for (let row = 0; row < 2; row++) {
+        for (let i = 0; i < count + row; i++) {
+          const img = document.createElement("img");
+          img.src = "assets/jasmine-thread.webp"; img.alt = ""; img.draggable = false;
+          img.className = "jasmine-chain" + (row ? " chain-back" : "");
+          const cx = (i + (row ? 0 : 0.5)) * slot; // back row offset half slot
+          img.style.left = (cx - chainW / 2) + "px";
+          img.style.width = chainW + "px";
+          const mirrorIdx = Math.min(i, count - 1 - Math.min(i, count - 1));
+          const tier = tiers[(mirrorIdx + row) % tiers.length];
+          img.style.height = (tier * 100) + "%";
+          host.appendChild(img);
+          chains.push({
+            el: img, cx, angle: 0, vel: 0,
+            amp: 0.7 + 0.25 * ((mirrorIdx + row) % 3),
+            freq: 0.55 + 0.12 * ((mirrorIdx * 7 + row * 3) % 4),
+            phase: mirrorIdx * 0.85 + row * 1.3,
+            push: row ? 0.7 : 1,
+          });
+        }
       }
-      host.appendChild(el);
-      return { ...d, el, angle: 0, vel: 0 };
-    });
+    }
+    build();
+    let resizeTimer = 0;
+    addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 150);
+    }, { passive: true });
     let raf = 0, lastT = 0, px = null;
     const loop = (now) => {
       const front = $("#front");
@@ -50,27 +66,29 @@
       const dt = Math.min(0.033, Math.max(0.001, (now - lastT) / 1000 || 0.016));
       lastT = now;
       const t = now / 1000;
-      for (const L of layers) {
-        const breeze = L.amp * Math.sin(t * L.freq + L.phase)
-                     + L.amp * 0.4 * Math.sin(t * L.freq * 2.3 + L.phase * 1.7);
-        const acc = -2.2 * (L.angle - breeze) - 0.7 * L.vel;
-        L.vel += acc * dt; L.angle += L.vel * dt;
-        L.el.style.transform = `rotate(${L.angle.toFixed(3)}deg)`;
+      for (const c of chains) {
+        const breeze = c.amp * Math.sin(t * c.freq + c.phase)
+                     + c.amp * 0.4 * Math.sin(t * c.freq * 2.3 + c.phase * 1.7);
+        const acc = -2.4 * (c.angle - breeze) - 0.75 * c.vel;
+        c.vel += acc * dt; c.angle += c.vel * dt;
+        c.el.style.transform = `rotate(${c.angle.toFixed(3)}deg)`;
       }
       raf = requestAnimationFrame(loop);
     };
-    const start = () => { if (!reducedMotion && !raf) { lastT = performance.now(); raf = requestAnimationFrame(loop); } };
+    if (!reducedMotion) { lastT = performance.now(); raf = requestAnimationFrame(loop); }
     addEventListener("pointermove", (e) => {
       const front = $("#front");
       if (!front || front.style.display === "none" || reducedMotion) return;
       if (px !== null && e.clientY < innerHeight * 0.45) {
         const vx = e.clientX - px;
-        for (const L of layers) L.vel += vx * 0.0016 * L.push;
+        for (const c of chains) {
+          const prox = Math.max(0, 1 - Math.abs(e.clientX - c.cx) / 220);
+          c.vel += vx * 0.004 * prox * c.push;
+        }
       }
       px = e.clientX;
     }, { passive: true });
     addEventListener("pointerup", () => { px = null; }, { passive: true });
-    start();
   })();
 
   const I18N = {
