@@ -189,11 +189,13 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
 #ceremony{position:relative;margin:0;width:100%;padding:28px 16px;overflow:hidden;
   /* full-bleed: 100% width, at least 100dvh tall, backdrop covers the
      whole section edge to edge (no margins/gaps) */
-  min-height:100dvh;display:flex;align-items:center;justify-content:center;
+  min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
-.ceremony-bg,.ceremony-parents{position:absolute;inset:0;
+.ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
   background:url('assets/parents-mandap-desktop.webp') 50% 50%/cover no-repeat;
   opacity:1}
+/* photo must never wait on the scroll-reveal observer */
+#ceremony.reveal{opacity:1;transform:none}
 .ceremony-parents{z-index:3;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse 12% 36% at 21% 67%,#000 58%,transparent 72%),
                      radial-gradient(ellipse 12% 36% at 78% 67%,#000 58%,transparent 72%);
@@ -268,8 +270,9 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .person-name{padding:5px .08em 7px}
   #mute{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
   /* portrait art cover full-screen; mothers layered above the cards */
-  #ceremony{min-height:100dvh;padding:20px 8px}
-  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp')}
+  #ceremony{min-height:100svh;min-height:100dvh;padding:20px 8px}
+  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp');
+    background-size:cover;background-position:50% 100%}
   /* mothers sit at ~15%/~79% of the cover-cropped phone art; feathered
      ellipses put them above the cards, cards narrowed to 52vw so the
      overlay fade ends before the number chips / title text */
@@ -297,6 +300,16 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #change-side{font-size:12px;padding:4px 8px}
   #lang-switch{gap:3px;font-size:13px}
   #lang-switch button{padding:4px 5px}
+}
+@media (max-width:560px) and (max-height:700px){
+  /* iPhone SE 375x667: cards fit inside the full-height backdrop */
+  #ceremony{padding:14px 8px}
+  .ceremony-head{padding:7px 10px 6px;margin-bottom:7px}
+  .ceremony-inner h2{font-size:30px}
+  .ceremony-intro{font-size:14px}
+  #timeline{gap:6px}
+  #timeline li{padding:6px 10px 6px 14px}
+  #timeline h3{font-size:15px}
 }
 @media (min-width:561px) and (max-width:900px){
   :root{--garland-h:clamp(260px,42dvh,420px);--char-h:min(48dvh,calc(100dvh - var(--garland-h) - 104px),68vw)}
