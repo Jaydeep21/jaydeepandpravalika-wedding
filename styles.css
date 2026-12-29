@@ -192,7 +192,7 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
-  background:url('assets/parents-mandap-desktop.webp') 50% 50%/cover no-repeat;
+  background:url('assets/parents-mandap-desktop.webp?v=20261229-ceremony-corners') 50% 50%/cover no-repeat;
   opacity:1}
 /* photo must never wait on the scroll-reveal observer */
 #ceremony.reveal{opacity:1;transform:none}
@@ -271,7 +271,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #mute{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
   /* portrait art cover full-screen; mothers layered above the cards */
   #ceremony{min-height:100svh;min-height:100dvh;padding:20px 8px}
-  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp');
+  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-corners');
     background-size:cover;background-position:50% 100%}
   /* mothers sit at ~15%/~79% of the cover-cropped phone art; feathered
      ellipses put them above the cards, cards narrowed to 52vw so the
@@ -315,7 +315,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   :root{--garland-h:clamp(260px,42dvh,420px);--char-h:min(48dvh,calc(100dvh - var(--garland-h) - 104px),68vw)}
   /* tablet portrait: portrait art cover; mothers layered above cards */
   #ceremony{min-height:100dvh}
-  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp')}
+  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-corners')}
   .ceremony-parents{
     -webkit-mask-image:radial-gradient(ellipse 11% 32% at 21% 76%,#000 58%,transparent 72%),
                        radial-gradient(ellipse 11% 32% at 74% 76%,#000 58%,transparent 72%);
