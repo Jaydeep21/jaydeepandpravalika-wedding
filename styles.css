@@ -192,7 +192,7 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
-  background:url('assets/parents-mandap-desktop.webp?v=20261229-ceremony-corners') 50% 50%/cover no-repeat;
+  background:url('assets/parents-mandap-desktop.webp?v=20261229-ceremony-ipadpro') 50% 50%/cover no-repeat;
   opacity:1}
 /* photo must never wait on the scroll-reveal observer */
 #ceremony.reveal{opacity:1;transform:none}
@@ -271,16 +271,14 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #mute{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
   /* portrait art cover full-screen; mothers layered above the cards */
   #ceremony{min-height:100svh;min-height:100dvh;padding:20px 8px}
-  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-corners');
-    background-size:cover;background-position:50% 100%}
-  /* mothers sit at ~15%/~79% of the cover-cropped phone art; feathered
-     ellipses put them above the cards, cards narrowed to 52vw so the
-     overlay fade ends before the number chips / title text */
-  .ceremony-parents{
-    -webkit-mask-image:radial-gradient(ellipse 13% 27% at 15% 74%,#000 58%,transparent 72%),
-                       radial-gradient(ellipse 13% 27% at 79% 74%,#000 58%,transparent 72%);
-            mask-image:radial-gradient(ellipse 13% 27% at 15% 74%,#000 58%,transparent 72%),
-                       radial-gradient(ellipse 13% 27% at 79% 74%,#000 58%,transparent 72%)}
+  /* narrow/tall phones (Galaxy Z Fold ~344px): full art width visible
+     (no cover side-crop cutting the fathers), anchored to the bottom;
+     ivory section gradient fills/blends above the arch. Parents are
+     already in the backdrop corners, so the mothers overlay is off on
+     phones — its feathered mask was fading cards 4/5 on the right. */
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-ipadpro');
+    background-size:100% auto;background-position:50% 100%}
+  .ceremony-parents{display:none}
   .ceremony-inner{width:min(272px,52vw)}
   .ceremony-inner h2{font-size:clamp(28px,8vw,36px)}
   html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(24px,7vw,32px)}
@@ -313,15 +311,31 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 }
 @media (min-width:561px) and (max-width:900px){
   :root{--garland-h:clamp(260px,42dvh,420px);--char-h:min(48dvh,calc(100dvh - var(--garland-h) - 104px),68vw)}
-  /* tablet portrait: portrait art cover; mothers layered above cards */
+  /* tablet/iPad portrait: smaller FULL portrait art (contain, no crop —
+     arch, pillars and both fathers visible), ivory section gradient
+     fills the sides. Mothers overlay off (parents already in the art
+     corners) so its mask cannot fade cards 3-5. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg,.ceremony-parents{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-corners')}
-  .ceremony-parents{
-    -webkit-mask-image:radial-gradient(ellipse 11% 32% at 21% 76%,#000 58%,transparent 72%),
-                       radial-gradient(ellipse 11% 32% at 74% 76%,#000 58%,transparent 72%);
-            mask-image:radial-gradient(ellipse 11% 32% at 21% 76%,#000 58%,transparent 72%),
-                       radial-gradient(ellipse 11% 32% at 74% 76%,#000 58%,transparent 72%)}
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-ipadpro');
+    background-size:contain;background-position:50% 100%}
+  .ceremony-parents{display:none}
   .ceremony-inner{width:min(360px,48vw)}
+}
+@media (min-width:901px) and (max-width:1200px) and (max-aspect-ratio:1/1){
+  /* iPad Pro 13 portrait (1032x1376): portrait art contain bottom,
+     parents uncropped, ivory sides; overlay off. */
+  #ceremony{min-height:100dvh}
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-ipadpro');
+    background-size:contain;background-position:50% 100%}
+  .ceremony-parents{display:none}
+}
+@media (min-width:901px) and (max-width:1180px) and (min-aspect-ratio:1/1){
+  /* iPad landscape (e.g. 1024x768): smaller FULL landscape art
+     (contain, parents/arch uncropped), ivory fills top/bottom;
+     mothers overlay off so cards 3-5 are not faded. Larger
+     desktops keep the existing cover backdrop + overlay. */
+  .ceremony-bg{background-size:contain;background-position:50% 50%}
+  .ceremony-parents{display:none}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
   /* desktop hero: base rule = full-screen cover (100dvh - toolbar);
