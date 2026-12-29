@@ -1,6 +1,6 @@
 // ============================================================
 //  EDIT ME — all wedding details live here.
-//  Change names / date / venue / WhatsApp numbers in this file
+//  Change names / date / muhurat / WhatsApp numbers in this file
 //  only; the rest of the site updates automatically.
 // ============================================================
 window.WEDDING_CONFIG = {
@@ -39,10 +39,7 @@ window.WEDDING_CONFIG = {
     startISO: "2027-04-01T09:00:00-04:00",
     endISO: "2027-04-01T14:00:00-04:00",
     // Date/time labels are generated per UI language in app.js from startISO.
-    venue: "Deewan Banquet",
-    venueCity: "Piscataway, New Jersey",
-    mapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Deewan+Banquet+Piscataway+NJ",
+    muhurat: "10:09", // shown as "Muhurat: 10:09 AM" (localized in app.js)
   },
   music: {
     src: "assets/music.mp3",

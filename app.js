@@ -38,7 +38,7 @@
 
   const I18N = {
     en: {
-      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View Map",
+      saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar",
       ceremony: "The Ceremony",
       ceremonyIntro: "A simple guide for guests new to a South Indian wedding, 9:00 AM–2:00 PM with breakfast and lunch included. The exact order will be confirmed with the priest.",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
@@ -49,7 +49,7 @@
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
       fallback: (num) => `Button not opening WhatsApp? Message <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> on WhatsApp or <a href="tel:${num.replace(/[^\d+]/g, "")}">call the same number</a>.`,
       meals: "Breakfast and lunch included · Indian vegetarian food",
-      timeLabel: "9:00 AM – 2:00 PM", scroll: "SCROLL",
+      muhuratLabel: "Muhurat: 10:09 AM", scroll: "SCROLL",
       tapHint: "Tap a person to open the invitation",
       docTitle: "Wedding Invitation", weddingWord: "Wedding",
       icsDesc: "Breakfast and lunch included. Indian vegetarian food.",
@@ -63,13 +63,12 @@
         ["Welcome, breakfast & Ganesh puja", "Guests arrive to a warm welcome and breakfast, and the ceremony begins with prayers to Lord Ganesha."],
         ["Garland exchange", "The bride and groom exchange flower garlands — a joyful moment, often with family cheering them on."],
         ["Kanyadanam & mangalya dharanam", "The bride's parents entrust her to the groom, and he ties the sacred mangalsutra thread — the heart of the ceremony."],
-        ["Seven pheras around the sacred fire", "Hand in hand, the couple circles the sacred fire (Agni) seven times — each round a vow of love, trust and togetherness, with Agni as witness."],
-        ["Saptapadi — seven steps", "Holding hands, the couple takes seven steps together, each step a promise for their life ahead."],
+        ["Saptapadi — seven steps", "Holding hands, the couple takes seven steps together around the sacred fire, each step a promise for their life ahead."],
         ["Blessings & lunch", "Elders bless the couple, photos with family, then an Indian vegetarian lunch for everyone before we close."],
       ],
     },
     gu: {
-      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો", viewMap: "નકશો જુઓ",
+      saveTheDate: "તારીખ યાદ રાખો", changeSide: "બાજુ બદલો", addToCalendar: "કેલેન્ડરમાં ઉમેરો",
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "દક્ષિણ ભારતીય લગ્નથી અપરિચિત મહેમાનો માટે સરળ માર્ગદર્શિકા, સવારે ૯:૦૦–બપોરે ૨:૦૦, નાસ્તો અને બપોરનું ભોજન સહિત. ચોક્કસ ક્રમ પુરોહિત સાથે નક્કી થશે.",
       rsvp: "જવાબ આપો", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
@@ -80,7 +79,7 @@
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
       fallback: (num) => `બટનથી WhatsApp ખુલતું નથી? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> પર WhatsApp કરો અથવા <a href="tel:${num.replace(/[^\d+]/g, "")}">એ જ નંબર પર કૉલ કરો</a>.`,
       meals: "નાસ્તો અને બપોરનું ભોજન સહિત · ભારતીય શાકાહારી ભોજન",
-      timeLabel: "સવારે ૯:૦૦ – બપોરે ૨:૦૦", scroll: "સ્ક્રોલ કરો",
+      muhuratLabel: "મુહૂર્ત: સવારે ૧૦:૦૯", scroll: "સ્ક્રોલ કરો",
       tapHint: "આમંત્રણ ખોલવા માટે વ્યક્તિ પર ટૅપ કરો",
       docTitle: "લગ્ન આમંત્રણ", weddingWord: "લગ્ન",
       icsDesc: "નાસ્તો અને બપોરનું ભોજન સહિત. ભારતીય શાકાહારી ભોજન.",
@@ -92,15 +91,14 @@
       fewerChildren: "ઓછા બાળકો", moreChildren: "વધુ બાળકો",
       timeline: [
         ["સ્વાગત, નાસ્તો અને ગણેશ પૂજા", "મહેમાનોનું હાર્દિક સ્વાગત અને નાસ્તો, અને વિધિની શરૂઆત ભગવાન ગણેશની પ્રાર્થનાથી થાય છે."],
-        ["વરમાળા", "કન્યા અને વર ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેનો આનંદમય ક્ષણ."],
-        ["કન્યાદાન અને માંગલ્ય ધારણમ્", "કન્યાના માતા-પિતા તેને વરને સોંપે છે, અને વર પવિત્ર મંગળસૂત્ર બાંધે છે — વિધિનું હૃદય."],
-        ["પવિત્ર અગ્નિ ફરતે સાત ફેરા", "હાથમાં હાથ લઈને દંપતી પવિત્ર અગ્નિની સાત વાર પ્રદક્ષિણા કરે છે — દરેક ફેરો પ્રેમ, વિશ્વાસ અને સાથનું વચન."],
-        ["સપ્તપદી — સાત પગલાં", "હાથ પકડીને દંપતી સાથે સાત પગલાં ભરે છે, દરેક પગલું આગળના જીવનનું વચન."],
+        ["વરમાળા", "કન્યા અને વર એકબીજાને ફૂલોની માળા પહેરાવે છે — પરિવારના ઉત્સાહ સાથેની આનંદમય ક્ષણ."],
+        ["કન્યાદાન અને માંગલ્ય ધારણ", "કન્યાના માતા-પિતા તેને વરને સોંપે છે, અને વર પવિત્ર મંગળસૂત્ર બાંધે છે — વિધિનું હૃદય."],
+        ["સપ્તપદી — સાત પગલાં", "હાથ પકડીને દંપતી પવિત્ર અગ્નિની આસપાસ સાથે સાત પગલાં ભરે છે; દરેક પગલું આગળના જીવનનું વચન છે."],
         ["આશીર્વાદ અને બપોરનું ભોજન", "વડીલો દંપતીને આશીર્વાદ આપે છે, પરિવાર સાથે ફોટા, પછી સૌ માટે ભારતીય શાકાહારી ભોજન."],
       ],
     },
     te: {
-      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి", viewMap: "మ్యాప్ చూడండి",
+      saveTheDate: "తేదీ గుర్తుంచుకోండి", changeSide: "వైపు మార్చండి", addToCalendar: "క్యాలెండర్‌లో చేర్చండి",
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "దక్షిణ భారత వివాహం గురించి తెలియని అతిథుల కోసం సరళమైన మార్గదర్శిని, ఉదయం 9:00–మధ్యాహ్నం 2:00, అల్పాహారం మరియు భోజనంతో సహా. ఖచ్చితమైన క్రమం పురోహితుడితో నిర్ధారించబడుతుంది.",
       rsvp: "స్పందించండి", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
@@ -111,7 +109,7 @@
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
       fallback: (num) => `బటన్ WhatsApp తెరవడం లేదా? <a href="https://wa.me/${num.replace(/\D/g, "")}">${num}</a> కు WhatsApp చేయండి లేదా <a href="tel:${num.replace(/[^\d+]/g, "")}">అదే నంబర్‌కు కాల్ చేయండి</a>.`,
       meals: "అల్పాహారం మరియు భోజనంతో సహా · భారతీయ శాఖాహార భోజనం",
-      timeLabel: "ఉదయం 9:00 – మధ్యాహ్నం 2:00", scroll: "స్క్రోల్ చేయండి",
+      muhuratLabel: "ముహూర్తం: ఉదయం 10:09", scroll: "స్క్రోల్ చేయండి",
       tapHint: "ఆహ్వానం తెరవడానికి వ్యక్తిని నొక్కండి",
       docTitle: "వివాహ ఆహ్వానం", weddingWord: "వివాహం",
       icsDesc: "అల్పాహారం మరియు భోజనంతో సహా. భారతీయ శాఖాహార భోజనం.",
@@ -122,12 +120,11 @@
       fewerAdults: "తక్కువ పెద్దలు", moreAdults: "ఎక్కువ పెద్దలు",
       fewerChildren: "తక్కువ పిల్లలు", moreChildren: "ఎక్కువ పిల్లలు",
       timeline: [
-        ["స్వాగతం, అల్పాహారం & గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
-        ["దండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
-        ["కన్యాదానం & మాంగల్య ధారణం", "వధువు తల్లిదండ్రులు ఆమెను వరుడికి అప్పగిస్తారు, వరుడు పవిత్ర మంగళసూత్రం కడతాడు — వేడుకకు గుండెకాయ."],
-        ["పవిత్ర అగ్ని చుట్టూ ఏడు ప్రదక్షిణలు", "చేతులు పట్టుకుని దంపతులు పవిత్ర అగ్నిని ఏడు సార్లు చుట్టూ తిరుగుతారు — ప్రతి ప్రదక్షిణ ప్రేమ, నమ్మకం, కలిసి జీవించాలనే ప్రమాణం."],
-        ["సప్తపది — ఏడు అడుగులు", "చేతులు పట్టుకుని దంపతులు కలిసి ఏడు అడుగులు వేస్తారు, ప్రతి అడుగు ముందున్న జీవితానికి వాగ్దానం."],
-        ["ఆశీర్వాదాలు & భోజనం", "పెద్దలు దంపతులను ఆశీర్వదిస్తారు, కుటుంబంతో ఫోటోలు, తర్వాత అందరికీ భారతీయ శాఖాహార భోజనం."],
+        ["స్వాగతం, అల్పాహారం మరియు గణేశ పూజ", "అతిథులకు సాదర స్వాగతం మరియు అల్పాహారం, వేడుక గణేశుని ప్రార్థనలతో ప్రారంభమవుతుంది."],
+        ["పూలదండల మార్పిడి", "వధూవరులు పూల దండలు మార్చుకుంటారు — కుటుంబం ఉత్సాహంతో కూడిన ఆనంద క్షణం."],
+        ["కన్యాదానం మరియు మాంగల్య ధారణం", "వధువు తల్లిదండ్రులు ఆమెను వరుడికి అప్పగిస్తారు, వరుడు పవిత్ర మంగళసూత్రం కడతాడు — వేడుకకు గుండెకాయ."],
+        ["సప్తపది — ఏడు అడుగులు", "చేతులు పట్టుకుని దంపతులు పవిత్ర అగ్ని చుట్టూ కలిసి ఏడు అడుగులు వేస్తారు; ప్రతి అడుగు ముందున్న జీవితానికి ఒక వాగ్దానం."],
+        ["ఆశీర్వాదాలు మరియు భోజనం", "పెద్దలు దంపతులను ఆశీర్వదిస్తారు, కుటుంబంతో ఫోటోలు, తర్వాత అందరికీ భారతీయ శాఖాహార భోజనం."],
       ],
     },
   };
@@ -142,7 +139,7 @@
   const t = () => I18N[lang];
 
   /* Language consistency: every guest-facing string follows the UI language;
-     only proper names / venue stay as-is. Gujarati uses Gujarati digits. */
+     only proper names stay as-is. Gujarati uses Gujarati digits. */
   const LOCALES = { en: "en-US", gu: "gu-IN", te: "te-IN" };
   const GU_DIGITS = "૦૧૨૩૪૫૬૭૮૯";
   const num = (v) => lang === "gu" ? String(v).replace(/\d/g, (d) => GU_DIGITS[d]) : String(v);
@@ -238,16 +235,15 @@
       `<div class="stack-amp">&amp;</div>` +
       `<div class="stack-name">${b.firstName}</div>` +
       `<p class="stack-parents">${rel(b)} ${b.parents}</p>`;
-    $("#hero-date").textContent = `${dateLabel()} · ${L.timeLabel}`;
-    $("#hero-venue").textContent = `${C.event.venue}, ${C.event.venueCity}`;
+    $("#hero-date").textContent = dateLabel();
+    $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#event-meta").textContent = L.meals;
-    $("#maps-btn").href = C.event.mapsUrl;
-    $("#rsvp-meta").textContent = `${dateLabel()} · ${C.event.venue}, ${C.event.venueCity}`;
+    $("#rsvp-meta").textContent = `${dateLabel()} · ${L.muhuratLabel}`;
     $("#closing-names").textContent = `${a.firstName} & ${b.firstName}`;
-    $("#closing-meta").textContent = `${dateLabel()} · ${C.event.venue}`;
+    $("#closing-meta").textContent = `${dateLabel()} · ${L.muhuratLabel}`;
 
     $("#timeline").innerHTML = L.timeline.map(([h, p], i) =>
-      `<li><span class="num">${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
+      `<li><span class="num">${num(i + 1)}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("");
 
     // WhatsApp RSVP (message stays in English, greeting + name order follow side)
     const acceptText =
@@ -297,7 +293,6 @@
       `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date().toISOString())}`,
       `DTSTART:${fmt(C.event.startISO)}`, `DTEND:${fmt(C.event.endISO)}`,
       `SUMMARY:${first().firstName} & ${second().firstName} ${t().weddingWord}`,
-      `LOCATION:${C.event.venue}, ${C.event.venueCity}`,
       `DESCRIPTION:${t().icsDesc}`,
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");

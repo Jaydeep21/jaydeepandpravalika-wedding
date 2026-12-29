@@ -37,7 +37,7 @@ No database or backend is needed — RSVP goes through WhatsApp links.
 | Names, parents, family names | `config.js` → `bride` / `groom` |
 | WhatsApp RSVP numbers + greetings | `config.js` → `whatsapp`, `whatsappDisplay`, `greeting` |
 | Invocations | `config.js` → `invocations` (bride), `invocationsGujarati` (groom) |
-| Date, time, venue, map link, meals line | `config.js` → `event` |
+| Date, time, muhurat, meals line | `config.js` → `event` |
 | Music file / start point (0:21) | `config.js` → `music`; file at `assets/music.mp3` |
 | Ceremony timeline + all UI text (EN / ગુજરાતી / తెలుగు) | `app.js` → `I18N` |
 | Colours, layout, animations | `styles.css` |
@@ -55,7 +55,7 @@ countdown, add-to-calendar file and WhatsApp messages all derive from it.
   and the WhatsApp RSVP number/greeting flip by chosen side. Tapping the
   characters at the screen edges switches side live.
 - **Languages:** EN / ગુજરાતી / తెలుగు switcher (inside only, English default).
-- **Ceremony:** six-step timeline over a faded parents-at-the-mandap backdrop;
+- **Ceremony:** five-step timeline over a faded parents-at-the-mandap backdrop;
   the couple grows to stand beside their parents while it is on screen.
 - **RSVP:** *Joyfully Accept* reveals Adults (1–10) and Children under 12
   (0–10) steppers, then *Send via WhatsApp* with the counts in the message.
