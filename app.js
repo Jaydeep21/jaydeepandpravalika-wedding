@@ -111,10 +111,13 @@
       for (let i = 0; i < flowerCount; i++) {
         const flower = document.createElement("span");
         flower.className = "garland-flower";
+        flower.style.animationDelay = `${i * 75}ms`;
         const kind = i === flowerCount - 1 ? "rose" : index % 2 ? "jasmine" : "marigold";
         flower.innerHTML = flowerMarkup(kind);
         strand.appendChild(flower);
       }
+      strand.addEventListener("pointerenter", () => strand.classList.add("hovered"));
+      strand.addEventListener("pointerleave", () => strand.classList.remove("hovered"));
       garlandField.appendChild(strand);
       garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 0.91 });
     });
@@ -148,10 +151,12 @@
       for (const garland of garlands) {
         const seconds = now / 1000;
         const breeze = Math.sin(seconds * 0.42 + garland.phase) * 0.32 +
-          Math.sin(seconds * 0.21 + garland.phase * 1.4) * 0.12;
+          Math.sin(seconds * 0.21 + garland.phase * 1.4) * 0.12 +
+          (garland.element.matches(":hover") ? Math.sin(seconds * 0.62 + garland.phase) * 1.6 : 0);
         garland.velocity += ((breeze - garland.angle) * 2.4 - garland.velocity * 2.6) * dt;
         garland.angle += garland.velocity * dt;
-        garland.angle = Math.max(-0.7, Math.min(0.7, garland.angle));
+        const limit = garland.element.matches(":hover") ? 2.2 : 0.7;
+        garland.angle = Math.max(-limit, Math.min(limit, garland.angle));
         garland.element.style.transform = `translateX(-50%) rotate(${garland.angle}deg)`;
       }
     }
