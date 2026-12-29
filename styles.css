@@ -22,17 +22,19 @@ img{max-width:100%;display:block}
 @keyframes fall{to{transform:translateY(112vh) rotate(560deg)}}
 
 /* ---------- front stage ---------- */
-#front{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;
+#front{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;overflow:hidden;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 60%,var(--peach));
   transition:opacity .7s ease}
 #front.leaving{opacity:0;pointer-events:none}
 :root{--garland-h:clamp(160px,26dvh,250px)}
-.garlands{position:absolute;top:0;left:0;right:0;height:var(--garland-h);overflow:hidden;
+/* swag band is --garland-h tall; long threads hang below it (overflow
+   visible, clipped by #front) in front of the backdrop, behind Ganesha */
+.garlands{position:absolute;top:0;left:0;right:0;height:var(--garland-h);overflow:visible;
   pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px rgba(180,90,40,.22))}
 .garlands img{position:absolute;top:-6px;transform-origin:50% 0;pointer-events:none}
-.garlands .strand{animation:garland-sway ease-in-out infinite alternate}
+/* threads: transform driven by JS pendulum physics (breeze + pointer push) */
+.garlands .strand{will-change:transform}
 .garlands .swag{animation:garland-sway-soft ease-in-out infinite alternate}
-@keyframes garland-sway{from{transform:rotate(-1.7deg)}to{transform:rotate(1.7deg)}}
 @keyframes garland-sway-soft{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}
 .ganesha{position:relative;z-index:2;width:66px;margin-top:calc(var(--garland-h) - 34px);
   filter:drop-shadow(0 4px 8px rgba(160,90,30,.3))}
@@ -50,15 +52,23 @@ img{max-width:100%;display:block}
 .person-name{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,6vw,40px);
   font-weight:600;color:#7a2e3a;padding:4px 0 10px;white-space:nowrap;line-height:1.15}
 
-/* genda phool idle toss (near groom's hand) */
-.genda{position:absolute;left:0;top:47%;width:26px;height:auto;z-index:2;will-change:transform;
+/* genda phool idle toss, anchored to the groom's palm.
+   .groom-figure wraps exactly the groom image box, so % coordinates scale
+   with the artwork at any viewport. In groom-relaxed.webp the right hand
+   (viewer's left) spans x 1–16%, y 50.5–58.8%; palm centre ≈ 8% / 54%.
+   Flower centre sits at 8% / 53.5% (resting on the palm, overlapping the
+   fingers) via translate(-50%,-50%), which every keyframe preserves so
+   the toss starts and ends exactly in the palm. */
+.groom-figure{position:relative;display:block;line-height:0}
+.genda{position:absolute;left:8%;top:53.5%;width:26px;height:auto;z-index:2;will-change:transform;
+  transform:translate(-50%,-50%);
   filter:drop-shadow(0 4px 6px rgba(160,80,10,.35));
   animation:toss 2s cubic-bezier(.3,.6,.4,1) infinite}
 @keyframes toss{
-  0%,100%{transform:translateY(0)}
-  18%{transform:translate(0,6px) rotate(-8deg)}   /* gather dip */
-  55%{transform:translate(7px,-56px) rotate(24deg)} /* apex, slight arc */
-  88%{transform:translate(0,0) rotate(0deg)}        /* catch */
+  0%,100%{transform:translate(-50%,-50%)}
+  18%{transform:translate(-50%,calc(-50% + 6px)) rotate(-8deg)}        /* gather dip in palm */
+  55%{transform:translate(calc(-50% + 7px),calc(-50% - 56px)) rotate(24deg)} /* apex, slight arc */
+  88%{transform:translate(-50%,-50%) rotate(0deg)}                      /* catch in palm */
 }
 
 /* ---------- inside ---------- */
@@ -186,7 +196,7 @@ img{max-width:100%;display:block}
   .person .char-img{height:min(54dvh,calc(100dvh - 268px),calc((50vw - 22px)/.40))}
   .groom-person .char-img{height:calc(min(54dvh,calc(100dvh - 268px),calc((50vw - 22px)/.40))*1.05)}
   .person-name{padding:3px 0 7px}
-  .genda{width:22px;top:46%}
+  .genda{width:22px} /* left/top % palm anchor unchanged on phone */
   #mute{right:10px;top:calc(60px + env(safe-area-inset-top));width:40px;height:40px;font-size:17px}
   /* portrait art, single image: 140% wide pushes both mothers' faces clear
      of the 58vw card column; height capped at its aspect height

@@ -5,35 +5,122 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
 
-  /* Front-stage garlands: swagged marigold + jasmine arcs across the top,
-     with strands hanging from each junction, each swaying on its own. */
+  /* Front-stage garlands: swagged arcs across the top plus long hanging
+     flower threads of varied lengths. Each thread is a pendulum driven by
+     requestAnimationFrame (transform-only): a gentle independent breeze
+     (own phase/amplitude/frequency) plus cursor/touch pushes that excite
+     only nearby strands and decay smoothly. Desktop threads hang longer;
+     phone threads stay shorter so faces and names stay clear.
+     Reduced-motion: static garlands, no rAF loop. */
   (function buildGarlands() {
     const host = $(".garlands");
     if (!host) return;
-    const strands = ["garland-strand-marigold.webp", "garland-strand-rose.webp", "garland-strand-short.webp"];
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // strand crops with their aspect ratios (width/height) for centring
+    const crops = [
+      { src: "garland-strand-marigold.webp", ar: 37 / 242 },
+      { src: "garland-strand-rose.webp", ar: 51 / 241 },
+      { src: "garland-strand-short.webp", ar: 36 / 190 },
+      { src: "garland-strand-mixed.webp", ar: 122 / 241 },
+    ];
+    let threads = [];   // {el, x, len, angle, vel, phase, amp, freq}
+    let raf = 0, lastT = 0;
+    const pointer = { x: -9999, y: -9999, vx: 0, active: false };
+
     const place = () => {
       host.innerHTML = "";
+      threads = [];
       const W = host.clientWidth || innerWidth;
-      const H = host.clientHeight || 200;
+      const H = host.clientHeight || 200;          // swag band height
+      const VH = innerHeight || 800;
       const phone = W <= 560;
       const step = phone ? Math.max(92, W / 3.4) : Math.max(120, Math.min(190, W / 7));
-      for (let x = -step / 2; x < W + step / 2; x += step) {
+
+      // swags across the top (soft CSS sway)
+      for (let x = -step / 2, i = 0; x < W + step / 2; x += step, i++) {
         const swag = document.createElement("img");
         swag.src = "assets/garland-swag.webp"; swag.alt = ""; swag.className = "swag";
-        swag.style.cssText = `left:${x}px;height:${Math.round(H * (phone ? 0.78 : 0.92))}px;width:auto;animation-duration:${4.6 + (x / step % 3) * 0.7}s;animation-delay:-${(x / step * 0.9).toFixed(2)}s`;
+        swag.style.cssText = `left:${x}px;height:${Math.round(H * (phone ? 0.78 : 0.92))}px;width:auto;animation-duration:${4.6 + (i % 3) * 0.7}s;animation-delay:-${(i * 0.9).toFixed(2)}s`;
         host.appendChild(swag);
       }
+
+      // long hanging threads: at swag junctions and between them.
+      // Length varies per thread and by position — longest near the edges,
+      // shorter toward the centre so the couple's faces stay clear.
+      const maxTip = VH * (phone ? 0.30 : 0.46);   // lowest a thread tip may reach
+      const pattern = [1.0, 0.72, 0.9, 0.62, 0.96, 0.78, 0.86, 0.68];
+      const tStep = phone ? Math.max(58, W / 6) : Math.max(86, Math.min(128, W / 11));
       let j = 0;
-      for (let x = 0; x <= W + 10; x += step, j++) {
+      for (let x = tStep * 0.35; x < W; x += tStep, j++) {
+        const crop = crops[j % 3 === 2 && j % 6 !== 2 ? 3 : j % 3]; // mixed cluster occasionally
+        const edge = Math.abs(x / W - 0.5) * 2;                    // 0 centre → 1 edge
+        const len = Math.round(Math.min(maxTip, H * 1.55) * pattern[j % pattern.length] * (0.72 + 0.38 * edge));
+        const w = Math.round(len * crop.ar);
         const s = document.createElement("img");
-        s.src = "assets/" + strands[j % strands.length]; s.alt = ""; s.className = "strand";
-        const hgt = Math.round(H * [0.98, 0.8, 0.64, 0.88][j % 4]);
-        s.style.cssText = `left:${x - 16}px;height:${hgt}px;width:auto;animation-duration:${3.4 + (j % 4) * 0.55}s;animation-delay:-${(j * 0.63).toFixed(2)}s`;
+        s.src = "assets/" + crop.src; s.alt = ""; s.className = "strand";
+        s.style.cssText = `left:${Math.round(x - w / 2)}px;height:${len}px;width:${w}px`;
         host.appendChild(s);
+        threads.push({
+          el: s, x, len,
+          angle: 0, vel: 0,
+          phase: j * 1.37,                          // independent breeze phase
+          amp: 0.022 + (j % 4) * 0.007,             // breeze amplitude (rad)
+          freq: 0.55 + (j % 5) * 0.09,              // breeze frequency (rad/s)
+        });
       }
     };
-    place();
-    let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(place, 200); });
+
+    // pendulum step: gravity restoring toward the moving breeze angle,
+    // light damping so pushes swing and decay naturally
+    const stepPhysics = (t, dt) => {
+      for (const th of threads) {
+        const breeze = th.amp * Math.sin(t * th.freq + th.phase)
+                     + th.amp * 0.45 * Math.sin(t * th.freq * 2.3 + th.phase * 1.7);
+        const lenM = Math.max(0.35, th.len / 380);  // effective pendulum length (m)
+        const acc = -(9.8 / lenM) * Math.sin(th.angle - breeze) - 0.55 * th.vel;
+        th.vel += acc * dt;
+        th.angle += th.vel * dt;
+        th.el.style.transform = `rotate(${th.angle.toFixed(4)}rad)`;
+      }
+    };
+
+    const loop = (now) => {
+      const front = $("#front");
+      if (!front || front.style.display === "none") { raf = 0; return; }
+      const dt = Math.min(0.033, Math.max(0.001, (now - lastT) / 1000 || 0.016));
+      lastT = now;
+      stepPhysics(now / 1000, dt);
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => { if (!reducedMotion && !raf) { lastT = performance.now(); raf = requestAnimationFrame(loop); } };
+
+    // cursor / touch drag pushes nearby threads: impulse ∝ pointer speed
+    // and proximity to the thread's hanging line, directed away from it
+    const onPointer = (e) => {
+      const front = $("#front");
+      if (!front || front.style.display === "none" || reducedMotion) return;
+      const nx = e.clientX, ny = e.clientY;
+      const vx = pointer.active ? nx - pointer.x : 0;
+      pointer.x = nx; pointer.y = ny; pointer.active = true;
+      if (!vx) return;
+      for (const th of threads) {
+        if (ny > th.len + 40) continue;                       // below the tip
+        const tipX = th.x + Math.sin(th.angle) * th.len;
+        const along = Math.min(1, Math.max(0, ny / th.len));  // 0 anchor → 1 tip
+        const lineX = th.x + (tipX - th.x) * along;
+        const dist = Math.abs(nx - lineX);
+        if (dist < 72) {
+          const falloff = 1 - dist / 72;
+          th.vel += (vx * 0.0045 * falloff * (0.35 + 0.65 * along));
+        }
+      }
+    };
+    addEventListener("pointermove", onPointer, { passive: true });
+    addEventListener("pointerdown", (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+    addEventListener("pointerup", () => { pointer.active = false; }, { passive: true });
+
+    place(); start();
+    let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { place(); start(); }, 200); });
   })();
 
   const I18N = {
@@ -312,8 +399,11 @@
     if (animate && !reduced) {
       // groom pose sequence: holding -> windup -> release/follow, flower flies to bride
       const groomImg = $("#front-groom-img"), brideImgEl = $("#front-bride-img"), genda = $("#genda");
+      // holding/windup artwork already has the flower baked into the hand,
+      // so hide the overlay flower immediately to avoid a double flower
+      genda.style.visibility = "hidden";
       groomImg.src = "assets/groom-holding.webp";
-      setTimeout(() => { groomImg.src = "assets/groom-windup.webp"; genda.style.visibility = "hidden"; }, 260);
+      setTimeout(() => { groomImg.src = "assets/groom-windup.webp"; }, 260);
       setTimeout(() => {
         groomImg.src = "assets/groom-release.webp";
         const brideImg = brideImgEl.getBoundingClientRect();
@@ -321,9 +411,13 @@
         genda.style.visibility = "visible"; genda.style.animation = "none";
         genda.style.left = "auto"; genda.style.top = "auto";
         genda.style.position = "fixed"; genda.style.zIndex = "46";
-        const sx = from.left + from.width * 0.92, sy = from.top + from.height * 0.24;
+        // release artwork's baked flower centre is at 92% / 14.5% of the
+        // image, just past the extended palm; start the flying flower
+        // centred exactly there (left/top are its top-left corner)
+        const gw = genda.offsetWidth, gh = genda.offsetHeight;
+        const sx = from.left + from.width * 0.92 - gw / 2, sy = from.top + from.height * 0.145 - gh / 2;
         genda.style.left = sx + "px"; genda.style.top = sy + "px";
-        const tx = brideImg.left + brideImg.width * 0.72, ty = brideImg.top + brideImg.height * 0.3;
+        const tx = brideImg.left + brideImg.width * 0.72 - gw / 2, ty = brideImg.top + brideImg.height * 0.3 - gh / 2;
         const anim = genda.animate([
           { transform: "translate(0,0) rotate(0deg)" },
           { transform: `translate(${(tx - sx) / 2}px,${ty - sy - 130}px) rotate(300deg)`, offset: 0.55 },
@@ -332,7 +426,7 @@
         setTimeout(() => { groomImg.src = "assets/groom-follow.webp"; }, 220);
         anim.onfinish = () => {
           brideImgEl.src = "assets/bride-reaction.webp";
-          burst(tx, ty); setTimeout(show, 420);
+          burst(tx + gw / 2, ty + gh / 2); setTimeout(show, 420);
         };
       }, 560);
     } else show();
