@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Gujarati:wght@500;600&family=Noto+Serif+Telugu:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261229-strands-shower-pieces">
+<link rel="stylesheet" href="styles.css?v=20261229-couple-combined">
 </head>
 <body>
 
@@ -25,16 +25,15 @@
   <img class="ganesha" src="assets/ganesha.webp" alt="Lord Ganesha">
   <p class="tap-hint">Tap a person to open the invitation</p>
   <div class="front-couple">
-    <button class="person bride-person" data-side="bride" aria-label="Pravalika's side">
-      <img class="char-img" id="front-bride-img" src="assets/bride-stand.webp" alt="Pravalika">
-      <span class="person-name" id="front-bride-name">Pravalika</span>
-    </button>
-    <button class="person groom-person" data-side="groom" aria-label="Jaydeep's side">
-      <span class="groom-figure">
-        <img class="char-img" id="front-groom-img" src="assets/groom-holding.webp" alt="Jaydeep">
-      </span>
-      <span class="person-name" id="front-groom-name">Jaydeep</span>
-    </button>
+    <div class="couple-wrap">
+      <img class="couple-combined" id="front-couple-img" src="assets/couple-combined.webp" alt="Pravalika and Jaydeep">
+      <div class="couple-names" aria-hidden="true">
+        <span class="person-name" id="front-bride-name">Pravalika</span>
+        <span class="person-name" id="front-groom-name">Jaydeep</span>
+      </div>
+      <button class="person bride-person" data-side="bride" aria-label="Pravalika's side"></button>
+      <button class="person groom-person" data-side="groom" aria-label="Jaydeep's side"></button>
+    </div>
   </div>
 </section>
 
@@ -125,7 +124,7 @@
 <button id="mute" hidden aria-label="Toggle music">♪</button>
 <audio id="music" preload="auto" src="assets/music.mp3"></audio>
 
-<script src="config.js?v=20261229-strands-shower-pieces"></script>
-<script src="app.js?v=20261229-strands-shower-pieces"></script>
+<script src="config.js?v=20261229-couple-combined"></script>
+<script src="app.js?v=20261229-couple-combined"></script>
 </body>
 </html>

@@ -223,8 +223,7 @@
 
   $("#front-bride-name").textContent = nm(C.bride, "firstName");
   $("#front-groom-name").textContent = nm(C.groom, "firstName");
-  $("#front-bride-img").alt = nm(C.bride, "firstName");
-  $("#front-groom-img").alt = nm(C.groom, "firstName");
+  $("#front-couple-img").alt = `${nm(C.bride, "firstName")} & ${nm(C.groom, "firstName")}`;
   // front stage follows a previously chosen language too
   $(".tap-hint").textContent = t().tapHint;
   $(".ganesha").alt = t().ganeshaAlt;
@@ -292,8 +291,7 @@
     if (metaDesc) metaDesc.content = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
     $("#front-bride-name").textContent = nm(C.bride, "firstName");
     $("#front-groom-name").textContent = nm(C.groom, "firstName");
-    $("#front-bride-img").alt = nm(C.bride, "firstName");
-    $("#front-groom-img").alt = nm(C.groom, "firstName");
+    $("#front-couple-img").alt = `${nm(C.bride, "firstName")} & ${nm(C.groom, "firstName")}`;
     $(".ganesha").alt = L.ganeshaAlt;
     $(".hero-photo img").alt = L.coupleAlt;
     $(".feet").alt = L.feetAlt;
