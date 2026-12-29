@@ -32,8 +32,8 @@ window.WEDDING_CONFIG = {
     family: "Dharamsey",
     names: {
       en: { firstName: "Jaydeep", parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey", family: "Dharamsey" },
-      gu: { firstName: "જયદીપ", parents: "જિનાલી પ્રિતેશ ધરમસે & પ્રિતેશ ભાલચંદ્ર ધરમસે", family: "ધરમસે" },
-      te: { firstName: "జయదీప్", parents: "జినాలి ప్రితేష్ ధరంసే & ప్రితేష్ భాలచంద్ర ధరంసే", family: "ధరంసే" },
+      gu: { firstName: "જયદીપ", parents: "જિનાલી પ્રિતેશ ધરમશી & પ્રિતેશ ભાલચંદ્ર ધરમશી", family: "ધરમશી" },
+      te: { firstName: "జయదీప్", parents: "జినాలి ప్రితేష్ ధరంషి & ప్రితేష్ భాలచంద్ర ధరంషి", family: "ధరంషి" },
     },
     whatsapp: "12267244179",
     whatsappDisplay: "+1 226-724-4179",
