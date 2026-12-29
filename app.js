@@ -22,10 +22,26 @@
       { src: "assets/jasmine-thread.webp", cls: "jasmine-side side-right", amp: 1.5, freq: 0.8, phase: 0.4, push: 1.2 },
     ];
     const layers = defs.map((d) => {
-      const img = document.createElement("img");
-      img.src = d.src; img.alt = ""; img.draggable = false; img.className = d.cls;
-      host.appendChild(img);
-      return { ...d, el: img, angle: 0, vel: 0 };
+      let el;
+      if (d.cls.startsWith("flower-layer")) {
+        // Full-bleed mirrored tiling: centre tile + scaleX(-1) side tiles
+        // so the artwork covers 100vw edge-to-edge at any width (incl.
+        // 1920px desktop) with seamless mirrored joins and no empty gaps.
+        el = document.createElement("div");
+        el.className = d.cls;
+        [-1, 1, -1].forEach((flip) => {
+          const tile = document.createElement("img");
+          tile.src = d.src; tile.alt = ""; tile.draggable = false;
+          tile.className = "flower-tile";
+          if (flip < 0) tile.style.transform = "scaleX(-1)";
+          el.appendChild(tile);
+        });
+      } else {
+        el = document.createElement("img");
+        el.src = d.src; el.alt = ""; el.draggable = false; el.className = d.cls;
+      }
+      host.appendChild(el);
+      return { ...d, el, angle: 0, vel: 0 };
     });
     let raf = 0, lastT = 0, px = null;
     const loop = (now) => {
@@ -57,17 +73,13 @@
     start();
   })();
 
-  ["bride-blink","bride-reaction","bride-run","groom-holding","groom-windup","groom-release","groom-follow","groom-run"].forEach((n)=>{const i=new Image();i.src=`assets/${n}.webp`;});
-  setInterval(()=>{const b=$("#front-bride-img"),f=$("#front");if(!b||!f||f.style.display==="none"||enteringFlag()||!/(bride-stand|bride-blink)/.test(b.src))return;b.src="assets/bride-blink.webp";setTimeout(()=>{if(!enteringFlag()&&/bride-blink/.test(b.src))b.src="assets/bride-stand.webp";},180);},3400);
-  function enteringFlag(){return document.querySelector("#front.leaving")!==null;}
   const I18N = {
     en: {
       saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View on Maps",
       ceremony: "The Ceremony",
       ceremonyIntro: "9:00 AM–2:00 PM · Breakfast & lunch included",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
-      adults: "Adults attending", children: "Children attending (under 12 years)",
-      sendWhatsApp: "Send via WhatsApp", cantWait: "We can’t wait to celebrate with you",
+      adults: "Adults attending", children: "Children attending (under 12 years)", cantWait: "We can’t wait to celebrate with you",
       welcome: (f) => `The ${f} family warmly welcomes you`,
       sonOf: "S/o", daughterOf: "D/o", team: (n) => `Team ${n}`,
       days: "Days", hours: "Hours", mins: "Mins", secs: "Secs",
@@ -94,8 +106,7 @@
       ceremony: "લગ્ન વિધિ",
       ceremonyIntro: "સવારે ૯:૦૦–બપોરે ૨:૦૦ · નાસ્તો અને બપોરનું ભોજન સહિત",
       rsvp: "જવાબ આપો", joyfullyAccept: "આનંદથી સ્વીકારું છું", regretfullyDecline: "દિલગીરી સાથે અસ્વીકાર",
-      adults: "હાજર રહેનાર પુખ્ત વયના", children: "હાજર રહેનાર બાળકો (૧૨ વર્ષથી નાના)",
-      sendWhatsApp: "WhatsApp પર મોકલો", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
+      adults: "હાજર રહેનાર પુખ્ત વયના", children: "હાજર રહેનાર બાળકો (૧૨ વર્ષથી નાના)", cantWait: "તમારી સાથે ઉજવણી કરવા અમે આતુર છીએ",
       welcome: (f) => `${f} પરિવાર તમારું હાર્દિક સ્વાગત કરે છે`,
       sonOf: "પુત્ર", daughterOf: "પુત્રી", team: (n) => `ટીમ ${n}`,
       days: "દિવસ", hours: "કલાક", mins: "મિનિટ", secs: "સેકન્ડ",
@@ -122,8 +133,7 @@
       ceremony: "వివాహ వేడుక",
       ceremonyIntro: "ఉదయం 9:00–మధ్యాహ్నం 2:00 · అల్పాహారం మరియు భోజనం సహా",
       rsvp: "స్పందించండి", joyfullyAccept: "సంతోషంగా అంగీకరిస్తున్నాను", regretfullyDecline: "క్షమించండి, రాలేను",
-      adults: "హాజరయ్యే పెద్దలు", children: "హాజరయ్యే పిల్లలు (12 ఏళ్ల లోపు)",
-      sendWhatsApp: "WhatsApp ద్వారా పంపండి", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
+      adults: "హాజరయ్యే పెద్దలు", children: "హాజరయ్యే పిల్లలు (12 ఏళ్ల లోపు)", cantWait: "మీతో కలిసి జరుపుకోవాలని ఎదురుచూస్తున్నాము",
       welcome: (f) => `${f} కుటుంబం మిమ్మల్ని సాదరంగా ఆహ్వానిస్తోంది`,
       sonOf: "కుమారుడు", daughterOf: "కుమార్తె", team: (n) => `టీమ్ ${n}`,
       days: "రోజులు", hours: "గంటలు", mins: "నిమిషాలు", secs: "సెకన్లు",
@@ -351,54 +361,44 @@
       observeReveals();
     };
     if (animate && !reduced) {
+      // No throw animation: static characters, full-screen flower shower
+      // (~1.2s), music starts, then move inside.
       setTimeout(show, 2600); // safety: never trap guests on front stage
-      // groom pose sequence: holding -> windup -> release/follow, flower flies to bride
-      const groomImg = $("#front-groom-img"), brideImgEl = $("#front-bride-img"), genda = $("#genda");
-      // holding/windup artwork already has the flower baked into the hand,
-      // so hide the overlay flower immediately to avoid a double flower
-      genda.style.visibility = "hidden";
-      groomImg.src = "assets/groom-holding.webp";
-      setTimeout(() => { groomImg.src = "assets/groom-windup.webp"; }, 260);
-      setTimeout(() => {
-        groomImg.src = "assets/groom-release.webp";
-        const brideImg = brideImgEl.getBoundingClientRect();
-        const from = groomImg.getBoundingClientRect();
-        genda.style.visibility = "visible"; genda.style.animation = "none";
-        genda.style.left = "auto"; genda.style.top = "auto";
-        genda.style.position = "fixed"; genda.style.zIndex = "46";
-        // groom faces LEFT toward bride; release artwork's baked flower
-        // is at ~6% / 14% of the image, just past his extended leftward
-        // palm; start the flying flower centred exactly there
-        const gw = genda.offsetWidth, gh = genda.offsetHeight;
-        const sx = from.left + from.width * 0.06 - gw / 2, sy = from.top + from.height * 0.14 - gh / 2;
-        genda.style.left = sx + "px"; genda.style.top = sy + "px";
-        const tx = brideImg.left + brideImg.width * 0.78 - gw / 2, ty = brideImg.top + brideImg.height * 0.3 - gh / 2;
-        const anim = genda.animate([
-          { transform: "translate(0,0) rotate(0deg)" },
-          { transform: `translate(${(tx - sx) / 2}px,${ty - sy - 130}px) rotate(-300deg)`, offset: 0.55 },
-          { transform: `translate(${tx - sx}px,${ty - sy}px) rotate(-560deg)` },
-        ], { duration: 800, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" });
-        setTimeout(() => { groomImg.src = "assets/groom-follow.webp"; }, 220);
-        anim.onfinish = () => {
-          brideImgEl.src = "assets/bride-reaction.webp";
-          burst(tx + gw / 2, ty + gh / 2); setTimeout(show, 420);
-        };
-      }, 560);
+      flowerShower();
+      setTimeout(show, 1250);
     } else show();
     if (animate) startMusic();
   }
-  function burst(x, y) {
-    for (let i = 0; i < 26; i++) {
-      const p = document.createElement("span");
-      p.className = "petal";
-      p.style.cssText = `left:${x}px;top:${y}px;position:fixed;animation:none;z-index:45`;
-      document.body.appendChild(p);
-      const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 130;
+  function flowerShower() {
+    // Full-screen shower of marigolds + petals falling for ~1.2s.
+    const box = document.createElement("div");
+    box.className = "flower-shower";
+    box.setAttribute("aria-hidden", "true");
+    document.body.appendChild(box);
+    const colors = ["#f4a9a0", "#ffd9c9", "#f7c8d0", "#f2b879", "#e8862e"];
+    for (let i = 0; i < 80; i++) {
+      const marigold = i % 3 === 0;
+      const p = document.createElement(marigold ? "img" : "span");
+      if (marigold) { p.src = "assets/genda-flower.webp"; p.alt = ""; }
+      p.className = marigold ? "shower-flower" : "shower-petal";
+      const size = marigold ? 20 + Math.random() * 26 : 10 + Math.random() * 14;
+      p.style.left = Math.random() * 100 + "%";
+      p.style.width = size + "px";
+      if (!marigold) {
+        p.style.height = size + "px";
+        p.style.background = `radial-gradient(circle at 30% 30%, #fff3e8, ${colors[i % colors.length]})`;
+      }
+      box.appendChild(p);
+      const drift = (Math.random() - 0.5) * 180;
+      const spin = (Math.random() - 0.5) * 720;
       p.animate([
-        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-        { transform: `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist + 70}px) rotate(420deg)`, opacity: 0 },
-      ], { duration: 950, easing: "ease-out" }).onfinish = () => p.remove();
+        { transform: "translate(0,-8vh) rotate(0deg)", opacity: 1 },
+        { transform: `translate(${drift * 0.5}px,55vh) rotate(${spin * 0.6}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(${drift}px,112vh) rotate(${spin}deg)`, opacity: 0.9 },
+      ], { duration: 950 + Math.random() * 450, delay: Math.random() * 250,
+           easing: "cubic-bezier(.25,.5,.45,1)", fill: "both" });
     }
+    setTimeout(() => box.remove(), 1750);
   }
   // delegated: full figure + name hit area, immune to child img/span targets
   $(".front-couple").addEventListener("click", (e) => {
