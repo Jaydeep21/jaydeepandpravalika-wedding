@@ -125,6 +125,7 @@
       strand.className = "garland mini-garland";
       const left = 3 + (index * 2 + 1) * mainGap;
       strand.style.left = `${left}%`;
+      strand.style.transform = "translateX(-50%)";
       const lengthVh = 18 + (index * 7 % 13);
       strand.style.setProperty("--length", `${lengthVh}vh`);
       const flowerCount = Math.max(7, Math.round(lengthVh * innerHeight / 3200));
@@ -135,7 +136,6 @@
         strand.appendChild(flower);
       }
       garlandField.appendChild(strand);
-      garlands.push({ element: strand, angle: 0, velocity: 0, anchorX: left / 100 * innerWidth, phase: index * 1.13 });
     }
     const bloomCount = width < 560 ? 7 : width < 900 ? 14 : width < 1500 ? 24 : 36;
     const bloomKinds = ["softRose", "softJasmine"];
