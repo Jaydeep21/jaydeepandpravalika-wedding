@@ -119,7 +119,7 @@
     en: {
       saveTheDate: "Save the Date", changeSide: "Change side", addToCalendar: "Add to Calendar", viewMap: "View on Maps",
       ceremony: "The Ceremony",
-      ceremonyIntro: "9:00 AM–2:00 PM · Breakfast & lunch included",
+      ceremonyIntro: "9:00 AM–2:00 PM · Breakfast & Lunch included",
       rsvp: "RSVP", joyfullyAccept: "Joyfully Accept", regretfullyDecline: "Regretfully Decline",
       adults: "Adults attending", children: "Children attending (under 12 years)", cantWait: "“We can’t wait to celebrate with you!”",
       welcome: (f) => `The ${f} family warmly welcomes you`,
@@ -136,11 +136,11 @@
       fewerAdults: "Fewer adults", moreAdults: "More adults",
       fewerChildren: "Fewer children", moreChildren: "More children",
       timeline: [
-        "Welcome, breakfast & Ganesh puja",
+        "Welcome, Breakfast & Ganesh puja",
         "Garland exchange",
-        "Kanyadanam & mangalya dharanam",
-        "Saptapadi — seven steps",
-        "Blessings & lunch",
+        "Kanyadan and Tying the Sacred Thread",
+        "Saat Phere",
+        "Blessings & Lunch",
       ],
     },
     gu: {
@@ -165,8 +165,8 @@
       timeline: [
         "સ્વાગત, નાસ્તો અને ગણેશ પૂજા",
         "વરમાળા",
-        "કન્યાદાન અને માંગલ્ય ધારણ",
-        "સપ્તપદી — સાત પગલાં",
+        "કન્યાદાન અને પવિત્ર દોરો બાંધવો",
+        "સાત ફેરા",
         "આશીર્વાદ અને બપોરનું ભોજન",
       ],
     },
@@ -192,8 +192,8 @@
       timeline: [
         "స్వాగతం, అల్పాహారం మరియు గణేశ పూజ",
         "పూలదండల మార్పిడి",
-        "కన్యాదానం మరియు మాంగల్య ధారణం",
-        "సప్తపది — ఏడు అడుగులు",
+        "కన్యాదానం మరియు పవిత్ర దారం కట్టడం",
+        "సాత్ ఫేరే",
         "ఆశీర్వాదాలు మరియు భోజనం",
       ],
     },
