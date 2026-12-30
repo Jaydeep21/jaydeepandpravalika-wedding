@@ -259,10 +259,10 @@
   /* ---------- music (starts at 0:21, loops back to 0:21) ---------- */
   const audio = $("#music"), muteBtn = $("#mute");
   audio.src = C.music.src;
-  // Button is always visible (front + inside). It used to stay `hidden`
-  // until startMusic(), so an in-session return (enter(side, false),
-  // no autoplay) left the inside with no audio button at all.
-  muteBtn.hidden = false;
+  // Hidden on the front landing (music has not started there); shown
+  // only once inside — see show() in enter(), which also covers an
+  // in-session return (enter(side, false), no autoplay).
+  muteBtn.hidden = true;
   // Red = actually playing unmuted; ivory/strikethrough otherwise
   // (initial load/refresh, paused, or muted).
   function syncMuteBtn() {
@@ -277,12 +277,11 @@
     const begin = () => { try { audio.currentTime = C.music.startAtSeconds; } catch (e) {} audio.play().catch(() => {}); };
     if (audio.readyState >= 1) begin();
     else audio.addEventListener("loadedmetadata", begin, { once: true });
-    muteBtn.hidden = false;
   }
   audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().catch(() => {}); });
   muteBtn.addEventListener("click", () => {
     if (audio.paused) {
-      // Not started yet (front stage, refresh, in-session return):
+      // Not started yet (refresh / in-session return, music paused):
       // tap = play; button turns red on the actual `play` event.
       audio.muted = false;
       startMusic();
@@ -417,7 +416,6 @@
   let entering = false;
   function enter(chosen, animate) {
     if (entering) return; entering = true;
-    muteBtn.hidden = false; // never vanish inside, animated entry or not
     side = chosen;
     sessionStorage.setItem("side", side);
     render(); buildCalendar(); tickCountdown();
@@ -426,6 +424,7 @@
     const show = () => {
       if (shown) return; shown = true;
       inside.hidden = false;
+      muteBtn.hidden = false; // audio button appears only inside
       front.classList.add("leaving");
       setTimeout(() => { front.style.display = "none"; }, 750);
       observeReveals();
