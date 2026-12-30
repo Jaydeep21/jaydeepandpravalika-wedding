@@ -12,8 +12,8 @@ window.WEDDING_CONFIG = {
     // Name translations follow the selected UI language (WhatsApp stays English).
     names: {
       en: { firstName: "Pravalika", parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal", family: "Domal" },
-      gu: { firstName: "પ્રવલિકા", parents: "વનિતા ઉદયકુમાર ડોમલ & ઉદયકુમાર વિજયકુમાર ડોમલ", family: "ડોમલ" },
-      te: { firstName: "ప్రవాళిక", parents: "వనితా ఉదయ్‌కుమార్ డోమల్ & ఉదయ్‌కుమార్ విజయ్‌కుమార్ డోమల్", family: "డోమల్" },
+      gu: { firstName: "પ્રવલિકા", prefix: "ચિ. સૌ. કાં.", parents: "વનિતા ઉદયકુમાર ડોમલ & ઉદયકુમાર વિજયકુમાર ડોમલ", family: "ડોમલ" },
+      te: { firstName: "ప్రవాళిక", prefix: "చి. సౌ. కా.", parents: "వనితా ఉదయ్‌కుమార్ డోమల్ & ఉదయ్‌కుమార్ విజయ్‌కుమార్ డోమల్", family: "డోమల్" },
     },
     whatsapp: "19729793778",          // country code + number, digits only
     whatsappDisplay: "+1 972-979-3778",
@@ -32,8 +32,8 @@ window.WEDDING_CONFIG = {
     family: "Dharamsey",
     names: {
       en: { firstName: "Jaydeep", parents: "Jinali Pritesh Dharamsey & Pritesh Bhalchandra Dharamsey", family: "Dharamsey" },
-      gu: { firstName: "જયદીપ", parents: "જિનાલી પ્રિતેશ ધરમશી & પ્રિતેશ ભાલચંદ્ર ધરમશી", family: "ધરમશી" },
-      te: { firstName: "జయదీప్", parents: "జినాలి ప్రితేష్ ధరంషి & ప్రితేష్ భాలచంద్ర ధరంషి", family: "ధరంషి" },
+      gu: { firstName: "જયદીપ", prefix: "ચિ.", parents: "જિનાલી પ્રિતેશ ધરમશી & પ્રિતેશ ભાલચંદ્ર ધરમશી", family: "ધરમશી" },
+      te: { firstName: "జయదీప్", prefix: "చి.", parents: "జినాలి ప్రితేష్ ధరంషి & ప్రితేష్ భాలచంద్ర ధరంషి", family: "ధరంషి" },
     },
     whatsapp: "12267244179",
     whatsappDisplay: "+1 226-724-4179",

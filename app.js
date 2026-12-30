@@ -210,6 +210,13 @@
   // Proper names render in the selected UI language everywhere on site;
   // only the WhatsApp message text keeps the English names.
   const nm = (person, field) => (person.names && person.names[lang] && person.names[lang][field]) || person[field];
+  // Regional honorific prefix (GU/TE only; English has none in config),
+  // rendered small (~40% of the name size, baseline-aligned via CSS).
+  // Used in the names stack and the closing signature only.
+  const prefixedName = (person) => {
+    const prefix = person.names && person.names[lang] && person.names[lang].prefix;
+    return (prefix ? `<span class="name-prefix">${prefix}</span> ` : "") + nm(person, "firstName");
+  };
 
   /* Language consistency: every guest-facing string follows the UI language;
      proper names are translated too (see nm()). Gujarati uses Gujarati digits. */
@@ -336,16 +343,16 @@
     $("#welcome").textContent = L.welcome(nm(a, "family"));
     const rel = (p) => (p === C.bride ? L.daughterOf : L.sonOf);
     $("#names-stack").innerHTML =
-      `<div class="stack-name">${nm(a, "firstName")}</div>` +
+      `<div class="stack-name">${prefixedName(a)}</div>` +
       `<p class="stack-parents">${rel(a)} ${nm(a, "parents")}</p>` +
       `<div class="stack-amp">&amp;</div>` +
-      `<div class="stack-name">${nm(b, "firstName")}</div>` +
+      `<div class="stack-name">${prefixedName(b)}</div>` +
       `<p class="stack-parents">${rel(b)} ${nm(b, "parents")}</p>`;
     $("#hero-date").textContent = dateLabel();
     $("#hero-muhurat").textContent = L.muhuratLabel;
     $("#rsvp-meta").textContent = `${dateLabel()} · ${L.timeRangeLabel}`;
     $("#rsvp-venue").textContent = C.event.venueAddress; // address stays Latin in every language
-    $("#closing-names").textContent = `— ${nm(a, "firstName")} & ${nm(b, "firstName")}`;
+    $("#closing-names").innerHTML = `— ${prefixedName(a)} &amp; ${prefixedName(b)}`;
 
     $("#timeline").innerHTML = L.timeline.map((h, i) =>
       `<li><span class="num">${num(i + 1)}</span><h3>${h}</h3></li>`).join("");
