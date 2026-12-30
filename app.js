@@ -231,8 +231,8 @@
   }
   const dateLabel = () => { const p = dateParts(); return `${p.weekday}, ${num(p.day)} ${p.month} ${num(p.year)}`; };
 
-  $("#front-bride-name").textContent = "Domal's";
-  $("#front-groom-name").textContent = "Dharamsey's";
+  $("#front-bride-name").textContent = "Domal 's";
+  $("#front-groom-name").textContent = "Dharamsey 's";
   $("#front-bride-img").alt = nm(C.bride, "firstName");
   $("#front-groom-img").alt = nm(C.groom, "firstName");
   // front stage follows a previously chosen language too
@@ -321,8 +321,8 @@
     document.title = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.content = `${nm(C.groom, "firstName")} & ${nm(C.bride, "firstName")} — ${L.docTitle}`;
-    $("#front-bride-name").textContent = "Domal's";
-    $("#front-groom-name").textContent = "Dharamsey's";
+    $("#front-bride-name").textContent = "Domal 's";
+    $("#front-groom-name").textContent = "Dharamsey 's";
     $("#front-bride-img").alt = nm(C.bride, "firstName");
     $("#front-groom-img").alt = nm(C.groom, "firstName");
     $(".ganesha").alt = L.ganeshaAlt;

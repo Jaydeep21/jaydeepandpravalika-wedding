@@ -197,7 +197,7 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
-  background:url('assets/parents-mandap-desktop.webp?v=20261230-team-names3') 50% 0%/cover no-repeat;
+  background:url('assets/parents-mandap-desktop.webp?v=20261230-team-names4') 50% 0%/cover no-repeat;
   opacity:1}
 /* photo must never wait on the scroll-reveal observer */
 #ceremony.reveal{opacity:1;transform:none}
@@ -290,7 +290,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      Parents are already in the backdrop corners, so the mothers
      overlay is off on phones — its feathered mask was fading cards
      4/5 on the right. */
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names3');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names4');
     background-size:100% auto;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(272px,52vw);margin:0 auto}
@@ -338,7 +338,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      fills the sides. Mothers overlay off (parents already in the art
      corners) so its mask cannot fade cards 3-5. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names3');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names4');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(360px,48vw)}
@@ -347,7 +347,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   /* iPad Pro 13 portrait (1032x1376): portrait art contain bottom,
      parents uncropped, ivory sides; overlay off. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names3');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-team-names4');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
 }
