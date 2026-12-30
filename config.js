@@ -41,7 +41,7 @@ window.WEDDING_CONFIG = {
     // Shown very small below the hero photo, in the UI language; wraps at "|" on narrow screens.
     invocations: {
       en: "Shree Parshwanathay Namah | Shree Anantnathay Namah | Shree Ambe Matay Namah | Shree Ganeshay Namah",
-      gu: "શ્રી પાર્શ્વનાથાય નમઃ | શ્રી અનંતનાથાય નમઃ | શ્રી અંબે મતાય નમઃ | શ્રીગણેશાય નમઃ",
+      gu: "શ્રી પાર્શ્વનાથાય નમઃ | શ્રી અનંતનાથાય નમઃ | શ્રી અંબે માતાય નમઃ | શ્રીગણેશાય નમઃ",
       te: "శ్రీ పార్శ్వనాథయ నమః | శ్రీ అనంతనాథయ నమః | శ్రీ అంబే మాతయ నమః | శ్రీ గణేశయ నమః",
     },
   },
