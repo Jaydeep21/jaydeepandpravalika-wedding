@@ -194,7 +194,7 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
-  background:url('assets/parents-mandap-desktop.webp?v=20261230-ceremony-centred') 50% 0%/cover no-repeat;
+  background:url('assets/parents-mandap-desktop.webp?v=20261230-ceremony-lower') 50% 0%/cover no-repeat;
   opacity:1}
 /* photo must never wait on the scroll-reveal observer */
 #ceremony.reveal{opacity:1;transform:none}
@@ -278,25 +278,25 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      viewport: on tall phones (412x922) the old 100dvh section left a
      band of ivory above the bottom-anchored art, stranding the heading
      outside the arch. Now the section IS the image area, so heading +
-     cards sit inside the arch (compact phone sizing, 48px top, so
+     cards sit inside the arch (compact phone sizing, 84px top (+36 lower, gaps/padding tightened to compensate), so
      heading+cards stay shorter than the art and never grow the section). */
   #ceremony{min-height:min(100svh,177.778vw);min-height:min(100dvh,177.778vw);
-    padding:48px 8px 12px;align-items:flex-start}
+    padding:84px 8px 12px;align-items:flex-start}
   /* narrow/tall phones (Galaxy Z Fold ~344px): full art width visible
      (no cover side-crop cutting the fathers), anchored to the bottom.
      Parents are already in the backdrop corners, so the mothers
      overlay is off on phones — its feathered mask was fading cards
      4/5 on the right. */
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-centred');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-lower');
     background-size:100% auto;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(272px,52vw);margin:0 auto}
   .ceremony-inner h2{font-size:clamp(26px,7vw,32px);line-height:1.15;padding:.02em .1em}
   html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clamp(22px,6vw,28px);line-height:1.3}
-  .ceremony-head{padding:6px 8px 5px;margin-bottom:6px;border-radius:14px}
+  .ceremony-head{padding:4px 8px 3px;margin-bottom:3px;border-radius:14px}
   .ceremony-intro{font-size:13.5px;line-height:1.3;margin:2px 0 0}
-  #timeline{gap:5px}
-  #timeline li{padding:5px 8px 5px 6px;gap:7px;border-radius:12px}
+  #timeline{gap:3px}
+  #timeline li{padding:3px 8px 3px 6px;gap:7px;border-radius:12px}
   #timeline .num{flex-basis:24px;height:24px;font-size:14px;margin-left:0}
   #timeline h3{font-size:14.5px;line-height:1.15}
   /* phone hero: base height rule (64vw cap) keeps hair + both faces in frame */
@@ -313,14 +313,14 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
 @media (max-width:360px){
   /* Fold-width: face top is only ~343px at 344px wide, so tighten
      top padding/gaps/card padding to keep card 5 above it. */
-  #ceremony{padding-top:36px}
-  .ceremony-head{margin-bottom:4px}
-  #timeline{gap:4px}
-  #timeline li{padding-top:4px;padding-bottom:4px}
+  #ceremony{padding-top:72px}
+  .ceremony-head{margin-bottom:2px}
+  #timeline{gap:2px}
+  #timeline li{padding-top:2px;padding-bottom:2px}
 }
 @media (max-width:560px) and (max-height:700px){
   /* iPhone SE 375x667: cards fit inside the full-height backdrop */
-  #ceremony{padding:20px 8px 14px}
+  #ceremony{padding:56px 8px 14px}
   .ceremony-head{padding:5px 8px 4px;margin-bottom:5px}
   .ceremony-inner h2{font-size:28px}
   .ceremony-intro{font-size:13px}
@@ -335,7 +335,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      fills the sides. Mothers overlay off (parents already in the art
      corners) so its mask cannot fade cards 3-5. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-centred');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-lower');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(360px,48vw)}
@@ -344,7 +344,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   /* iPad Pro 13 portrait (1032x1376): portrait art contain bottom,
      parents uncropped, ivory sides; overlay off. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-centred');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-ceremony-lower');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
 }
