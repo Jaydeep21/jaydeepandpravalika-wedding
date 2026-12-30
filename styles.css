@@ -112,16 +112,18 @@ img{max-width:100%;display:block}
 #lang-switch button.active{background:var(--rose);color:#fff}
 
 
-/* Hero: full-screen cover photo (100dvh minus the sticky toolbar), no
-   blurred bars. Height is capped at 80vw so on portrait phones — where a
-   literal full-height cover of this 16:9 art would show only the centre
-   ~28% slice and crop BOTH faces out — the visible slice stays ~70% wide
-   and both faces stay in frame; copy below fills the rest of the screen.
-   On landscape/desktop the cap never binds: true full-screen cover. */
+/* Hero: cover photo (up to 100dvh minus the sticky toolbar), no
+   blurred bars. Height is capped at 64vw (zoomed out from 80vw) so on
+   portrait phones/tablets — where a literal full-height cover of this
+   16:9 art would crop the sides — the visible slice stays ~88% wide:
+   the bride's hair/flower bun (starts ~7.5% from the left edge) and
+   both faces stay fully in frame; copy below fills the rest of the
+   screen. On wide landscape/desktop the cap rarely binds and the
+   photo still fills the screen height. */
 .hero{position:relative;z-index:16;text-align:center;padding:0;margin:0 auto;width:100%;max-width:none;
   display:flex;flex-direction:column;
   background:linear-gradient(180deg,var(--ivory),var(--blush))}
-.hero-photo{position:relative;flex:0 0 auto;height:min(calc(100dvh - 52px),80vw);
+.hero-photo{position:relative;flex:0 0 auto;height:min(calc(100dvh - 52px),64vw);
   overflow:hidden;pointer-events:none}
 .hero-photo img{display:block;width:100%;height:100%;
   object-fit:cover;object-position:50% 35%;pointer-events:none}
@@ -192,7 +194,7 @@ html:lang(gu) .closing h2,html:lang(te) .closing h2{font-size:clamp(28px,7vw,40p
   min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(180deg,var(--ivory),var(--blush) 50%,var(--peach))}
 .ceremony-bg,.ceremony-parents{position:absolute;inset:0;width:100%;height:100%;
-  background:url('assets/parents-mandap-desktop.webp?v=20261229-ceremony-top') 50% 0%/cover no-repeat;
+  background:url('assets/parents-mandap-desktop.webp?v=20261230-hero-zoom-spelling') 50% 0%/cover no-repeat;
   opacity:1}
 /* photo must never wait on the scroll-reveal observer */
 #ceremony.reveal{opacity:1;transform:none}
@@ -276,7 +278,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      ivory section gradient fills/blends above the arch. Parents are
      already in the backdrop corners, so the mothers overlay is off on
      phones — its feathered mask was fading cards 4/5 on the right. */
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-top');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-hero-zoom-spelling');
     background-size:100% auto;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(272px,52vw)}
@@ -288,7 +290,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   #timeline li{padding:7px 10px 7px 14px;gap:8px;border-radius:13px}
   #timeline .num{flex-basis:26px;height:26px;font-size:16px}
   #timeline h3{font-size:15.5px;line-height:1.2}
-  /* phone hero: base height rule (80vw cap) keeps both faces in frame */
+  /* phone hero: base height rule (64vw cap) keeps hair + both faces in frame */
   .hero-copy{padding:14px 16px calc(12px + env(safe-area-inset-bottom))}
   .stack-name{font-size:clamp(42px,11vw,56px);line-height:1.22}
   .stack-parents{font-size:16.5px;margin-bottom:4px}
@@ -316,7 +318,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
      fills the sides. Mothers overlay off (parents already in the art
      corners) so its mask cannot fade cards 3-5. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-top');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-hero-zoom-spelling');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
   .ceremony-inner{width:min(360px,48vw)}
@@ -325,7 +327,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   /* iPad Pro 13 portrait (1032x1376): portrait art contain bottom,
      parents uncropped, ivory sides; overlay off. */
   #ceremony{min-height:100dvh}
-  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261229-ceremony-top');
+  .ceremony-bg{background-image:url('assets/parents-mandap-phone.webp?v=20261230-hero-zoom-spelling');
     background-size:contain;background-position:50% 100%}
   .ceremony-parents{display:none}
 }
@@ -338,7 +340,7 @@ html:lang(gu) .ceremony-inner h2,html:lang(te) .ceremony-inner h2{font-size:clam
   .ceremony-parents{display:none}
 }
 @media (min-width:901px) and (min-aspect-ratio:1/1){
-  /* desktop hero: base rule = full-screen cover (100dvh - toolbar);
+  /* desktop hero: base rule = cover, height min(100dvh - toolbar, 64vw);
      compact copy below on ivory */
   .hero-copy{flex:1;justify-content:center;margin-top:0;
     padding:12px 24px calc(10px + env(safe-area-inset-bottom));

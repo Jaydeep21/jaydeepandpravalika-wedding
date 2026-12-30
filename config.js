@@ -12,7 +12,7 @@ window.WEDDING_CONFIG = {
     // Name translations follow the selected UI language (WhatsApp stays English).
     names: {
       en: { firstName: "Pravalika", parents: "Vanita Udaikumar Domal & Udaikumar Vijaykumar Domal", family: "Domal" },
-      gu: { firstName: "પ્રવાલિકા", parents: "વનિતા ઉદયકુમાર ડોમલ & ઉદયકુમાર વિજયકુમાર ડોમલ", family: "ડોમલ" },
+      gu: { firstName: "પ્રવલિકા", parents: "વનિતા ઉદયકુમાર ડોમલ & ઉદયકુમાર વિજયકુમાર ડોમલ", family: "ડોમલ" },
       te: { firstName: "ప్రవాళిక", parents: "వనితా ఉదయ్‌కుమార్ డోమల్ & ఉదయ్‌కుమార్ విజయ్‌కుమార్ డోమల్", family: "డోమల్" },
     },
     whatsapp: "19729793778",          // country code + number, digits only
@@ -40,9 +40,9 @@ window.WEDDING_CONFIG = {
     greeting: "Jai Jinendra",
     // Shown very small below the hero photo, in the UI language; wraps at "|" on narrow screens.
     invocations: {
-      en: "Shree Parshwanathaya Namah | Shree Anant Nathaya Namah | Shree Amba Mataya Namah | Shree Ganeshaya Namah",
-      gu: "શ્રી પાર્શ્વનાથાય નમઃ | શ્રી અનંત નાથાય નમઃ | શ્રી અંબા માતાય નમઃ | શ્રી ગણેશાય નમઃ",
-      te: "శ్రీ పార్శ్వనాథాయ నమః | శ్రీ అనంత నాథాయ నమః | శ్రీ అంబా మాతాయ నమః | శ్రీ గణేశాయ నమః",
+      en: "Shree Parshwanathay Namah | Shree Anantnathay Namah | Shree Ambe Matay Namah | Shree Ganeshay Namah",
+      gu: "શ્રી પાર્શ્વનાથય નમઃ | શ્રી અનંતનાથય નમઃ | શ્રી અંબે માતય નમઃ | શ્રી ગણેશય નમઃ",
+      te: "శ్రీ పార్శ్వనాథయ నమః | శ్రీ అనంతనాథయ నమః | శ్రీ అంబే మాతయ నమః | శ్రీ గణేశయ నమః",
     },
   },
   event: {
