@@ -256,6 +256,16 @@
   // until startMusic(), so an in-session return (enter(side, false),
   // no autoplay) left the inside with no audio button at all.
   muteBtn.hidden = false;
+  // Red = actually playing unmuted; ivory/strikethrough otherwise
+  // (initial load/refresh, paused, or muted).
+  function syncMuteBtn() {
+    const playing = !audio.paused && !audio.muted;
+    muteBtn.classList.toggle("muted", !playing);
+    muteBtn.setAttribute("aria-pressed", String(!playing));
+  }
+  ["play", "playing", "pause", "volumechange", "ended"].forEach((ev) =>
+    audio.addEventListener(ev, syncMuteBtn));
+  syncMuteBtn();
   function startMusic() {
     const begin = () => { try { audio.currentTime = C.music.startAtSeconds; } catch (e) {} audio.play().catch(() => {}); };
     if (audio.readyState >= 1) begin();
@@ -265,15 +275,13 @@
   audio.addEventListener("ended", () => { audio.currentTime = C.music.startAtSeconds; audio.play().catch(() => {}); });
   muteBtn.addEventListener("click", () => {
     if (audio.paused) {
-      // Not started yet (front stage, or in-session return): tap = play.
+      // Not started yet (front stage, refresh, in-session return):
+      // tap = play; button turns red on the actual `play` event.
       audio.muted = false;
-      muteBtn.classList.remove("muted");
-      muteBtn.setAttribute("aria-pressed", "false");
       startMusic();
     } else {
       audio.muted = !audio.muted;
-      muteBtn.classList.toggle("muted", audio.muted);
-      muteBtn.setAttribute("aria-pressed", String(audio.muted));
+      syncMuteBtn();
     }
   });
 
